@@ -1,25 +1,27 @@
-/* 404 Page - Displays when a user attempts to access a non-existent route - translate to the language of the user */
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
+import { Button } from '@/components/ui/button'
+import { BrandLogo } from '@/components/brand/BrandLogo'
 
-const NotFound = () => {
+export default function NotFound() {
   const location = useLocation()
 
   useEffect(() => {
-    console.error('404 Error: User attempted to access non-existent route:', location.pathname)
+    console.error('Rota não encontrada:', location.pathname)
   }, [location.pathname])
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
-        </a>
+    <div className="min-h-screen flex items-center justify-center bg-[#FAF5FC] px-4">
+      <div className="text-center space-y-4">
+        <div className="flex justify-center">
+          <BrandLogo />
+        </div>
+        <h1 className="text-4xl font-semibold text-[#35124A]">Página não encontrada</h1>
+        <p className="text-[#66547A]">O endereço {location.pathname} não existe no Zelkin Pet.</p>
+        <Button asChild className="bg-[#FF6F59] text-[#35124A] hover:bg-[#F75A42]">
+          <Link to="/">Voltar para o início</Link>
+        </Button>
       </div>
     </div>
   )
 }
-
-export default NotFound

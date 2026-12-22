@@ -27,10 +27,21 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter var', 'SF Pro Display', 'system-ui', 'sans-serif'],
-        display: ['SF Pro Display', 'Inter var', 'system-ui', 'sans-serif'],
+        sans: ['Figtree', 'system-ui', 'sans-serif'],
+        display: ['Unbounded', 'system-ui', 'sans-serif'],
       },
       colors: {
+        ameixa: '#35124A',
+        coral: {
+          DEFAULT: '#FF6F59',
+          forte: '#F75A42',
+          suave: '#FFE4DE',
+        },
+        lilas: {
+          DEFAULT: '#B98AE8',
+          claro: '#FAF5FC',
+          suave: '#EBDDFA',
+        },
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',

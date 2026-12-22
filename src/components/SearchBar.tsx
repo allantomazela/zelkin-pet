@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useState } from 'react'
 import { useData } from '@/context/DataContext'
+import { defaultCheckInIso, defaultCheckOutIso } from '@/lib/dates'
 import {
   MapPin,
   Calendar as CalendarIcon,
@@ -9,7 +9,6 @@ import {
   Search,
   Plus,
   Minus,
-  Sparkles,
 } from 'lucide-react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Button } from '@/components/ui/button'
@@ -23,18 +22,18 @@ const POPULAR_CITIES = [
   'Belo Horizonte, MG',
 ]
 
-export const SearchBar: React.FC = () => {
+export function SearchBar() {
   const { searchFilters, setSearchFilters } = useData()
-  const navigate = useNavigate()
 
   const [locationInput, setLocationInput] = useState(searchFilters.location)
   const [showLocationSuggest, setShowLocationSuggest] = useState(false)
-  const [checkIn, setCheckIn] = useState(searchFilters.checkIn || '2025-05-15')
-  const [checkOut, setCheckOut] = useState(searchFilters.checkOut || '2025-05-18')
+  const [checkIn, setCheckIn] = useState(searchFilters.checkIn || defaultCheckInIso())
+  const [checkOut, setCheckOut] = useState(searchFilters.checkOut || defaultCheckOutIso())
   const [dogs, setDogs] = useState(searchFilters.dogsCount || 1)
   const [cats, setCats] = useState(searchFilters.catsCount || 0)
 
   const handleSearch = () => {
+    setShowLocationSuggest(false)
     setSearchFilters((prev) => ({
       ...prev,
       location: locationInput,
@@ -67,7 +66,7 @@ export const SearchBar: React.FC = () => {
             Onde seu pet vai ficar?
           </label>
           <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-[#22C55E] flex-shrink-0" />
+            <MapPin className="w-4 h-4 text-[#FF6F59] flex-shrink-0" />
             <input
               type="text"
               value={locationInput}
@@ -92,9 +91,9 @@ export const SearchBar: React.FC = () => {
                   key={city}
                   type="button"
                   onClick={() => selectCity(city)}
-                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-gray-700 hover:bg-[#E8F5E9] hover:text-[#15803D] flex items-center gap-2 transition-colors"
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-gray-700 hover:bg-[#EBDDFA] hover:text-[#35124A] flex items-center gap-2 transition-colors"
                 >
-                  <MapPin className="w-3.5 h-3.5 text-[#22C55E]" />
+                  <MapPin className="w-3.5 h-3.5 text-[#FF6F59]" />
                   {city}
                 </button>
               ))}
@@ -120,7 +119,7 @@ export const SearchBar: React.FC = () => {
             Período da Hospedagem
           </label>
           <div className="flex items-center gap-2 text-sm font-semibold text-gray-800">
-            <CalendarIcon className="w-4 h-4 text-[#22C55E] flex-shrink-0" />
+            <CalendarIcon className="w-4 h-4 text-[#FF6F59] flex-shrink-0" />
             <input
               type="date"
               value={checkIn}
@@ -149,7 +148,7 @@ export const SearchBar: React.FC = () => {
                   Quem vai?
                 </label>
                 <div className="flex items-center gap-2">
-                  <Dog className="w-4 h-4 text-[#22C55E] flex-shrink-0" />
+                  <Dog className="w-4 h-4 text-[#FF6F59] flex-shrink-0" />
                   <span className="text-sm font-semibold text-gray-800 truncate">
                     {totalPets === 0
                       ? 'Nenhum pet'
@@ -162,7 +161,7 @@ export const SearchBar: React.FC = () => {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Dog className="w-4 h-4 text-[#22C55E]" />
+                    <Dog className="w-4 h-4 text-[#FF6F59]" />
                     <div>
                       <p className="text-sm font-bold text-gray-800">Cães</p>
                       <p className="text-xs text-gray-400">Pequeno, médio ou grande</p>
@@ -190,7 +189,7 @@ export const SearchBar: React.FC = () => {
 
                 <div className="flex items-center justify-between pt-2 border-t border-gray-100">
                   <div className="flex items-center gap-2">
-                    <Cat className="w-4 h-4 text-[#22C55E]" />
+                    <Cat className="w-4 h-4 text-[#FF6F59]" />
                     <div>
                       <p className="text-sm font-bold text-gray-800">Gatos</p>
                       <p className="text-xs text-gray-400">Ambientes telados</p>
@@ -226,9 +225,9 @@ export const SearchBar: React.FC = () => {
             type="button"
             onClick={handleSearch}
             aria-label="Buscar acomodações"
-            className="w-full md:w-14 h-12 md:h-14 rounded-2xl md:rounded-full bg-[#22C55E] hover:bg-[#16A34A] text-white flex items-center justify-center shadow-md shadow-[#22C55E]/30 btn-hover-effect"
+            className="w-full md:w-14 h-12 md:h-14 rounded-2xl md:rounded-full bg-[#FF6F59] hover:bg-[#F75A42] text-[#35124A] flex items-center justify-center shadow-md shadow-[#FF6F59]/30 btn-hover-effect"
           >
-            <Search className="w-5 h-5 text-white" />
+            <Search className="w-5 h-5 text-[#35124A]" />
             <span className="md:hidden ml-2 font-bold text-base">Buscar Acomodações</span>
           </Button>
         </div>

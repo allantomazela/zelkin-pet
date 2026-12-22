@@ -1,0 +1,19 @@
+@theme {
+  --color-ameixa: #35124A;
+  --color-coral: #FF6F59;
+  --color-lilas: #B98AE8;
+  --color-lilas-claro: #FAF5FC;
+  --color-ameixa-media: #5E2B7E;
+  --color-coral-forte: #F75A42;
+  --color-coral-suave: #FFE4DE;
+  --color-lilas-suave: #EBDDFA;
+  --color-texto-suave: #66547A;
+  --color-borda: #E3D6EC;
+  --color-campo: #8E7BA1;
+  --color-branco: #FFFFFF;
+  --color-sucesso: #1B7449;
+  --color-alerta: #8A5200;
+  --color-erro: #B3261E;
+  --font-titulo: "Unbounded", system-ui, sans-serif;
+  --font-texto: "Figtree", system-ui, sans-serif;
+}

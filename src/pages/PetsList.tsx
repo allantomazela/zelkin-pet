@@ -28,18 +28,18 @@ export default function PetsList() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#15803D] bg-[#E8F5E9] px-2.5 py-0.5 rounded-full">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#35124A] bg-[#EBDDFA] px-2.5 py-0.5 rounded-full">
               Perfil Obrigatório para Reservas
             </span>
           </div>
-          <h1 className="text-3xl font-extrabold text-[#1F2937] tracking-tight">Meus Pets</h1>
+          <h1 className="text-3xl font-extrabold text-[#35124A] tracking-tight">Meus Pets</h1>
           <p className="text-sm text-gray-500 mt-1">
             Gerencie os dados médicos, comportamentais e carteira de vacinas dos seus bichinhos.
           </p>
         </div>
 
         <Link to="/pets/novo">
-          <Button className="bg-[#22C55E] hover:bg-[#16A34A] text-white font-bold rounded-2xl px-5 py-6 shadow-md shadow-[#22C55E]/20 btn-hover-effect flex items-center gap-2">
+          <Button className="bg-[#FF6F59] hover:bg-[#F75A42] text-[#35124A] font-bold rounded-2xl px-5 py-6 shadow-md shadow-[#FF6F59]/20 btn-hover-effect flex items-center gap-2">
             <Plus className="w-5 h-5" />
             Cadastrar Novo Pet
           </Button>
@@ -47,10 +47,10 @@ export default function PetsList() {
       </div>
 
       {/* Info Banner */}
-      <div className="bg-[#E8F5E9] border border-[#C8E6C9] rounded-2xl p-4 mb-8 flex items-start gap-3">
-        <ShieldCheck className="w-5 h-5 text-[#15803D] flex-shrink-0 mt-0.5" />
-        <div className="text-xs sm:text-sm text-[#15803D]">
-          <strong>Dica Petbnb:</strong> Pets com vacinação V8/V10 e Raiva comprovadas têm acesso à{' '}
+      <div className="bg-[#EBDDFA] border border-[#E3D6EC] rounded-2xl p-4 mb-8 flex items-start gap-3">
+        <ShieldCheck className="w-5 h-5 text-[#35124A] flex-shrink-0 mt-0.5" />
+        <div className="text-xs sm:text-sm text-[#35124A]">
+          <strong>Dica Zelkin Pet:</strong> Pets com vacinação V8/V10 e Raiva comprovadas têm acesso à{' '}
           <strong>Reserva Instantânea</strong>, além de maior taxa de aprovação imediata pelos
           anfitriões.
         </div>
@@ -59,7 +59,7 @@ export default function PetsList() {
       {/* Pets Grid */}
       {myPets.length === 0 ? (
         <div className="bg-white rounded-3xl p-12 text-center border border-gray-100 card-shadow max-w-md mx-auto">
-          <div className="w-16 h-16 rounded-full bg-[#E8F5E9] text-[#15803D] flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 rounded-full bg-[#EBDDFA] text-[#35124A] flex items-center justify-center mx-auto mb-4">
             <Dog className="w-8 h-8" />
           </div>
           <h3 className="text-lg font-bold text-gray-900 mb-1">
@@ -69,7 +69,7 @@ export default function PetsList() {
             Cadastre seu cão ou gato para poder reservar hospedagens e daycare com segurança.
           </p>
           <Link to="/pets/novo">
-            <Button className="bg-[#22C55E] hover:bg-[#16A34A] text-white font-bold rounded-xl">
+            <Button className="bg-[#FF6F59] hover:bg-[#F75A42] text-[#35124A] font-bold rounded-xl">
               Cadastrar Agora
             </Button>
           </Link>
@@ -87,8 +87,8 @@ export default function PetsList() {
                   <img src={pet.photo} alt={pet.name} className="w-full h-full object-cover" />
                   <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
                     {pet.isVaccinated ? (
-                      <Badge className="bg-[#E8F5E9] text-[#15803D] border border-[#C8E6C9] font-bold text-xs flex items-center gap-1 shadow-sm">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D]" />
+                      <Badge className="bg-[#EBDDFA] text-[#35124A] border border-[#E3D6EC] font-bold text-xs flex items-center gap-1 shadow-sm">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#35124A]" />
                         Vacinas em Dia
                       </Badge>
                     ) : (
@@ -122,12 +122,12 @@ export default function PetsList() {
                     <span className="text-xs font-semibold text-gray-500">{pet.age}</span>
                   </div>
 
-                  <p className="text-xs text-[#4B5563] font-medium mb-3">
+                  <p className="text-xs text-[#66547A] font-medium mb-3">
                     {pet.breed} • {pet.gender} • Nível de Energia:{' '}
                     <strong>{pet.energyLevel}</strong>
                   </p>
 
-                  <div className="text-xs text-gray-600 space-y-1 mb-4 bg-[#F8FAF8] p-3 rounded-xl border border-gray-100">
+                  <div className="text-xs text-gray-600 space-y-1 mb-4 bg-[#FAF5FC] p-3 rounded-xl border border-gray-100">
                     <p>
                       <strong>Clínica Vet:</strong> {pet.vetClinic}
                     </p>
@@ -147,7 +147,7 @@ export default function PetsList() {
                     {pet.behaviorTags.map((tag, i) => (
                       <span
                         key={i}
-                        className="text-[11px] font-medium bg-[#E8F5E9] text-[#15803D] px-2 py-0.5 rounded-md"
+                        className="text-[11px] font-medium bg-[#EBDDFA] text-[#35124A] px-2 py-0.5 rounded-md"
                       >
                         {tag}
                       </span>
@@ -161,7 +161,7 @@ export default function PetsList() {
                 <Link to={`/pets/${pet.id}`} className="flex-1">
                   <Button
                     variant="outline"
-                    className="w-full text-xs font-bold rounded-xl border-gray-200 hover:bg-[#E8F5E9] hover:text-[#15803D] flex items-center justify-center gap-1.5"
+                    className="w-full text-xs font-bold rounded-xl border-gray-200 hover:bg-[#EBDDFA] hover:text-[#35124A] flex items-center justify-center gap-1.5"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     Ver Ficha Completa

@@ -1,0 +1,147 @@
+import { FormEvent, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { BrandLogo } from '@/components/brand/BrandLogo'
+import { requireSupabase } from '@/lib/requireSupabase'
+import { useToast } from '@/hooks/use-toast'
+
+export default function LoginPage() {
+  const navigate = useNavigate()
+  const { toast } = useToast()
+  const [mode, setMode] = useState<'login' | 'signup'>('login')
+  const [fullName, setFullName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault()
+    setIsSubmitting(true)
+    try {
+      const client = requireSupabase()
+      if (mode === 'signup') {
+        const { data, error } = await client.auth.signUp({
+          email,
+          password,
+          options: {
+            data: { full_name: fullName.trim() },
+            emailRedirectTo: `${window.location.origin}/login`,
+          },
+        })
+        if (error) throw error
+        if (!data.session) {
+          toast({
+            title: 'Confira seu e-mail',
+            description: 'Enviamos um link para confirmar a conta antes do primeiro acesso.',
+          })
+          return
+        }
+      } else {
+        const { error } = await client.auth.signInWithPassword({ email, password })
+        if (error) throw error
+      }
+      navigate('/')
+    } catch (error) {
+      toast({
+        title: 'Não foi possível entrar',
+        description: error instanceof Error ? error.message : 'Tente novamente.',
+        variant: 'destructive',
+      })
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  const handleGoogle = async () => {
+    try {
+      const { error } = await requireSupabase().auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: `${window.location.origin}/` },
+      })
+      if (error) throw error
+    } catch (error) {
+      toast({
+        title: 'Google ainda não está pronto',
+        description:
+          error instanceof Error
+            ? error.message
+            : 'Ative o login com Google no painel do Supabase.',
+        variant: 'destructive',
+      })
+    }
+  }
+
+  return (
+    <div className="max-w-md mx-auto px-4 py-16">
+      <div className="bg-white rounded-3xl border border-[#E3D6EC] p-8 card-shadow space-y-6">
+        <div className="flex justify-center">
+          <BrandLogo />
+        </div>
+        <div className="text-center">
+          <h1 className="text-2xl text-[#35124A]">{mode === 'login' ? 'Entrar' : 'Criar conta'}</h1>
+          <p className="text-sm text-[#66547A] mt-1">
+            Use seu e-mail ou continue com o Google para reservar e anunciar.
+          </p>
+        </div>
+        <form className="space-y-3" onSubmit={handleSubmit}>
+          {mode === 'signup' ? (
+            <div>
+              <Label htmlFor="fullName">Nome</Label>
+              <Input
+                id="fullName"
+                value={fullName}
+                onChange={(event) => setFullName(event.target.value)}
+                required
+              />
+            </div>
+          ) : null}
+          <div>
+            <Label htmlFor="email">E-mail</Label>
+            <Input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
+            />
+          </div>
+          <div>
+            <Label htmlFor="password">Senha</Label>
+            <Input
+              id="password"
+              type="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              minLength={8}
+              required
+            />
+          </div>
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full bg-[#FF6F59] text-[#35124A] hover:bg-[#F75A42]"
+          >
+            {mode === 'login' ? 'Entrar' : 'Criar conta'}
+          </Button>
+        </form>
+        <Button variant="outline" className="w-full" onClick={handleGoogle}>
+          Continuar com Google
+        </Button>
+        <button
+          type="button"
+          className="w-full text-sm text-[#5E2B7E] font-semibold"
+          onClick={() => setMode(mode === 'login' ? 'signup' : 'login')}
+        >
+          {mode === 'login' ? 'Ainda não tem conta? Cadastre-se' : 'Já tenho conta'}
+        </button>
+        <p className="text-center text-xs text-[#66547A]">
+          <Link to="/" className="text-[#5E2B7E] font-semibold">
+            Voltar para explorar
+          </Link>
+        </p>
+      </div>
+    </div>
+  )
+}

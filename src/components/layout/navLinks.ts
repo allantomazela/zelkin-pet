@@ -1,0 +1,13 @@
+import { CalendarDays, Compass, Dog, LayoutDashboard, Star } from 'lucide-react'
+
+export const NAV_LINKS = [
+  { label: 'Explorar', path: '/', icon: Compass },
+  { label: 'Meus Pets', path: '/pets', icon: Dog },
+  { label: 'Viagens & Chat', path: '/reservations', icon: CalendarDays },
+  { label: 'Painel do Anfitrião', path: '/host', icon: LayoutDashboard },
+  { label: 'Avaliações', path: '/reviews', icon: Star },
+] as const
+
+export function isNavActive(pathname: string, path: string) {
+  return path === '/' ? pathname === '/' : pathname.startsWith(path)
+}

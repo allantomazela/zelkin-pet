@@ -1,0 +1,17 @@
+:root {
+  --ameixa: #35124A; /* Títulos, textos e fundos escuros */
+  --coral: #FF6F59; /* Botão principal e destaques, com texto em ameixa */
+  --lilas: #B98AE8; /* Apoio, ilustrações e etiquetas */
+  --lilas-claro: #FAF5FC; /* Fundo das páginas */
+  --ameixa-media: #5E2B7E; /* Links e botões secundários */
+  --coral-forte: #F75A42; /* Botão principal com o mouse em cima */
+  --coral-suave: #FFE4DE; /* Fundo de avisos e cartões */
+  --lilas-suave: #EBDDFA; /* Fundo de etiquetas e ícones */
+  --texto-suave: #66547A; /* Textos secundários e legendas */
+  --borda: #E3D6EC; /* Linhas e contornos decorativos */
+  --campo: #8E7BA1; /* Contorno de campos de formulário */
+  --branco: #FFFFFF; /* Cartões */
+  --sucesso: #1B7449; /* Reserva confirmada, perfil verificado */
+  --alerta: #8A5200; /* Pendências */
+  --erro: #B3261E; /* Erros e cancelamentos */
+}

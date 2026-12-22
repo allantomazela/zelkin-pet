@@ -43,8 +43,8 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
             Super Host
           </Badge>
           {listing.isInstantBook && (
-            <Badge className="bg-[#E8F5E9] text-[#15803D] hover:bg-[#E8F5E9] font-bold text-xs px-2.5 py-0.5 border border-[#C8E6C9] flex items-center gap-1 shadow-sm">
-              <Zap className="w-3 h-3 fill-[#15803D]" />
+            <Badge className="bg-[#EBDDFA] text-[#35124A] hover:bg-[#EBDDFA] font-bold text-xs px-2.5 py-0.5 border border-[#E3D6EC] flex items-center gap-1 shadow-sm">
+              <Zap className="w-3 h-3 fill-[#35124A]" />
               Reserva Instantânea
             </Badge>
           )}
@@ -95,8 +95,8 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
       <div className="p-4 flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between gap-2 mb-1">
-            <span className="flex items-center gap-1 text-xs text-[#4B5563] font-medium truncate">
-              <MapPin className="w-3.5 h-3.5 text-[#22C55E] flex-shrink-0" />
+            <span className="flex items-center gap-1 text-xs text-[#66547A] font-medium truncate">
+              <MapPin className="w-3.5 h-3.5 text-[#FF6F59] flex-shrink-0" />
               {listing.address.neighborhood}, {listing.address.city}
             </span>
             <div className="flex items-center gap-1 flex-shrink-0">
@@ -106,7 +106,7 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
             </div>
           </div>
 
-          <h3 className="font-bold text-gray-900 text-sm line-clamp-2 leading-snug group-hover:text-[#15803D] transition-colors">
+          <h3 className="font-bold text-gray-900 text-sm line-clamp-2 leading-snug group-hover:text-[#35124A] transition-colors">
             {listing.title}
           </h3>
 
@@ -115,7 +115,7 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
             {listing.features.slice(0, 2).map((feat, i) => (
               <span
                 key={i}
-                className="text-[11px] font-medium bg-[#E8F5E9] text-[#15803D] px-2 py-0.5 rounded-md"
+                className="text-[11px] font-medium bg-[#EBDDFA] text-[#35124A] px-2 py-0.5 rounded-md"
               >
                 {feat}
               </span>
@@ -132,10 +132,10 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
         <div className="mt-4 pt-3 border-t border-gray-100 flex items-baseline justify-between">
           <div className="text-xs text-gray-500">A partir de</div>
           <div>
-            <span className="text-lg font-extrabold text-[#1F2937]">
+            <span className="text-lg font-extrabold text-[#35124A]">
               R$ {listing.pricePerNight}
             </span>
-            <span className="text-xs text-[#4B5563] font-medium"> / diária</span>
+            <span className="text-xs text-[#66547A] font-medium"> / diária</span>
           </div>
         </div>
       </div>

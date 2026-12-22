@@ -30,7 +30,7 @@ export default function PetDetails() {
         <h2 className="text-xl font-bold text-gray-900 mb-2">Pet não encontrado</h2>
         <p className="text-sm text-gray-500 mb-6">Este pet não existe ou foi excluído.</p>
         <Link to="/pets">
-          <Button className="bg-[#22C55E] text-white">Voltar para Meus Pets</Button>
+          <Button className="bg-[#FF6F59] text-[#35124A]">Voltar para Meus Pets</Button>
         </Link>
       </div>
     )
@@ -40,7 +40,7 @@ export default function PetDetails() {
     <div className="max-w-3xl mx-auto px-4 py-10">
       <button
         onClick={() => navigate(-1)}
-        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#15803D] hover:underline mb-6"
+        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#35124A] hover:underline mb-6"
       >
         <ChevronLeft className="w-4 h-4" />
         Voltar
@@ -72,25 +72,25 @@ export default function PetDetails() {
         <div className="p-6 sm:p-8 space-y-8">
           {/* Status Geral */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-            <div className="bg-[#F8FAF8] p-3 rounded-2xl border border-gray-100">
+            <div className="bg-[#FAF5FC] p-3 rounded-2xl border border-gray-100">
               <p className="text-[11px] font-semibold text-gray-400 uppercase">Castrado</p>
               <p className="text-sm font-bold text-gray-800 mt-1">
                 {pet.isNeutered ? 'Sim' : 'Não'}
               </p>
             </div>
-            <div className="bg-[#F8FAF8] p-3 rounded-2xl border border-gray-100">
+            <div className="bg-[#FAF5FC] p-3 rounded-2xl border border-gray-100">
               <p className="text-[11px] font-semibold text-gray-400 uppercase">Vacinação</p>
               <p
-                className={`text-sm font-bold mt-1 ${pet.isVaccinated ? 'text-[#15803D]' : 'text-red-600'}`}
+                className={`text-sm font-bold mt-1 ${pet.isVaccinated ? 'text-[#35124A]' : 'text-red-600'}`}
               >
                 {pet.isVaccinated ? '100% Em Dia' : 'Pendente'}
               </p>
             </div>
-            <div className="bg-[#F8FAF8] p-3 rounded-2xl border border-gray-100">
+            <div className="bg-[#FAF5FC] p-3 rounded-2xl border border-gray-100">
               <p className="text-[11px] font-semibold text-gray-400 uppercase">Energia</p>
               <p className="text-sm font-bold text-gray-800 mt-1">{pet.energyLevel}</p>
             </div>
-            <div className="bg-[#F8FAF8] p-3 rounded-2xl border border-gray-100">
+            <div className="bg-[#FAF5FC] p-3 rounded-2xl border border-gray-100">
               <p className="text-[11px] font-semibold text-gray-400 uppercase">Avaliação</p>
               <p className="text-sm font-bold text-gray-800 mt-1">
                 ⭐ {pet.rating?.toFixed(1) || '5.0'}
@@ -101,10 +101,10 @@ export default function PetDetails() {
           {/* Ficha Médica */}
           <div>
             <h3 className="text-base font-bold text-gray-900 mb-3 flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-[#22C55E]" />
+              <ShieldCheck className="w-5 h-5 text-[#FF6F59]" />
               Ficha Médica & Vacinação
             </h3>
-            <div className="bg-[#F8FAF8] p-4 rounded-2xl border border-gray-100 space-y-2.5 text-xs text-gray-700">
+            <div className="bg-[#FAF5FC] p-4 rounded-2xl border border-gray-100 space-y-2.5 text-xs text-gray-700">
               <div className="flex justify-between items-center py-1 border-b border-gray-200/60">
                 <span className="font-semibold text-gray-500">Clínica Veterinária Habitual:</span>
                 <span className="font-bold text-gray-900">{pet.vetClinic}</span>
@@ -117,8 +117,20 @@ export default function PetDetails() {
               </div>
               <div className="flex justify-between items-center py-1 border-b border-gray-200/60">
                 <span className="font-semibold text-gray-500">Vacinas V8/V10 e Raiva:</span>
-                <span className="text-[#15803D] font-bold flex items-center gap-1">
-                  <CheckCircle2 className="w-4 h-4" /> Comprovadas
+                <span
+                  className={`font-bold flex items-center gap-1 ${
+                    pet.isVaccinated ? 'text-[#1B7449]' : 'text-[#B3261E]'
+                  }`}
+                >
+                  {pet.isVaccinated ? (
+                    <>
+                      <CheckCircle2 className="w-4 h-4" /> Comprovadas
+                    </>
+                  ) : (
+                    <>
+                      <AlertCircle className="w-4 h-4" /> Pendentes
+                    </>
+                  )}
                 </span>
               </div>
               {pet.specialNeeds && (
@@ -137,14 +149,14 @@ export default function PetDetails() {
           {/* Comportamento e Hábitos */}
           <div>
             <h3 className="text-base font-bold text-gray-900 mb-3 flex items-center gap-2">
-              <Heart className="w-5 h-5 text-[#22C55E]" />
+              <Heart className="w-5 h-5 text-[#FF6F59]" />
               Comportamento & Convivência
             </h3>
             <div className="flex flex-wrap gap-2 mb-3">
               {pet.behaviorTags.map((tag, i) => (
                 <span
                   key={i}
-                  className="text-xs font-semibold bg-[#E8F5E9] text-[#15803D] px-3 py-1 rounded-full"
+                  className="text-xs font-semibold bg-[#EBDDFA] text-[#35124A] px-3 py-1 rounded-full"
                 >
                   ✓ {tag}
                 </span>
@@ -160,17 +172,17 @@ export default function PetDetails() {
           {/* Contato de Emergência */}
           <div>
             <h3 className="text-base font-bold text-gray-900 mb-3 flex items-center gap-2">
-              <Phone className="w-5 h-5 text-[#22C55E]" />
+              <Phone className="w-5 h-5 text-[#FF6F59]" />
               Contato de Emergência
             </h3>
-            <div className="bg-[#F8FAF8] p-4 rounded-2xl border border-gray-100 flex items-center justify-between">
+            <div className="bg-[#FAF5FC] p-4 rounded-2xl border border-gray-100 flex items-center justify-between">
               <div>
                 <p className="font-bold text-sm text-gray-900">{pet.emergencyContact.name}</p>
                 <p className="text-xs text-gray-500">{pet.emergencyContact.relationship}</p>
               </div>
               <a
                 href={`tel:${pet.emergencyContact.phone}`}
-                className="text-xs font-bold text-[#15803D] bg-white border border-[#C8E6C9] px-3 py-2 rounded-xl shadow-sm hover:bg-[#E8F5E9] transition-colors"
+                className="text-xs font-bold text-[#35124A] bg-white border border-[#E3D6EC] px-3 py-2 rounded-xl shadow-sm hover:bg-[#EBDDFA] transition-colors"
               >
                 {pet.emergencyContact.phone}
               </a>

@@ -10,6 +10,8 @@ export interface User {
   phone: string
   isHostVerified?: boolean
   isSuperHost?: boolean
+  canHost?: boolean
+  isAdmin?: boolean
   rating?: number
   reviewsCount?: number
   joinedDate: string
@@ -105,6 +107,7 @@ export interface Booking {
   listingId: string
   tutorId: string
   petId: string
+  petIds?: string[]
   checkIn: string
   checkOut: string
   nights: number

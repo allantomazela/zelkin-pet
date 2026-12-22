@@ -1,0 +1,152 @@
+{
+  "ameixa": {
+    "nome": "Ameixa",
+    "hex": "#35124A",
+    "rgb": [
+      53,
+      18,
+      74
+    ],
+    "uso": "Títulos, textos e fundos escuros"
+  },
+  "coral": {
+    "nome": "Coral",
+    "hex": "#FF6F59",
+    "rgb": [
+      255,
+      111,
+      89
+    ],
+    "uso": "Botão principal e destaques, com texto em ameixa"
+  },
+  "lilas": {
+    "nome": "Lilás",
+    "hex": "#B98AE8",
+    "rgb": [
+      185,
+      138,
+      232
+    ],
+    "uso": "Apoio, ilustrações e etiquetas"
+  },
+  "lilas-claro": {
+    "nome": "Lilás claro",
+    "hex": "#FAF5FC",
+    "rgb": [
+      250,
+      245,
+      252
+    ],
+    "uso": "Fundo das páginas"
+  },
+  "ameixa-media": {
+    "nome": "Ameixa média",
+    "hex": "#5E2B7E",
+    "rgb": [
+      94,
+      43,
+      126
+    ],
+    "uso": "Links e botões secundários"
+  },
+  "coral-forte": {
+    "nome": "Coral forte",
+    "hex": "#F75A42",
+    "rgb": [
+      247,
+      90,
+      66
+    ],
+    "uso": "Botão principal com o mouse em cima"
+  },
+  "coral-suave": {
+    "nome": "Coral suave",
+    "hex": "#FFE4DE",
+    "rgb": [
+      255,
+      228,
+      222
+    ],
+    "uso": "Fundo de avisos e cartões"
+  },
+  "lilas-suave": {
+    "nome": "Lilás suave",
+    "hex": "#EBDDFA",
+    "rgb": [
+      235,
+      221,
+      250
+    ],
+    "uso": "Fundo de etiquetas e ícones"
+  },
+  "texto-suave": {
+    "nome": "Texto suave",
+    "hex": "#66547A",
+    "rgb": [
+      102,
+      84,
+      122
+    ],
+    "uso": "Textos secundários e legendas"
+  },
+  "borda": {
+    "nome": "Borda",
+    "hex": "#E3D6EC",
+    "rgb": [
+      227,
+      214,
+      236
+    ],
+    "uso": "Linhas e contornos decorativos"
+  },
+  "campo": {
+    "nome": "Contorno de campo",
+    "hex": "#8E7BA1",
+    "rgb": [
+      142,
+      123,
+      161
+    ],
+    "uso": "Contorno de campos de formulário"
+  },
+  "branco": {
+    "nome": "Branco",
+    "hex": "#FFFFFF",
+    "rgb": [
+      255,
+      255,
+      255
+    ],
+    "uso": "Cartões"
+  },
+  "sucesso": {
+    "nome": "Sucesso",
+    "hex": "#1B7449",
+    "rgb": [
+      27,
+      116,
+      73
+    ],
+    "uso": "Reserva confirmada, perfil verificado"
+  },
+  "alerta": {
+    "nome": "Alerta",
+    "hex": "#8A5200",
+    "rgb": [
+      138,
+      82,
+      0
+    ],
+    "uso": "Pendências"
+  },
+  "erro": {
+    "nome": "Erro",
+    "hex": "#B3261E",
+    "rgb": [
+      179,
+      38,
+      30
+    ],
+    "uso": "Erros e cancelamentos"
+  }
+}

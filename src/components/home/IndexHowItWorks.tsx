@@ -1,0 +1,111 @@
+import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+
+export function IndexHowItWorks() {
+  return (
+    <>
+      <section id="como-funciona" className="py-20 bg-white border-t border-gray-100">
+        <div className="max-w-[1200px] mx-auto px-4">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#35124A] bg-[#EBDDFA] px-3.5 py-1 rounded-full">
+              Simples & Seguro
+            </span>
+            <h2 className="text-3xl font-extrabold text-[#35124A] tracking-tight mt-3 mb-3">
+              Como Funciona o Zelkin Pet
+            </h2>
+            <p className="text-sm text-[#66547A]">
+              Do check-in ao retorno para casa, garantimos bem-estar e tranquilidade para você e seu
+              bichinho.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+            <HowItWorksCard
+              step="1"
+              title="Cadastre seu pet"
+              description="Crie a ficha médica e comportamental do seu cão ou gato, com carteira de vacinas, preferências, hábitos e contato de emergência."
+            >
+              <div className="mt-6 pt-4 border-t border-gray-200/60">
+                <Link
+                  to="/pets/novo"
+                  className="text-xs font-bold text-[#35124A] hover:text-[#F75A42] flex items-center gap-1"
+                >
+                  Cadastrar meu pet agora <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </HowItWorksCard>
+            <HowItWorksCard
+              step="2"
+              title="Encontre o anfitrião ideal"
+              description="Filtre por quintal gramado, telas de proteção, ausência de outros pets e proximidade veterinária. Reserve com aprovação em até 24h ou instantaneamente."
+            >
+              <div className="mt-6 pt-4 border-t border-gray-200/60">
+                <span className="text-xs font-semibold text-gray-500 flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FF6F59]" /> Anfitriões 100% verificados
+                </span>
+              </div>
+            </HowItWorksCard>
+            <HowItWorksCard
+              step="3"
+              title="Acompanhe com diário de bordo"
+              description="Receba fotos diárias, atualizações de humor, registros de alimentação e passeios direto no chat durante toda a estadia do pet."
+            >
+              <div className="mt-6 pt-4 border-t border-gray-200/60">
+                <span className="text-xs font-semibold text-gray-500 flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FF6F59]" /> Suporte & vistoria com fotos
+                </span>
+              </div>
+            </HowItWorksCard>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 bg-[#35124A] text-white">
+        <div className="max-w-[1200px] mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="max-w-xl">
+            <span className="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+              Renda Extra com Amor por Pets
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mt-3 mb-2">
+              Você tem espaço seguro e adora animais?
+            </h2>
+            <p className="text-sm text-white/90 leading-relaxed">
+              Torne-se um Anfitrião Zelkin Pet, defina suas próprias tarifas, escolha as datas
+              disponíveis e receba pets adoráveis na sua casa com proteção completa.
+            </p>
+          </div>
+          <Link to="/host">
+            <Button className="bg-[#FF6F59] text-[#35124A] hover:bg-[#F75A42] text-sm font-extrabold px-8 py-6 rounded-2xl shadow-xl btn-hover-effect">
+              Acessar Painel do Anfitrião
+            </Button>
+          </Link>
+        </div>
+      </section>
+    </>
+  )
+}
+
+function HowItWorksCard({
+  step,
+  title,
+  description,
+  children,
+}: {
+  step: string
+  title: string
+  description: string
+  children: ReactNode
+}) {
+  return (
+    <div className="bg-[#FAF5FC] rounded-3xl p-8 border border-gray-100 card-shadow relative group hover:border-[#FF6F59]/40 transition-all">
+      <div className="w-14 h-14 rounded-2xl bg-[#EBDDFA] text-[#35124A] flex items-center justify-center font-extrabold text-xl mb-6 shadow-sm group-hover:scale-110 transition-transform">
+        {step}
+      </div>
+      <h3 className="text-lg font-bold text-gray-900 mb-2">{title}</h3>
+      <p className="text-sm text-[#66547A] leading-relaxed">{description}</p>
+      {children}
+    </div>
+  )
+}
