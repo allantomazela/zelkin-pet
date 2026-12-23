@@ -134,8 +134,10 @@ export default function ListingDetails() {
           serviceFee={price.serviceFee}
           totalCost={price.stayTotal}
           hasEligiblePet={hasEligiblePet}
-          onCheckInChange={setCheckIn}
-          onCheckOutChange={setCheckOut}
+          onDatesChange={(nextCheckIn, nextCheckOut) => {
+            setCheckIn(nextCheckIn)
+            setCheckOut(nextCheckOut)
+          }}
           onPetsCountChange={setPetsCount}
           onBook={handleBookClick}
         />

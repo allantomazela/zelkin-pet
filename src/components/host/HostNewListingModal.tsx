@@ -20,6 +20,8 @@ import {
 } from '@/components/ui/select'
 import { useToast } from '@/hooks/use-toast'
 import { uploadPublicMedia } from '@/services/storage'
+import { isKnownCity } from '@/lib/brazilLocations'
+import { HostListingAddressFields } from '@/components/host/HostListingAddressFields'
 import type { Listing, SpaceType } from '@/types'
 
 type NewListingPayload = Omit<
@@ -64,8 +66,13 @@ export function HostNewListingModal({
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
-    if (!title.trim() || !city.trim() || state.trim().length !== 2 || !neighborhood.trim()) {
+    if (!title.trim() || !city.trim() || !state.trim() || !neighborhood.trim()) {
       toast({ title: 'Preencha título, cidade, estado e bairro', variant: 'destructive' })
+      return
+    }
+
+    if (!isKnownCity(city, state)) {
+      toast({ title: 'Escolha uma cidade válida para o estado selecionado', variant: 'destructive' })
       return
     }
 
@@ -149,54 +156,30 @@ export function HostNewListingModal({
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <Label className="text-xs font-bold text-gray-700 block mb-1">Tipo de Espaço *</Label>
-              <Select value={spaceType} onValueChange={(value) => setSpaceType(value as SpaceType)}>
-                <SelectTrigger className="rounded-xl">
-                  <SelectValue placeholder="Selecione o tipo" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="Hospedagem domiciliar">Hospedagem domiciliar</SelectItem>
-                  <SelectItem value="Daycare (creche diurna)">Daycare (creche diurna)</SelectItem>
-                  <SelectItem value="Casa inteira pet-friendly">Casa inteira pet-friendly</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div>
-              <Label className="text-xs font-bold text-gray-700 block mb-1">Cidade *</Label>
-              <Input
-                placeholder="Ex: São Paulo"
-                value={city}
-                onChange={(event) => setCity(event.target.value)}
-                className="rounded-xl"
-                required
-              />
-            </div>
-            <div>
-              <Label className="text-xs font-bold text-gray-700 block mb-1">Estado *</Label>
-              <Input
-                placeholder="Ex: SP"
-                value={state}
-                maxLength={2}
-                onChange={(event) => setState(event.target.value)}
-                className="rounded-xl"
-                required
-              />
-            </div>
+          <div>
+            <Label className="text-xs font-bold text-gray-700 block mb-1">Tipo de Espaço *</Label>
+            <Select value={spaceType} onValueChange={(value) => setSpaceType(value as SpaceType)}>
+              <SelectTrigger className="rounded-xl">
+                <SelectValue placeholder="Selecione o tipo" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="Hospedagem domiciliar">Hospedagem domiciliar</SelectItem>
+                <SelectItem value="Daycare (creche diurna)">Daycare (creche diurna)</SelectItem>
+                <SelectItem value="Casa inteira pet-friendly">Casa inteira pet-friendly</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
+          <HostListingAddressFields
+            city={city}
+            state={state}
+            neighborhood={neighborhood}
+            onCityChange={setCity}
+            onStateChange={setState}
+            onNeighborhoodChange={setNeighborhood}
+          />
+
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <Label className="text-xs font-bold text-gray-700 block mb-1">Bairro *</Label>
-              <Input
-                placeholder="Ex: Moema"
-                value={neighborhood}
-                onChange={(event) => setNeighborhood(event.target.value)}
-                className="rounded-xl"
-                required
-              />
-            </div>
             <div>
               <Label className="text-xs font-bold text-gray-700 block mb-1">Preço Diária (R$) *</Label>
               <Input

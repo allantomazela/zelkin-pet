@@ -19,7 +19,7 @@ export function IndexFilters({
   onClearFilters,
 }: IndexFiltersProps) {
   return (
-    <section className="py-8 bg-white border-b border-gray-100">
+    <section className="sticky top-[5.25rem] z-20 py-6 bg-white/95 backdrop-blur-md border-b border-gray-100">
       <div className="max-w-[1200px] mx-auto px-4">
         <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none">
           {PET_CATEGORIES.map((category) => {

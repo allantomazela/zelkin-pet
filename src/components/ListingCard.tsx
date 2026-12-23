@@ -104,7 +104,7 @@ export function ListingCard({ listing }: ListingCardProps) {
           <div className="flex items-center justify-between gap-2 mb-1">
             <span className="flex items-center gap-1 text-xs text-[#66547A] font-medium truncate">
               <MapPin className="w-3.5 h-3.5 text-[#FF6F59] flex-shrink-0" />
-              {listing.address.neighborhood}, {listing.address.city}
+              {listing.address.neighborhood}, {listing.address.city} - {listing.address.state}
             </span>
             <ListingRating rating={listing.rating} reviewsCount={listing.reviewsCount} compact />
           </div>

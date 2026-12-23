@@ -1,5 +1,6 @@
 import { ShieldCheck, Star, Zap } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { DateRangeField } from '@/components/search/DateRangeField'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import type { Listing } from '@/types'
 
@@ -14,8 +15,7 @@ interface ListingBookingCardProps {
   serviceFee: number
   totalCost: number
   hasEligiblePet: boolean
-  onCheckInChange: (value: string) => void
-  onCheckOutChange: (value: string) => void
+  onDatesChange: (checkIn: string, checkOut: string) => void
   onPetsCountChange: (value: number) => void
   onBook: () => void
 }
@@ -31,11 +31,11 @@ export function ListingBookingCard({
   serviceFee,
   totalCost,
   hasEligiblePet,
-  onCheckInChange,
-  onCheckOutChange,
+  onDatesChange,
   onPetsCountChange,
   onBook,
 }: ListingBookingCardProps) {
+  const hasStayDates = Boolean(checkIn && checkOut)
   return (
     <div className="lg:col-span-4">
       <div className="sticky top-28 bg-white rounded-3xl p-6 border border-gray-200 shadow-xl space-y-6">
@@ -52,30 +52,12 @@ export function ListingBookingCard({
         </div>
 
         <div className="border border-gray-200 rounded-2xl overflow-hidden text-xs">
-          <div className="grid grid-cols-2 divide-x divide-gray-200">
-            <div className="p-3 bg-gray-50/50">
-              <label className="block text-[10px] font-bold uppercase text-gray-400 mb-1">
-                CHECK-IN
-              </label>
-              <input
-                type="date"
-                value={checkIn}
-                onChange={(event) => onCheckInChange(event.target.value)}
-                className="w-full bg-transparent font-semibold text-gray-800 focus:outline-none"
-              />
-            </div>
-            <div className="p-3 bg-gray-50/50">
-              <label className="block text-[10px] font-bold uppercase text-gray-400 mb-1">
-                CHECK-OUT
-              </label>
-              <input
-                type="date"
-                value={checkOut}
-                onChange={(event) => onCheckOutChange(event.target.value)}
-                className="w-full bg-transparent font-semibold text-gray-800 focus:outline-none"
-              />
-            </div>
-          </div>
+          <DateRangeField
+            variant="booking"
+            checkIn={checkIn}
+            checkOut={checkOut}
+            onChange={onDatesChange}
+          />
 
           <div className="p-3 border-t border-gray-200 flex items-center justify-between">
             <div>
@@ -145,7 +127,14 @@ export function ListingBookingCard({
           <span className="text-2xl font-extrabold text-[#35124A]">R$ {totalCost.toFixed(2)}</span>
         </div>
 
-        {listing.isInstantBook ? (
+        {!hasStayDates ? (
+          <Button
+            disabled
+            className="w-full bg-gray-200 text-gray-500 font-bold py-6 rounded-2xl cursor-not-allowed"
+          >
+            Escolha o período da estadia
+          </Button>
+        ) : listing.isInstantBook ? (
           hasEligiblePet ? (
             <Button
               onClick={onBook}

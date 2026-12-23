@@ -1,8 +1,30 @@
+import { format } from 'date-fns'
+import { ptBR } from 'date-fns/locale'
+
 export function toIsoDate(date: Date): string {
   const year = date.getFullYear()
   const month = String(date.getMonth() + 1).padStart(2, '0')
   const day = String(date.getDate()).padStart(2, '0')
   return `${year}-${month}-${day}`
+}
+
+export function parseIsoDate(isoDate: string): Date | undefined {
+  if (!isoDate) return undefined
+  const date = new Date(`${isoDate}T00:00:00`)
+  return Number.isNaN(date.getTime()) ? undefined : date
+}
+
+export function formatShortBrDate(isoDate: string): string {
+  const date = parseIsoDate(isoDate)
+  if (!date) return ''
+  return format(date, 'd MMM', { locale: ptBR })
+}
+
+export function formatStayRange(checkIn: string, checkOut: string): string {
+  if (!checkIn && !checkOut) return 'Adicionar datas'
+  if (checkIn && !checkOut) return `${formatShortBrDate(checkIn)}  →  saída`
+  if (!checkIn && checkOut) return `entrada  →  ${formatShortBrDate(checkOut)}`
+  return `${formatShortBrDate(checkIn)}  →  ${formatShortBrDate(checkOut)}`
 }
 
 export function addDays(base: Date, days: number): Date {

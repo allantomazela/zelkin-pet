@@ -1,5 +1,7 @@
 import { Booking, Listing } from '@/types'
 import { eachDateInRange } from '@/lib/dates'
+import { findStateByLocationQuery } from '@/lib/brazilLocations'
+import { normalizeSearchText } from '@/lib/searchText'
 
 interface ListingSearchInput {
   listings: Listing[]
@@ -14,14 +16,6 @@ interface ListingSearchInput {
   spaceType?: string
 }
 
-function normalizeSearchText(value: string): string {
-  return value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim()
-}
-
 function matchesListingLocation(listing: Listing, location: string): boolean {
   const query = normalizeSearchText(location)
   if (!query) return true
@@ -31,6 +25,11 @@ function matchesListingLocation(listing: Listing, location: string): boolean {
   const state = normalizeSearchText(listing.address.state)
   const cityState = `${city}, ${state}`
   const haystack = `${city} ${neighborhood} ${state}`
+  const matchedState = findStateByLocationQuery(location)
+
+  if (matchedState && listing.address.state.trim().toUpperCase() === matchedState.uf) {
+    return true
+  }
 
   if (
     haystack.includes(query) ||

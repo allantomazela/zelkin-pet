@@ -348,4 +348,12 @@
   .star-pop:hover {
     transform: scale(1.25);
   }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
 }
