@@ -1,7 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import type { Session } from '@supabase/supabase-js'
 import type { Booking, ChatMessage, DoubleBlindReview, Listing, Pet, User } from '@/types'
 import { GUEST_USER } from '@/lib/guestUser'
 import { createDefaultPetCounts } from '@/lib/petSpecies'
+import { buildSessionFallbackUser } from '@/lib/sessionUser'
 import { isSupabaseConfigured, supabase } from '@/lib/supabase'
 import { useToast } from '@/hooks/use-toast'
 import { loadAppData, type BusyRange } from '@/services/remoteData'
@@ -29,6 +31,7 @@ const DataContext = createContext<DataContextType | undefined>(undefined)
 export function DataProvider({ children }: { children: ReactNode }) {
   const { toast } = useToast()
   const [sessionUserId, setSessionUserId] = useState<string | null>(null)
+  const [sessionFallbackUser, setSessionFallbackUser] = useState<User | null>(null)
   const [authReady, setAuthReady] = useState(!isSupabaseConfigured)
   const [users, setUsers] = useState<User[]>([])
   const [pets, setPets] = useState<Pet[]>([])
@@ -45,7 +48,8 @@ export function DataProvider({ children }: { children: ReactNode }) {
     selectedCategory: '',
   })
 
-  const currentUser = users.find((user) => user.id === sessionUserId) ?? GUEST_USER
+  const currentUser =
+    users.find((user) => user.id === sessionUserId) ?? sessionFallbackUser ?? GUEST_USER
 
   const refresh = useCallback(async (userId?: string | null) => {
     if (!isSupabaseConfigured) return
@@ -63,8 +67,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
     if (!supabase) return
     let cancelled = false
 
-    const applySession = async (userId: string | null, markReady: boolean) => {
+    const applySession = async (session: Session | null, markReady: boolean) => {
+      const userId = session?.user.id ?? null
       setSessionUserId(userId)
+      setSessionFallbackUser(session ? buildSessionFallbackUser(session) : null)
       try {
         await refresh(userId)
       } catch (error) {
@@ -79,11 +85,16 @@ export function DataProvider({ children }: { children: ReactNode }) {
     }
 
     supabase.auth.getSession().then(({ data }) => {
-      void applySession(data.session?.user.id ?? null, true)
+      void applySession(data.session, true)
     })
 
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      void applySession(session?.user.id ?? null, true)
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'TOKEN_REFRESHED') {
+        setSessionUserId(session?.user.id ?? null)
+        setSessionFallbackUser(session ? buildSessionFallbackUser(session) : null)
+        return
+      }
+      void applySession(session, true)
     })
 
     return () => {
@@ -207,7 +218,19 @@ export function DataProvider({ children }: { children: ReactNode }) {
         })
       },
     }),
-    [authReady, bookings, busyRanges, currentUser, listings, messages, pets, reviews, searchFilters, sessionUserId, users],
+    [
+      authReady,
+      bookings,
+      busyRanges,
+      currentUser,
+      listings,
+      messages,
+      pets,
+      reviews,
+      searchFilters,
+      sessionUserId,
+      users,
+    ],
   )
 
   return <DataContext.Provider value={value}>{children}</DataContext.Provider>

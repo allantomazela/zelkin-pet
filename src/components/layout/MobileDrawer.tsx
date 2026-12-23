@@ -10,7 +10,7 @@ interface MobileDrawerProps {
 }
 
 export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
-  const { currentUser } = useData()
+  const { currentUser, isAuthenticated } = useData()
   const location = useLocation()
 
   if (!open) return null
@@ -61,10 +61,10 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
 
           <div className="pt-4 border-t border-gray-100 mt-4">
             <Link
-              to={currentUser.canHost ? '/host' : currentUser.id ? '/seja-anfitriao' : '/login'}
+              to={currentUser.canHost ? '/host' : isAuthenticated ? '/seja-anfitriao' : '/login'}
               className="block px-4 py-3 rounded-2xl text-base font-semibold text-[#35124A] bg-[#EBDDFA]"
             >
-              {currentUser.canHost ? 'Painel do Anfitrião' : currentUser.id ? 'Seja um Anfitrião' : 'Entrar'}
+              {currentUser.canHost ? 'Painel do Anfitrião' : isAuthenticated ? 'Seja um Anfitrião' : 'Entrar'}
             </Link>
           </div>
         </nav>

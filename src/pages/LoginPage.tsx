@@ -1,5 +1,6 @@
-import { FormEvent, useState } from 'react'
+import { FormEvent, useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useData } from '@/context/DataContext'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -13,8 +14,16 @@ export default function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const { toast } = useToast()
+  const { isAuthenticated, authReady } = useData()
   const from = (location.state as { from?: string } | null)?.from
   const redirectTo = from?.startsWith('/') && !from.startsWith('//') ? from : '/'
+
+  useEffect(() => {
+    if (authReady && isAuthenticated) {
+      navigate(redirectTo, { replace: true })
+    }
+  }, [authReady, isAuthenticated, navigate, redirectTo])
+
   const [mode, setMode] = useState<'login' | 'signup'>('login')
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
@@ -32,14 +41,14 @@ export default function LoginPage() {
           password,
           options: {
             data: { full_name: fullName.trim() },
-            emailRedirectTo: `${window.location.origin}/login`,
+            emailRedirectTo: `${window.location.origin}/`,
           },
         })
         if (error) throw error
         if (!data.session) {
           toast({
-            title: 'Confira seu e-mail',
-            description: 'Enviamos um link para confirmar a conta antes do primeiro acesso.',
+            title: 'Cadastro realizado com sucesso',
+            description: 'Enviamos um e-mail para você confirmar a conta e entrar na plataforma.',
           })
           return
         }

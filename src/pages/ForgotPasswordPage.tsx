@@ -9,7 +9,7 @@ import { PAGE_META } from '@/lib/pageMeta'
 import { requireSupabase } from '@/lib/requireSupabase'
 
 const RESET_SENT_MESSAGE =
-  'Se este e-mail estiver cadastrado, enviaremos um link para criar uma nova senha.'
+  'Se este e-mail estiver cadastrado, enviaremos um link para você criar uma nova senha e continuar conectado.'
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('')

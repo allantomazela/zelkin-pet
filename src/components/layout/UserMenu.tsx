@@ -12,10 +12,14 @@ import {
 import { useData } from '@/context/DataContext'
 
 export function UserMenu() {
-  const { currentUser, signOut } = useData()
+  const { currentUser, isAuthenticated, authReady, signOut } = useData()
   const navigate = useNavigate()
 
-  if (!currentUser.id) {
+  if (!authReady) {
+    return <span className="inline-flex h-10 w-10 rounded-full bg-[#EBDDFA]" aria-hidden="true" />
+  }
+
+  if (!isAuthenticated) {
     return (
       <Link
         to="/login"
