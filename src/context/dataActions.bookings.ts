@@ -1,4 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react'
+import { MEDIA_FALLBACK } from '@/lib/mediaFallback'
 import type { Booking, ChatMessage, DailyLogEntry, User } from '@/types'
 
 type ToastFn = (input: { title: string; description?: string; variant?: 'destructive' }) => void
@@ -121,7 +122,7 @@ export function createBookingActions(
                 status: 'in_progress',
                 checkInInspection: {
                   completed: true,
-                  photo: photo || 'https://img.usecurling.com/p/600/400?q=dog+checkin+safety',
+                  photo: photo || MEDIA_FALLBACK,
                   notes: notes || 'Check-in e vistoria concluídos com sucesso.',
                   completedAt: timeStr,
                 },

@@ -1,4 +1,5 @@
 import { BookingStatusBadge } from '@/components/reservations/BookingStatusBadge'
+import { MEDIA_FALLBACK } from '@/lib/mediaFallback'
 import type { Booking, Listing, Pet } from '@/types'
 
 const RESERVATION_TABS = [
@@ -74,7 +75,7 @@ export function ReservationsList({
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div className="flex items-center gap-3">
                     <img
-                      src={pet?.photo || 'https://img.usecurling.com/p/100/100?q=dog'}
+                      src={pet?.photo || MEDIA_FALLBACK}
                       alt={pet?.name}
                       className="w-12 h-12 rounded-xl object-cover ring-1 ring-gray-200"
                     />

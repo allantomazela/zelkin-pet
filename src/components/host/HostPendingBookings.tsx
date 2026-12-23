@@ -2,6 +2,7 @@ import { CheckCircle2, Eye, XCircle } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useData } from '@/context/DataContext'
+import { MEDIA_FALLBACK } from '@/lib/mediaFallback'
 import type { Booking } from '@/types'
 
 interface HostPendingBookingsProps {
@@ -58,7 +59,7 @@ export function HostPendingBookings({
               >
                 <div className="flex items-center gap-4">
                   <img
-                    src={pet?.photo || 'https://img.usecurling.com/p/200/200?q=dog'}
+                    src={pet?.photo || MEDIA_FALLBACK}
                     alt={pet?.name || 'Pet'}
                     className="w-16 h-16 rounded-2xl object-cover ring-2 ring-[#FF6F59]/40"
                   />

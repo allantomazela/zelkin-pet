@@ -1,6 +1,0 @@
-export { MOCK_USERS } from './mock/mockUsers'
-export { MOCK_PETS } from './mock/mockPets'
-export { MOCK_LISTINGS } from './mock/mockListings'
-export { MOCK_BOOKINGS } from './mock/mockBookings'
-export { MOCK_CHAT_MESSAGES } from './mock/mockMessages'
-export { MOCK_REVIEWS } from './mock/mockReviews'

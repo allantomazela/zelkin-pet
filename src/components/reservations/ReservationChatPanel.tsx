@@ -4,6 +4,7 @@ import { Camera, CheckCircle2, Clock, Send, ShieldCheck, Star } from 'lucide-rea
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { DailyLogCard } from '@/components/reservations/DailyLogCard'
+import { MEDIA_FALLBACK } from '@/lib/mediaFallback'
 import type { Booking, ChatMessage, Pet, User } from '@/types'
 
 interface ReservationChatPanelProps {
@@ -42,7 +43,7 @@ export function ReservationChatPanel({
       <div className="p-4 border-b border-gray-100 bg-[#FAF5FC] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <img
-            src={counterpart?.avatar || 'https://img.usecurling.com/ppl/medium?seed=1'}
+            src={counterpart?.avatar || MEDIA_FALLBACK}
             alt=""
             className="w-11 h-11 rounded-full object-cover ring-2 ring-[#FF6F59]"
           />
