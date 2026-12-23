@@ -27,8 +27,8 @@ export function DateRangeCalendarPanel({
   const waitingForCheckout = Boolean(checkIn) && !checkOut
   const nights = checkIn && checkOut ? nightsBetween(checkIn, checkOut) : 0
   const previewRange = useMemo(
-    () => buildPreviewRange(checkIn, hoveredDate),
-    [checkIn, hoveredDate],
+    () => (waitingForCheckout ? buildPreviewRange(checkIn, hoveredDate) : undefined),
+    [waitingForCheckout, checkIn, hoveredDate],
   )
 
   const handleSelect = (_range: DateRange | undefined, triggerDate: Date) => {
@@ -87,22 +87,23 @@ export function DateRangeCalendarPanel({
         onDayMouseLeave={() => setHoveredDate(undefined)}
         modifiers={{ preview: previewRange }}
         modifiersClassNames={{
-          preview: 'bg-[#FAF5FC] text-[#35124A]',
+          preview: 'bg-[#F3E8FB] text-[#35124A]',
         }}
         labels={{
           labelPrevious: () => 'Mês anterior',
           labelNext: () => 'Próximo mês',
         }}
-        className="mx-auto p-0 [--cell-size:2.35rem]"
+        className="mx-auto bg-white p-0 [--cell-size:2.35rem]"
         classNames={{
           months: 'relative flex flex-col gap-4 md:flex-row md:gap-6',
           month: 'flex w-full flex-col gap-2',
+          day: 'group/day relative flex flex-1 items-center justify-center select-none p-0 text-center',
           range_start: 'bg-[#EBDDFA] rounded-l-full',
           range_middle: 'bg-[#EBDDFA] rounded-none',
           range_end: 'bg-[#EBDDFA] rounded-r-full',
           today: 'font-bold text-[#35124A]',
           day_button:
-            'data-[range-start=true]:bg-[#FF6F59] data-[range-start=true]:text-[#35124A] data-[range-end=true]:bg-[#FF6F59] data-[range-end=true]:text-[#35124A] data-[range-middle=true]:bg-transparent data-[range-middle=true]:rounded-none',
+            'data-[range-start=true]:bg-[#FF6F59] data-[range-start=true]:text-[#35124A] data-[range-start=true]:rounded-full data-[range-end=true]:bg-[#FF6F59] data-[range-end=true]:text-[#35124A] data-[range-end=true]:rounded-full data-[range-middle=true]:bg-[#EBDDFA] data-[range-middle=true]:text-[#35124A] data-[range-middle=true]:rounded-none data-[range-middle=true]:w-full data-[range-middle=true]:hover:bg-[#EBDDFA] data-[preview=true]:bg-[#F3E8FB] data-[preview=true]:text-[#35124A] data-[preview=true]:rounded-none data-[preview=true]:w-full data-[preview=true]:hover:bg-[#F3E8FB]',
         }}
       />
 
