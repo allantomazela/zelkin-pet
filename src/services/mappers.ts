@@ -118,7 +118,7 @@ export function mapProfile(row: ProfileRow): User {
     name: row.full_name || row.email,
     email: row.email,
     avatar: row.avatar_url || '/brand/logo/simbolo-colorido.svg',
-    role: row.is_admin ? 'admin' : row.can_host ? 'host' : 'tutor',
+    role: row.can_host ? 'host' : row.is_admin ? 'admin' : 'tutor',
     bio: row.bio,
     phone: row.phone,
     isHostVerified: row.is_host_verified,

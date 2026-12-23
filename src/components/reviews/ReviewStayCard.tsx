@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock, Lock, Star, Unlock } from 'lucide-react'
+import { CheckCircle2, Lock, Star, Unlock } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { Booking, DoubleBlindReview, Listing, Pet, User } from '@/types'
@@ -12,7 +12,6 @@ interface ReviewStayCardProps {
   review?: DoubleBlindReview
   isHost: boolean
   onOpenReview: (bookingId: string) => void
-  onSimulateReveal: (reviewId: string) => void
 }
 
 export function ReviewStayCard({
@@ -24,7 +23,6 @@ export function ReviewStayCard({
   review,
   isHost,
   onOpenReview,
-  onSimulateReveal,
 }: ReviewStayCardProps) {
   const tutorHasReviewed = !!review?.tutorReview
   const hostHasReviewed = !!review?.hostReview
@@ -83,17 +81,6 @@ export function ReviewStayCard({
             </div>
           )}
 
-          {!isRevealed && review && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => onSimulateReveal(review.id)}
-              className="text-[11px] font-bold border-amber-300 text-amber-800 hover:bg-amber-50 rounded-xl flex items-center gap-1"
-            >
-              <Clock className="w-3.5 h-3.5" />
-              Simular Fim dos 14 Dias (Revelar Agora)
-            </Button>
-          )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

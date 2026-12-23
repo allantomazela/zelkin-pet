@@ -1,11 +1,21 @@
 export default function TermsPage() {
   return (
-    <div className="max-w-[800px] mx-auto px-4 py-16 space-y-4">
+    <div className="max-w-[800px] mx-auto px-4 py-16 space-y-6">
       <h1 className="text-3xl text-[#35124A]">Termos de Uso</h1>
       <p className="text-[#66547A] leading-relaxed">
-        Estes termos serão publicados na versão de produção do Zelkin Pet. Enquanto o produto está
-        em fundação, o uso da plataforma de demonstração serve para validar jornadas de tutores e
-        anfitriões.
+        O Zelkin Pet conecta tutores e anfitriões para hospedagem e daycare de pets. Ao criar uma
+        conta, você se responsabiliza pelos dados informados, pelo cuidado do seu animal e pelo uso
+        respeitoso da plataforma.
+      </p>
+      <p className="text-[#66547A] leading-relaxed">
+        As reservas dependem da disponibilidade do anúncio e, quando o anfitrião exigir, da aprovação
+        da solicitação. O pagamento online ainda não está disponível; nenhuma cobrança de cartão é
+        feita no momento da reserva.
+      </p>
+      <p className="text-[#66547A] leading-relaxed">
+        Conteúdos falsos, ofensivos ou que coloquem pessoas ou animais em risco podem ser removidos,
+        e a conta pode ser suspensa. Estes termos serão atualizados quando o pagamento e as regras
+        comerciais definitivas entrarem em operação.
       </p>
     </div>
   )

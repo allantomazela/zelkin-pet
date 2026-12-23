@@ -73,12 +73,14 @@ export default function HostDashboard() {
     <div className="max-w-[1200px] mx-auto px-4 py-8 space-y-10">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <Badge className="bg-[#FEF3C7] text-[#B45309] font-bold text-xs flex items-center gap-1 border border-[#FDE68A]">
-              <Award className="w-3.5 h-3.5 fill-[#B45309]" />
-              Super Host Zelkin Pet
-            </Badge>
-          </div>
+          {currentUser.isSuperHost ? (
+            <div className="flex items-center gap-2 mb-1">
+              <Badge className="bg-[#FEF3C7] text-[#B45309] font-bold text-xs flex items-center gap-1 border border-[#FDE68A]">
+                <Award className="w-3.5 h-3.5 fill-[#B45309]" />
+                Super Host Zelkin Pet
+              </Badge>
+            </div>
+          ) : null}
           <h1 className="text-3xl font-extrabold text-[#35124A] tracking-tight">
             Painel do Anfitrião
           </h1>

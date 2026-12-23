@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -9,7 +9,10 @@ import { useToast } from '@/hooks/use-toast'
 
 export default function LoginPage() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { toast } = useToast()
+  const from = (location.state as { from?: string } | null)?.from
+  const redirectTo = from?.startsWith('/') && !from.startsWith('//') ? from : '/'
   const [mode, setMode] = useState<'login' | 'signup'>('login')
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
@@ -42,7 +45,7 @@ export default function LoginPage() {
         const { error } = await client.auth.signInWithPassword({ email, password })
         if (error) throw error
       }
-      navigate('/')
+      navigate(redirectTo)
     } catch (error) {
       toast({
         title: 'Não foi possível entrar',

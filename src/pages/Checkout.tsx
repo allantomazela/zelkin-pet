@@ -34,10 +34,6 @@ export default function Checkout() {
   )
   const [healthInstructions, setHealthInstructions] = useState('')
   const [acceptedPolicy, setAcceptedPolicy] = useState(false)
-  const [cardNumber, setCardNumber] = useState('')
-  const [cardHolder, setCardHolder] = useState('')
-  const [cardExpiry, setCardExpiry] = useState('')
-  const [cardCvv, setCardCvv] = useState('')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -69,10 +65,6 @@ export default function Checkout() {
       selectedPets,
       petsCountParam,
       acceptedPolicy,
-      cardNumber,
-      cardHolder,
-      cardExpiry,
-      cardCvv,
     })
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
@@ -159,16 +151,7 @@ export default function Checkout() {
             }}
           />
           <CheckoutPaymentForm
-            cardNumber={cardNumber}
-            cardHolder={cardHolder}
-            cardExpiry={cardExpiry}
-            cardCvv={cardCvv}
-            errors={errors}
             isSubmitting={isSubmitting}
-            onCardNumberChange={setCardNumber}
-            onCardHolderChange={setCardHolder}
-            onCardExpiryChange={setCardExpiry}
-            onCardCvvChange={setCardCvv}
             onConfirm={handleConfirmReservation}
           />
         </div>

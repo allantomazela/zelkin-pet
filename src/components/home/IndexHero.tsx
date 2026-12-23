@@ -10,7 +10,7 @@ export function IndexHero() {
         <div className="inline-flex items-center gap-2 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full border border-[#FF6F59]/20 shadow-sm mb-6 animate-fade-in">
           <span className="flex h-2 w-2 rounded-full bg-[#FF6F59]"></span>
           <span className="text-xs font-bold text-[#35124A]">
-            Mais de 15.000 pets hospedados com carinho & segurança
+            Hospedagem e cuidado para o seu pet, com conversa e diário da estadia
           </span>
         </div>
 

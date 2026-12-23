@@ -21,8 +21,8 @@ export function SiteFooter() {
       return
     }
     toast({
-      title: 'Inscrição realizada! 🐾',
-      description: 'Você receberá dicas exclusivas e promoções pet-friendly.',
+      title: 'Lista de novidades ainda não está aberta',
+      description: 'Quando o envio de e-mails estiver ativo, este cadastro passará a funcionar.',
     })
     setNewsletterEmail('')
   }

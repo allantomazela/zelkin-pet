@@ -61,22 +61,35 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!supabase) return
-    supabase.auth.getSession().then(({ data }) => {
-      const userId = data.session?.user.id ?? null
+    let cancelled = false
+
+    const applySession = async (userId: string | null, markReady: boolean) => {
       setSessionUserId(userId)
-      setAuthReady(true)
-      refresh(userId).catch((error: Error) => {
-        toast({ title: 'Não foi possível carregar os dados', description: error.message, variant: 'destructive' })
-      })
+      try {
+        await refresh(userId)
+      } catch (error) {
+        toast({
+          title: 'Não foi possível carregar os dados',
+          description: error instanceof Error ? error.message : 'Tente novamente.',
+          variant: 'destructive',
+        })
+      } finally {
+        if (!cancelled && markReady) setAuthReady(true)
+      }
+    }
+
+    supabase.auth.getSession().then(({ data }) => {
+      void applySession(data.session?.user.id ?? null, true)
     })
 
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      const userId = session?.user.id ?? null
-      setSessionUserId(userId)
-      refresh(userId).catch(() => undefined)
+      void applySession(session?.user.id ?? null, true)
     })
 
-    return () => data.subscription.unsubscribe()
+    return () => {
+      cancelled = true
+      data.subscription.unsubscribe()
+    }
   }, [refresh, toast])
 
   useEffect(() => {
@@ -113,6 +126,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     () => ({
       currentUser,
       authReady,
+      isAuthenticated: Boolean(sessionUserId),
       setCurrentUser: () => undefined,
       users,
       pets,
@@ -192,7 +206,6 @@ export function DataProvider({ children }: { children: ReactNode }) {
           title: 'Avaliação enviada!',
         })
       },
-      simulateDoubleBlindReveal: () => undefined,
     }),
     [authReady, bookings, busyRanges, currentUser, listings, messages, pets, reviews, searchFilters, sessionUserId, users],
   )

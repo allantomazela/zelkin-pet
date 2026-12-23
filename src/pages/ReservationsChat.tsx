@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useData } from '@/context/DataContext'
 import { useToast } from '@/hooks/use-toast'
+import { userCanAccessBooking, isHostOfBooking } from '@/lib/bookingAccess'
 import { uploadPublicMedia } from '@/services/storage'
 import { CheckInDialog, CheckOutDialog } from '@/components/reservations/StayInspectionDialogs'
 import { DailyLogDialog, type PetMood } from '@/components/reservations/DailyLogDialog'
@@ -23,34 +24,30 @@ export default function ReservationsChat() {
   } = useData()
 
   const userBookings = bookings.filter((booking) =>
-    currentUser.role === 'host' ? true : booking.tutorId === currentUser.id,
+    userCanAccessBooking(booking, listings, currentUser.id),
   )
 
   const [activeTab, setActiveTab] = useState('all')
-  const [selectedBookingId, setSelectedBookingId] = useState(
-    userBookings[0]?.id || 'book-in-progress-1',
-  )
+  const [selectedBookingId, setSelectedBookingId] = useState(userBookings[0]?.id || '')
   const [inputText, setInputText] = useState('')
   const [dailyLogModalOpen, setDailyLogModalOpen] = useState(false)
   const [checkInModalOpen, setCheckInModalOpen] = useState(false)
   const [checkOutModalOpen, setCheckOutModalOpen] = useState(false)
   const [logNotes, setLogNotes] = useState('')
   const [logMood, setLogMood] = useState<PetMood>('feliz')
-  const [logFeeding, setLogFeeding] = useState('Comeu toda a porção de ração com ótimo apetite.')
+  const [logFeeding, setLogFeeding] = useState('')
   const [logMedication, setLogMedication] = useState('')
-  const [logWalks] = useState('Passeio no gramado e brincadeira na piscina.')
+  const [logWalks] = useState('')
   const [logPhotoFile, setLogPhotoFile] = useState<File | null>(null)
   const { toast } = useToast()
   const [ciCoatHealthy, setCiCoatHealthy] = useState(true)
   const [ciGatesInspected, setCiGatesInspected] = useState(true)
   const [ciNetsChecked, setCiNetsChecked] = useState(true)
   const [ciNoToxicPlants, setCiNoToxicPlants] = useState(true)
-  const [ciNotes, setCiNotes] = useState(
-    'Pet chegou muito saudável e tranquilo. Portões conferidos.',
-  )
+  const [ciNotes, setCiNotes] = useState('')
   const [coTutorConfirmed, setCoTutorConfirmed] = useState(true)
   const [coHostConfirmed, setCoHostConfirmed] = useState(true)
-  const [coNotes] = useState('Hospedagem perfeita, sem avarias e pet devolvido com saúde.')
+  const [coNotes] = useState('')
 
   const selectedBooking = bookings.find((booking) => booking.id === selectedBookingId) || userBookings[0]
   const currentListing = listings.find((listing) => listing.id === selectedBooking?.listingId)
@@ -72,6 +69,14 @@ export default function ReservationsChat() {
   const handlePublishDailyLog = async (event: FormEvent) => {
     event.preventDefault()
     if (!selectedBooking) return
+    if (!logNotes.trim()) {
+      toast({
+        title: 'Descreva o dia do pet',
+        description: 'O diário precisa de uma observação real da estadia.',
+        variant: 'destructive',
+      })
+      return
+    }
     try {
       const photo = logPhotoFile
         ? await uploadPublicMedia('stay-photos', currentUser.id, logPhotoFile)
@@ -79,7 +84,7 @@ export default function ReservationsChat() {
       addDailyLogEntry(selectedBooking.id, {
         date: new Date().toLocaleDateString('pt-BR'),
         photo,
-        notes: logNotes || 'Dia repleto de diversão, descanso na caminha e carinho!',
+        notes: logNotes.trim(),
         mood: logMood,
         feeding: logFeeding,
         medication: logMedication.trim() || undefined,
@@ -128,6 +133,7 @@ export default function ReservationsChat() {
               tutor={currentTutor}
               host={currentHost}
               pet={currentPet}
+              isHost={isHostOfBooking(selectedBooking, listings, currentUser.id)}
               messages={currentChatMessages}
               inputText={inputText}
               onInputChange={setInputText}
@@ -138,7 +144,9 @@ export default function ReservationsChat() {
             />
           ) : (
             <div className="bg-white rounded-3xl p-12 text-center border border-gray-100 text-gray-500">
-              Selecione uma reserva ao lado para ver o chat e o diário de bordo.
+              {userBookings.length === 0
+                ? 'Você ainda não tem reservas. Quando uma estadia for solicitada, o chat aparece aqui.'
+                : 'Selecione uma reserva ao lado para ver o chat e o diário de bordo.'}
             </div>
           )}
         </div>

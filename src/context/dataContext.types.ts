@@ -35,6 +35,7 @@ export interface DataContextType {
   setSearchFilters: Dispatch<SetStateAction<SearchFilters>>
   switchUserRole: (userId: string) => void
   authReady: boolean
+  isAuthenticated: boolean
   signOut: () => Promise<void>
   becomeHost: () => void
   addPet: (pet: Omit<Pet, 'id' | 'ownerId'>) => Promise<void>
@@ -57,5 +58,4 @@ export interface DataContextType {
   toggleCalendarDate: (listingId: string, dateStr: string) => void
   submitTutorReview: (bookingId: string, ratings: ReviewRatingTutorToHost, comment: string) => void
   submitHostReview: (bookingId: string, ratings: ReviewRatingHostToTutor, comment: string) => void
-  simulateDoubleBlindReveal: (reviewId: string) => void
 }

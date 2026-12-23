@@ -36,7 +36,7 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
           <div className="flex flex-col min-w-0">
             <span className="font-bold text-sm text-gray-900 truncate">{currentUser.name}</span>
             <span className="text-xs text-gray-500">
-              {currentUser.role === 'host' ? 'Anfitrião Pet' : 'Tutor / Hóspede'}
+              {currentUser.canHost ? 'Anfitrião Pet' : 'Tutor / Hóspede'}
             </span>
           </div>
         </div>

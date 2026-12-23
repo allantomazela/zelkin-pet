@@ -13,6 +13,7 @@ interface ReservationChatPanelProps {
   tutor?: User
   host?: User
   pet?: Pet
+  isHost: boolean
   messages: ChatMessage[]
   inputText: string
   onInputChange: (value: string) => void
@@ -28,6 +29,7 @@ export function ReservationChatPanel({
   tutor,
   host,
   pet,
+  isHost,
   messages,
   inputText,
   onInputChange,
@@ -36,7 +38,7 @@ export function ReservationChatPanel({
   onOpenCheckIn,
   onOpenCheckOut,
 }: ReservationChatPanelProps) {
-  const counterpart = currentUser.role === 'host' ? tutor : host
+  const counterpart = isHost ? tutor : host
 
   return (
     <div className="bg-white rounded-3xl border border-gray-100 card-shadow flex flex-col h-[75vh] overflow-hidden">
@@ -49,7 +51,7 @@ export function ReservationChatPanel({
           />
           <div>
             <h3 className="font-extrabold text-sm text-gray-900">
-              {currentUser.role === 'host' ? `Tutor: ${tutor?.name}` : `Anfitrião: ${host?.name}`}
+              {isHost ? `Tutor: ${tutor?.name}` : `Anfitrião: ${host?.name}`}
             </h3>
             <p className="text-xs text-gray-500">
               Hóspede: <strong>{pet?.name}</strong> ({pet?.breed}) • {booking.checkIn} a{' '}
@@ -59,7 +61,7 @@ export function ReservationChatPanel({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {currentUser.role === 'host' && booking.status === 'in_progress' && (
+          {isHost && booking.status === 'in_progress' && (
             <Button
               size="sm"
               onClick={onOpenDailyLog}
@@ -69,7 +71,7 @@ export function ReservationChatPanel({
               Report Diário do Pet
             </Button>
           )}
-          {currentUser.role === 'host' && booking.status === 'confirmed' && (
+          {isHost && booking.status === 'confirmed' && (
             <Button
               size="sm"
               onClick={onOpenCheckIn}
@@ -79,7 +81,7 @@ export function ReservationChatPanel({
               Iniciar Check-in
             </Button>
           )}
-          {currentUser.role === 'host' && booking.status === 'in_progress' && (
+          {isHost && booking.status === 'in_progress' && (
             <Button
               size="sm"
               variant="outline"

@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Lock, ShieldCheck } from 'lucide-react'
+import { useToast } from '@/hooks/use-toast'
 import { useData } from '@/context/DataContext'
+import { isHostOfBooking, userCanAccessBooking } from '@/lib/bookingAccess'
 import { ReviewFormDialog } from '@/components/reviews/ReviewFormDialog'
 import { ReviewStayCard } from '@/components/reviews/ReviewStayCard'
 
@@ -15,10 +17,13 @@ export default function ReviewsPage() {
     reviews,
     submitTutorReview,
     submitHostReview,
-    simulateDoubleBlindReveal,
   } = useData()
+  const { toast } = useToast()
 
-  const completedBookings = bookings.filter((booking) => booking.status === 'completed')
+  const completedBookings = bookings.filter(
+    (booking) =>
+      booking.status === 'completed' && userCanAccessBooking(booking, listings, currentUser.id),
+  )
   const [activeReviewBookingId, setActiveReviewBookingId] = useState<string | null>(null)
   const [modalOpen, setModalOpen] = useState(false)
   const [tutorCare, setTutorCare] = useState(5)
@@ -31,6 +36,11 @@ export default function ReviewsPage() {
   const [hostPunctuality, setHostPunctuality] = useState(5)
   const [hostComment, setHostComment] = useState('')
 
+  const activeBooking = completedBookings.find((booking) => booking.id === activeReviewBookingId)
+  const reviewingAsHost = activeBooking
+    ? isHostOfBooking(activeBooking, listings, currentUser.id)
+    : false
+
   const handleOpenReviewModal = (bookingId: string) => {
     setActiveReviewBookingId(bookingId)
     setTutorComment('')
@@ -42,7 +52,17 @@ export default function ReviewsPage() {
     event.preventDefault()
     if (!activeReviewBookingId) return
 
-    if (currentUser.role === 'host') {
+    const comment = reviewingAsHost ? hostComment.trim() : tutorComment.trim()
+    if (!comment) {
+      toast({
+        title: 'Escreva um comentário',
+        description: 'A avaliação precisa de um texto seu, sem comentário pronto.',
+        variant: 'destructive',
+      })
+      return
+    }
+
+    if (reviewingAsHost) {
       submitHostReview(
         activeReviewBookingId,
         {
@@ -50,7 +70,7 @@ export default function ReviewsPage() {
           medicalAccuracy: hostMedical,
           punctuality: hostPunctuality,
         },
-        hostComment || 'Excelente tutor e pet adorável, muito bem cuidado!',
+        comment,
       )
     } else {
       submitTutorReview(
@@ -61,7 +81,7 @@ export default function ReviewsPage() {
           communication: tutorCommunication,
           safety: tutorSafety,
         },
-        tutorComment || 'Experiência fantástica! Meu pet foi tratado como da família.',
+        comment,
       )
     }
 
@@ -80,8 +100,7 @@ export default function ReviewsPage() {
         </h1>
         <p className="text-sm text-gray-500 mt-1 max-w-2xl">
           Para garantir total honestidade e transparência, os comentários permanecem{' '}
-          <strong>ocultos (Double-Blind)</strong> até que ambas as partes concluam o envio ou até o
-          prazo simulado de 14 dias expirar.
+          <strong>ocultos (Double-Blind)</strong> até que ambas as partes concluam o envio.
         </p>
       </div>
 
@@ -94,7 +113,7 @@ export default function ReviewsPage() {
             <h4 className="font-bold text-gray-900 mb-0.5">Como funciona o mecanismo Double-Blind?</h4>
             <p>
               O tutor avalia o anfitrião e suas instalações. O anfitrião avalia o comportamento do
-              pet e a pontualidade do tutor. Ninguém lê a nota do outro antes de enviar a sua!
+              pet e a pontualidade do tutor. Ninguém lê a nota do outro antes de enviar a sua.
             </p>
           </div>
         </div>
@@ -122,9 +141,8 @@ export default function ReviewsPage() {
                   tutor={users.find((item) => item.id === booking.tutorId)}
                   host={users.find((item) => item.id === listing?.hostId)}
                   review={reviews.find((item) => item.bookingId === booking.id)}
-                  isHost={currentUser.role === 'host'}
+                  isHost={isHostOfBooking(booking, listings, currentUser.id)}
                   onOpenReview={handleOpenReviewModal}
-                  onSimulateReveal={simulateDoubleBlindReveal}
                 />
               )
             })}
@@ -134,7 +152,7 @@ export default function ReviewsPage() {
 
       <ReviewFormDialog
         open={modalOpen}
-        isHost={currentUser.role === 'host'}
+        isHost={reviewingAsHost}
         hostBehavior={hostBehavior}
         hostMedical={hostMedical}
         hostPunctuality={hostPunctuality}
