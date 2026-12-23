@@ -19,12 +19,17 @@ export function ListingHostCard({ host, onOpenProfile }: ListingHostCardProps) {
         <div>
           <div className="flex items-center gap-2">
             <h3 className="text-lg font-extrabold text-gray-900">{host.name}</h3>
-            <Badge className="bg-[#EBDDFA] text-[#35124A] text-[10px] font-bold border-none">
-              Identidade Verificada
-            </Badge>
+            {host.isHostVerified ? (
+              <Badge className="bg-[#EBDDFA] text-[#35124A] text-[10px] font-bold border-none">
+                Identidade Verificada
+              </Badge>
+            ) : null}
           </div>
           <p className="text-xs text-gray-500 mt-0.5">
-            Anfitrião Pet desde {host.joinedDate} • ⭐ {host.rating} ({host.reviewsCount} avaliações)
+            Anfitrião Pet desde {host.joinedDate}
+            {host.reviewsCount && host.reviewsCount > 0
+              ? ` • ⭐ ${host.rating ?? 0} (${host.reviewsCount} avaliações)`
+              : ' • Ainda sem avaliações'}
           </p>
         </div>
       </div>

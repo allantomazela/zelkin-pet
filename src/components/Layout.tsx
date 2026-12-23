@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import { BrandBar } from '@/components/layout/BrandBar'
 import { MobileDrawer } from '@/components/layout/MobileDrawer'
-import { SimulationBanner } from '@/components/layout/SimulationBanner'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 
@@ -23,11 +23,13 @@ export default function Layout() {
   }, [location.pathname])
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAF5FC] text-[#35124A]">
-      <SimulationBanner />
-      <SiteHeader isScrolled={isScrolled} onOpenMobileMenu={() => setMobileMenuOpen(true)} />
+    <div className="flex min-h-screen flex-col bg-[#FAF5FC] text-[#35124A]">
+      <div className="sticky top-0 z-40">
+        <BrandBar />
+        <SiteHeader isScrolled={isScrolled} onOpenMobileMenu={() => setMobileMenuOpen(true)} />
+      </div>
       <MobileDrawer open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
-      <main className="flex-1 w-full">
+      <main className="w-full flex-1">
         <Outlet />
       </main>
       <SiteFooter />

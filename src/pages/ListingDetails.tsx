@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
-import { Award, ChevronLeft, MapPin, Star, Zap } from 'lucide-react'
+import { Award, ChevronLeft, MapPin, Zap } from 'lucide-react'
 import { useData } from '@/context/DataContext'
 import { defaultCheckInIso, defaultCheckOutIso, nightsBetween } from '@/lib/dates'
 import { calculatePriceBreakdown } from '@/lib/pricing'
@@ -10,6 +10,7 @@ import { ListingBookingCard } from '@/components/listing/ListingBookingCard'
 import { ListingDetailsSections } from '@/components/listing/ListingDetailsSections'
 import { ListingGallery } from '@/components/listing/ListingGallery'
 import { ListingHostModal } from '@/components/listing/ListingHostModal'
+import { ListingRating } from '@/components/listing/ListingRating'
 
 export default function ListingDetails() {
   const { id } = useParams<{ id: string }>()
@@ -71,10 +72,12 @@ export default function ListingDetails() {
 
       <div className="mb-6">
         <div className="flex flex-wrap items-center gap-2 mb-2">
-          <Badge className="bg-[#FEF3C7] text-[#B45309] font-bold text-xs flex items-center gap-1 border border-[#FDE68A]">
-            <Award className="w-3.5 h-3.5 fill-[#B45309]" />
-            Super Host Verificado
-          </Badge>
+          {host.isSuperHost ? (
+            <Badge className="bg-[#FEF3C7] text-[#B45309] font-bold text-xs flex items-center gap-1 border border-[#FDE68A]">
+              <Award className="w-3.5 h-3.5 fill-[#B45309]" />
+              Super Host
+            </Badge>
+          ) : null}
           {listing.isInstantBook && (
             <Badge className="bg-[#EBDDFA] text-[#35124A] font-bold text-xs flex items-center gap-1 border border-[#E3D6EC]">
               <Zap className="w-3 h-3 fill-[#35124A]" />
@@ -91,17 +94,15 @@ export default function ListingDetails() {
         </h1>
 
         <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-gray-600 mt-2">
-          <div className="flex items-center gap-1">
-            <Star className="w-4 h-4 fill-[#EAB308] text-[#EAB308]" />
-            <span className="font-bold text-gray-900">{listing.rating.toFixed(2)}</span>
-            <span className="text-gray-400">({listing.reviewsCount} avaliações de tutores)</span>
-          </div>
+          <ListingRating rating={listing.rating} reviewsCount={listing.reviewsCount} />
           <span>•</span>
           <div className="flex items-center gap-1 font-medium">
             <MapPin className="w-4 h-4 text-[#FF6F59]" />
             <span>
-              {listing.address.street}, {listing.address.neighborhood}, {listing.address.city} -{' '}
-              {listing.address.state}
+              {[listing.address.street, listing.address.neighborhood, listing.address.city]
+                .filter(Boolean)
+                .join(', ')}{' '}
+              - {listing.address.state}
             </span>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { CalendarDays, ChevronDown, Dog, LayoutDashboard, LogOut, Star } from 'lucide-react'
+import { CalendarDays, Dog, LayoutDashboard, LogOut, Star } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import {
   DropdownMenu,
@@ -19,7 +19,7 @@ export function UserMenu() {
     return (
       <Link
         to="/login"
-        className="text-sm font-bold text-[#35124A] bg-[#EBDDFA] px-4 py-2 rounded-full"
+        className="inline-flex h-10 items-center justify-center rounded-full bg-[#EBDDFA] px-4 text-sm font-bold leading-none text-[#35124A]"
       >
         Entrar
       </Link>
@@ -28,27 +28,29 @@ export function UserMenu() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          aria-label="Menu do usuário"
-          className="flex items-center gap-2 border border-gray-200 hover:border-gray-300 rounded-full pl-3 pr-2 py-1.5 shadow-sm hover:shadow transition-all bg-white"
-        >
-          <div className="flex flex-col text-left mr-1 hidden sm:block">
-            <span className="text-xs font-bold text-[#35124A] leading-none">
-              {currentUser.name.split(' ')[0]}
-            </span>
-            <span className="text-[10px] text-gray-500 font-medium">
-              {currentUser.canHost ? 'Anfitrião' : 'Tutor'}
-            </span>
-          </div>
-          <img
-            src={currentUser.avatar}
-            alt={currentUser.name}
-            className="w-9 h-9 rounded-full object-cover ring-2 ring-[#FF6F59]/40"
-          />
-          <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
-        </button>
-      </DropdownMenuTrigger>
+      <div className="flex items-center gap-3">
+        <div className="hidden min-w-0 flex-col items-end sm:flex">
+          <span className="max-w-[140px] truncate text-sm font-bold leading-none text-[#35124A]">
+            {currentUser.name.split(' ')[0]}
+          </span>
+          <span className="mt-1 text-xs font-medium leading-none text-[#66547A]">
+            {currentUser.canHost ? 'Anfitrião' : 'Tutor'}
+          </span>
+        </div>
+        <DropdownMenuTrigger asChild>
+          <button
+            type="button"
+            aria-label="Menu do usuário"
+            className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-full ring-2 ring-[#FF6F59]/40 transition-shadow hover:ring-[#FF6F59] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6F59]"
+          >
+            <img
+              src={currentUser.avatar}
+              alt={currentUser.name}
+              className="h-10 w-10 object-cover"
+            />
+          </button>
+        </DropdownMenuTrigger>
+      </div>
       <DropdownMenuContent align="end" className="w-60 rounded-2xl p-2">
         <DropdownMenuLabel className="font-normal px-3 py-2">
           <p className="text-sm font-bold text-gray-900">{currentUser.name}</p>

@@ -1,23 +1,28 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
+import type { MouseEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Listing } from '@/types'
-import { Star, Zap, MapPin, ChevronLeft, ChevronRight, ShieldCheck, Award } from 'lucide-react'
+import { Zap, MapPin, ChevronLeft, ChevronRight, Award } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
+import { useData } from '@/context/DataContext'
+import { ListingRating } from '@/components/listing/ListingRating'
 
 interface ListingCardProps {
   listing: Listing
 }
 
-export const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
+export function ListingCard({ listing }: ListingCardProps) {
+  const { users } = useData()
+  const host = users.find((user) => user.id === listing.hostId)
   const [photoIndex, setPhotoIndex] = useState(0)
 
-  const handlePrev = (e: React.MouseEvent) => {
+  const handlePrev = (e: MouseEvent) => {
     e.preventDefault()
     e.stopPropagation()
     setPhotoIndex((prev) => (prev === 0 ? listing.photos.length - 1 : prev - 1))
   }
 
-  const handleNext = (e: React.MouseEvent) => {
+  const handleNext = (e: MouseEvent) => {
     e.preventDefault()
     e.stopPropagation()
     setPhotoIndex((prev) => (prev === listing.photos.length - 1 ? 0 : prev + 1))
@@ -31,17 +36,19 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
       {/* Photo Carousel Container */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">
         <img
-          src={listing.photos[photoIndex] || listing.photos[0]}
+          src={listing.photos[photoIndex] || listing.photos[0] || '/brand/logo/simbolo-colorido.svg'}
           alt={listing.title}
           className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
 
         {/* Badges on photo */}
         <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
-          <Badge className="bg-[#FEF3C7] text-[#B45309] hover:bg-[#FEF3C7] font-bold text-xs px-2.5 py-0.5 border border-[#FDE68A] flex items-center gap-1 shadow-sm">
-            <Award className="w-3.5 h-3.5 fill-[#B45309]" />
-            Super Host
-          </Badge>
+          {host?.isSuperHost ? (
+            <Badge className="bg-[#FEF3C7] text-[#B45309] hover:bg-[#FEF3C7] font-bold text-xs px-2.5 py-0.5 border border-[#FDE68A] flex items-center gap-1 shadow-sm">
+              <Award className="w-3.5 h-3.5 fill-[#B45309]" />
+              Super Host
+            </Badge>
+          ) : null}
           {listing.isInstantBook && (
             <Badge className="bg-[#EBDDFA] text-[#35124A] hover:bg-[#EBDDFA] font-bold text-xs px-2.5 py-0.5 border border-[#E3D6EC] flex items-center gap-1 shadow-sm">
               <Zap className="w-3 h-3 fill-[#35124A]" />
@@ -99,11 +106,7 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
               <MapPin className="w-3.5 h-3.5 text-[#FF6F59] flex-shrink-0" />
               {listing.address.neighborhood}, {listing.address.city}
             </span>
-            <div className="flex items-center gap-1 flex-shrink-0">
-              <Star className="w-3.5 h-3.5 fill-[#EAB308] text-[#EAB308]" />
-              <span className="text-xs font-bold text-gray-900">{listing.rating.toFixed(2)}</span>
-              <span className="text-[11px] text-gray-400">({listing.reviewsCount})</span>
-            </div>
+            <ListingRating rating={listing.rating} reviewsCount={listing.reviewsCount} compact />
           </div>
 
           <h3 className="font-bold text-gray-900 text-sm line-clamp-2 leading-snug group-hover:text-[#35124A] transition-colors">

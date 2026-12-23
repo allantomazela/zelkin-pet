@@ -21,7 +21,17 @@ export function BrandLogo({
           : '/brand/logo/zelkin-pet-horizontal-colorido.svg'
 
   const sizeClass =
-    variant === 'symbol' ? 'h-10 w-10' : variant === 'vertical' ? 'h-24 w-auto' : 'h-10 w-auto min-w-[120px]'
+    variant === 'symbol'
+      ? 'h-10 w-10'
+      : variant === 'vertical'
+        ? 'h-24 w-auto'
+        : 'h-10 w-auto max-w-[180px]'
 
-  return <img src={src} alt="Zelkin Pet" className={`${sizeClass} ${className}`.trim()} />
+  return (
+    <img
+      src={src}
+      alt="Zelkin Pet"
+      className={`${sizeClass} object-contain object-left ${className}`.trim()}
+    />
+  )
 }

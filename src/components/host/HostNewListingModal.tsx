@@ -44,22 +44,33 @@ export function HostNewListingModal({
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [spaceType, setSpaceType] = useState<SpaceType>('Hospedagem domiciliar')
-  const [city, setCity] = useState('São Paulo')
+  const [city, setCity] = useState('')
+  const [state, setState] = useState('')
   const [neighborhood, setNeighborhood] = useState('')
-  const [price, setPrice] = useState('130')
-  const [cleaning, setCleaning] = useState('40')
+  const [price, setPrice] = useState('')
+  const [cleaning, setCleaning] = useState('')
   const [photoFile, setPhotoFile] = useState<File | null>(null)
   const [isSaving, setIsSaving] = useState(false)
 
   const resetForm = () => {
     setTitle('')
     setDescription('')
+    setCity('')
+    setState('')
+    setNeighborhood('')
+    setPrice('')
+    setCleaning('')
   }
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
-    if (!title.trim()) {
-      toast({ title: 'Título é obrigatório', variant: 'destructive' })
+    if (!title.trim() || !city.trim() || state.trim().length !== 2 || !neighborhood.trim()) {
+      toast({ title: 'Preencha título, cidade, estado e bairro', variant: 'destructive' })
+      return
+    }
+
+    if (!(Number(price) > 0)) {
+      toast({ title: 'Informe o valor da diária', variant: 'destructive' })
       return
     }
 
@@ -71,40 +82,33 @@ export function HostNewListingModal({
 
       onCreate({
         title,
-        description: description || 'Espaço acolhedor e seguro para hospedar seu pet com muito amor.',
+        description: description.trim(),
         spaceType,
         address: {
-          city,
-          state: 'SP',
-          neighborhood: neighborhood || 'Centro',
-          street: 'Rua Zelkin Pet, 100',
+          city: city.trim(),
+          state: state.trim().toUpperCase(),
+          neighborhood: neighborhood.trim(),
         },
-        pricePerNight: Number(price) || 120,
-        cleaningFee: Number(cleaning) || 40,
+        pricePerNight: Number(price) || 0,
+        cleaningFee: Number(cleaning) || 0,
         serviceFeePercent: 12,
-        securityDeposit: 150,
+        securityDeposit: 0,
         photos: [photoUrl],
-        amenities: [
-          'quintal fechado',
-          'tela de proteção',
-          'ar-condicionado',
-          'câmeras 24h',
-          'sem plantas tóxicas',
-        ],
+        amenities: [],
         rules: {
-          maxPets: 3,
+          maxPets: 1,
           allowedSizes: ['Pequeno', 'Médio', 'Grande'],
           acceptsFemalesInHeat: false,
-          acceptsNonNeutered: true,
-          acceptsPuppies: true,
-          fenceHeightMeters: 2.0,
-          hasWindowNets: true,
-          noToxicPlants: true,
+          acceptsNonNeutered: false,
+          acceptsPuppies: false,
+          fenceHeightMeters: 0,
+          hasWindowNets: false,
+          noToxicPlants: false,
         },
         cancellationPolicy: 'Flexível',
-        isInstantBook: true,
+        isInstantBook: false,
         status: 'active',
-        features: ['Com Quintal Gramado', 'Telas de Proteção', 'Câmeras 24h'],
+        features: [],
       })
 
       onOpenChange(false)
@@ -145,7 +149,7 @@ export function HostNewListingModal({
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <Label className="text-xs font-bold text-gray-700 block mb-1">Tipo de Espaço *</Label>
               <Select value={spaceType} onValueChange={(value) => setSpaceType(value as SpaceType)}>
@@ -165,6 +169,17 @@ export function HostNewListingModal({
                 placeholder="Ex: São Paulo"
                 value={city}
                 onChange={(event) => setCity(event.target.value)}
+                className="rounded-xl"
+                required
+              />
+            </div>
+            <div>
+              <Label className="text-xs font-bold text-gray-700 block mb-1">Estado *</Label>
+              <Input
+                placeholder="Ex: SP"
+                value={state}
+                maxLength={2}
+                onChange={(event) => setState(event.target.value)}
                 className="rounded-xl"
                 required
               />

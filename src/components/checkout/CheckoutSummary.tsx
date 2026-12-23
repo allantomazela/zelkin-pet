@@ -104,7 +104,7 @@ export function CheckoutSummary({
           <div>
             <span className="text-base font-extrabold text-gray-900 block">Total da estadia</span>
             <span className="text-[11px] text-gray-400">
-              Caução de R$ {listing.securityDeposit.toFixed(2)} à parte. Pagamento entra na Fase 3.
+              Caução de R$ {listing.securityDeposit.toFixed(2)} à parte. O pagamento online ainda não está disponível.
             </span>
           </div>
           <span className="text-2xl font-extrabold text-[#35124A]">R$ {stayTotal.toFixed(2)}</span>
