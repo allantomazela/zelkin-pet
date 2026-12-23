@@ -21,7 +21,7 @@ export function IndexFilters({
   return (
     <section className="sticky top-[5.25rem] z-20 py-6 bg-white/95 backdrop-blur-md border-b border-gray-100">
       <div className="max-w-[1200px] mx-auto px-4">
-        <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
           {PET_CATEGORIES.map((category) => {
             const Icon = category.icon
             const isSelected = selectedCategory === category.id
@@ -30,7 +30,7 @@ export function IndexFilters({
                 key={category.id || 'all'}
                 type="button"
                 onClick={() => onSelectCategory(category.id)}
-                className={`flex items-center gap-2.5 px-4 py-2.5 rounded-full text-xs font-bold whitespace-nowrap transition-all border ${
+                className={`flex items-center gap-2 px-3 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all border ${
                   isSelected
                     ? 'bg-[#35124A] text-white border-[#35124A] shadow-md shadow-[#35124A]/20 scale-[1.02]'
                     : 'bg-white text-[#66547A] border-gray-200 hover:border-[#FF6F59] hover:text-[#35124A]'
@@ -49,10 +49,10 @@ export function IndexFilters({
           })}
         </div>
 
-        <div className="mt-4 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2">
+        <div className="mt-4 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-center gap-3 text-xs">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             <span className="font-semibold text-gray-500">Tipo de espaço:</span>
-            <div className="flex gap-1.5">
+            <div className="flex flex-wrap justify-center gap-1.5">
               {SPACE_TYPES.map((type) => (
                 <button
                   key={type.id}
