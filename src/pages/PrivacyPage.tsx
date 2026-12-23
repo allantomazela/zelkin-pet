@@ -9,13 +9,17 @@ export default function PrivacyPage() {
       <PageMeta title={PAGE_META.privacy.title} description={PAGE_META.privacy.description} />
       <h1 className="text-3xl text-[#35124A]">Privacidade e Cookies</h1>
       <p className="text-[#66547A] leading-relaxed">
-        O Zelkin Pet trata dados pessoais para criar a conta, autenticar o acesso, publicar anúncios,
-        registrar pets, reservas, mensagens e avaliações. Isso inclui nome, e-mail, telefone,
-        endereço do anúncio e informações de saúde e rotina do pet.
+        O Zelkin Pet trata dados pessoais para criar a conta, autenticar o acesso, validar o
+        cadastro, publicar anúncios, registrar pets, reservas, mensagens e avaliações. Isso inclui
+        nome completo, CPF, data de nascimento, telefone, endereço, foto de documento, selfie,
+        comprovante de residência, chave Pix do anfitrião e informações de saúde e rotina do pet.
       </p>
       <p className="text-[#66547A] leading-relaxed">
         A autenticação usa e-mail e senha ou Google. A sessão fica no navegador para manter o login.
-        Fotos de pets, anúncios e diário da estadia são armazenadas para o funcionamento do serviço.
+        Documentos de identidade e comprovantes ficam em armazenamento privado e só podem ser vistos
+        pelo titular e pela administração. Fotos de pets, anúncios e diário da estadia são
+        armazenadas para o funcionamento do serviço. O cadastro passa por regras automáticas de
+        validação e, quando houver inconsistência, por revisão humana.
       </p>
       <p className="text-[#66547A] leading-relaxed">
         Se você autorizar, o Zelkin Pet usa a localização do navegador apenas para identificar sua

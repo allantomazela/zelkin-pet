@@ -10,7 +10,6 @@ import { loadAppData, type BusyRange } from '@/services/remoteData'
 import {
   completeStayCheckIn,
   completeStayCheckOut,
-  enableHostProfile,
   insertBooking,
   insertDailyLog,
   insertListing,
@@ -152,11 +151,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       signOut: async () => {
         await supabase?.auth.signOut()
       },
-      becomeHost: () =>
-        run(() => enableHostProfile(currentUser.id), {
-          title: 'Perfil de anfitrião ativado',
-          description: 'Agora você já pode publicar um anúncio.',
-        }),
+      refreshUser: () => refresh(sessionUserId),
       addPet: (pet) =>
         run(() => insertPet(currentUser.id, pet), {
           title: 'Pet cadastrado com sucesso!',
@@ -227,6 +222,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       messages,
       pets,
       reviews,
+      refresh,
       searchFilters,
       sessionUserId,
       users,

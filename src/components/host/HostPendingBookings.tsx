@@ -22,7 +22,7 @@ export function HostPendingBookings({
 
   return (
     <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 card-shadow">
-      <div className="flex items-center justify-between mb-6">
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-xl font-extrabold text-gray-900">
             Solicitações Pendentes ({pendingBookings.length})

@@ -1,4 +1,6 @@
 export type UserRole = 'tutor' | 'host' | 'admin'
+export type RegistrationStatus = 'incomplete' | 'pending_review' | 'approved' | 'rejected'
+export type HostRegistrationStatus = RegistrationStatus | 'not_started'
 
 export interface User {
   id: string
@@ -12,6 +14,8 @@ export interface User {
   isSuperHost?: boolean
   canHost?: boolean
   isAdmin?: boolean
+  tutorRegistrationStatus?: RegistrationStatus
+  hostRegistrationStatus?: HostRegistrationStatus
   rating?: number
   reviewsCount?: number
   joinedDate: string

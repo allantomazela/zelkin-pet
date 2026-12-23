@@ -23,13 +23,13 @@ export default function Layout() {
   }, [location.pathname])
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF5FC] text-[#35124A]">
+    <div className="flex min-h-dvh flex-col overflow-x-clip bg-[#FAF5FC] text-[#35124A]">
       <div className="sticky top-0 z-40">
         <BrandBar />
         <SiteHeader isScrolled={isScrolled} onOpenMobileMenu={() => setMobileMenuOpen(true)} />
       </div>
       <MobileDrawer open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
-      <main className="w-full flex-1">
+      <main className="w-full min-w-0 flex-1">
         <Outlet />
       </main>
       <SiteFooter />

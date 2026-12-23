@@ -210,7 +210,7 @@ export default function NewPetForm() {
             />
           )}
 
-          <div className="pt-6 border-t border-gray-100 flex items-center justify-between gap-4">
+          <div className="flex flex-col-reverse items-stretch justify-between gap-3 border-t border-gray-100 pt-6 sm:flex-row sm:items-center">
             {step > 1 ? (
               <Button
                 type="button"
@@ -220,7 +220,7 @@ export default function NewPetForm() {
                   setStep((current) => Math.max(1, current - 1))
                   window.scrollTo({ top: 0, behavior: 'smooth' })
                 }}
-                className="rounded-xl border-gray-200 text-gray-700 font-bold flex items-center gap-1.5"
+                className="rounded-xl border-gray-200 text-gray-700 font-bold flex items-center justify-center gap-1.5"
               >
                 <ChevronLeft className="w-4 h-4" />
                 Voltar
@@ -233,7 +233,7 @@ export default function NewPetForm() {
               <Button
                 type="button"
                 onClick={handleNext}
-                className="bg-[#FF6F59] hover:bg-[#F75A42] text-[#35124A] font-bold rounded-xl px-6 flex items-center gap-1.5 btn-hover-effect"
+                className="bg-[#FF6F59] hover:bg-[#F75A42] text-[#35124A] font-bold rounded-xl px-6 flex items-center justify-center gap-1.5 btn-hover-effect"
               >
                 Próxima Etapa
                 <ChevronRight className="w-4 h-4" />
@@ -241,7 +241,7 @@ export default function NewPetForm() {
             ) : (
               <Button
                 type="submit"
-                className="bg-[#35124A] hover:bg-[#5E2B7E] text-white font-extrabold rounded-xl px-8 shadow-md btn-hover-effect"
+                className="bg-[#35124A] hover:bg-[#5E2B7E] text-white font-extrabold rounded-xl px-6 sm:px-8 shadow-md btn-hover-effect"
               >
                 Finalizar e Salvar Pet
               </Button>

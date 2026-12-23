@@ -86,8 +86,8 @@ function HostStatCard({
   showStar = false,
 }: HostStatCardProps) {
   return (
-    <div className="bg-white rounded-3xl p-6 border border-gray-100 card-shadow flex items-center justify-between">
-      <div>
+    <div className="flex items-center justify-between gap-3 rounded-3xl border border-gray-100 bg-white p-5 card-shadow sm:p-6">
+      <div className="min-w-0">
         <p className="text-xs font-bold uppercase tracking-wider text-gray-400">{label}</p>
         <h3 className={`text-3xl font-extrabold mt-1 flex items-center gap-1 ${valueClassName}`}>
           {value}

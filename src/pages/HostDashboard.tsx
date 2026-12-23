@@ -11,6 +11,7 @@ import { HostPendingBookings } from '@/components/host/HostPendingBookings'
 import { HostPetProfileModal } from '@/components/host/HostPetProfileModal'
 import { HostRejectBookingModal } from '@/components/host/HostRejectBookingModal'
 import { HostStatsOverview } from '@/components/host/HostStatsOverview'
+import { canOperateAsHost } from '@/lib/registrationAccess'
 import type { Pet } from '@/types'
 
 export default function HostDashboard() {
@@ -55,7 +56,7 @@ export default function HostDashboard() {
     setBookingToReject(null)
   }
 
-  if (!currentUser.canHost) {
+  if (!canOperateAsHost(currentUser)) {
     return <Navigate to="/seja-anfitriao" replace />
   }
 
@@ -81,7 +82,7 @@ export default function HostDashboard() {
 
         <Button
           onClick={() => setNewListingModalOpen(true)}
-          className="bg-[#FF6F59] hover:bg-[#F75A42] text-[#35124A] font-bold rounded-2xl px-5 py-6 shadow-md shadow-[#FF6F59]/20 btn-hover-effect flex items-center gap-2"
+          className="w-full bg-[#FF6F59] hover:bg-[#F75A42] text-[#35124A] font-bold rounded-2xl px-5 py-6 shadow-md shadow-[#FF6F59]/20 btn-hover-effect flex items-center justify-center gap-2 sm:w-auto"
         >
           <Plus className="w-5 h-5" />
           Novo Anúncio

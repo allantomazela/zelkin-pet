@@ -4,6 +4,7 @@ import { Toaster as Sonner } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { DataProvider } from '@/context/DataContext'
 import { RequireAuth } from '@/components/auth/RequireAuth'
+import { RequireCompleteProfile } from '@/components/auth/RequireCompleteProfile'
 import Index from './pages/Index'
 import PetsList from './pages/PetsList'
 import NewPetForm from './pages/NewPetForm'
@@ -21,6 +22,8 @@ import TermsPage from './pages/TermsPage'
 import PrivacyPage from './pages/PrivacyPage'
 import ContactPage from './pages/ContactPage'
 import BecomeHostPage from './pages/BecomeHostPage'
+import RegistrationPage from './pages/RegistrationPage'
+import HostOnboardingPage from './pages/HostOnboardingPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
 import Layout from './components/Layout'
@@ -45,14 +48,18 @@ export default function App() {
               <Route path="/recuperar-senha" element={<ForgotPasswordPage />} />
               <Route path="/redefinir-senha" element={<ResetPasswordPage />} />
               <Route element={<RequireAuth />}>
-                <Route path="/pets" element={<PetsList />} />
-                <Route path="/pets/novo" element={<NewPetForm />} />
-                <Route path="/pets/:id" element={<PetDetails />} />
-                <Route path="/checkout/:id" element={<Checkout />} />
-                <Route path="/host" element={<HostDashboard />} />
-                <Route path="/reservations" element={<ReservationsChat />} />
-                <Route path="/reviews" element={<ReviewsPage />} />
+                <Route path="/cadastro" element={<RegistrationPage />} />
+                <Route path="/cadastro-anfitriao" element={<HostOnboardingPage />} />
                 <Route path="/admin" element={<AdminPage />} />
+                <Route element={<RequireCompleteProfile />}>
+                  <Route path="/pets" element={<PetsList />} />
+                  <Route path="/pets/novo" element={<NewPetForm />} />
+                  <Route path="/pets/:id" element={<PetDetails />} />
+                  <Route path="/checkout/:id" element={<Checkout />} />
+                  <Route path="/host" element={<HostDashboard />} />
+                  <Route path="/reservations" element={<ReservationsChat />} />
+                  <Route path="/reviews" element={<ReviewsPage />} />
+                </Route>
               </Route>
             </Route>
             <Route path="*" element={<NotFound />} />

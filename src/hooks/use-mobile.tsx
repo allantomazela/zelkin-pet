@@ -1,20 +1,48 @@
-/* Use Mobile Hook - A hook that checks if the screen is mobile - from shadcn/ui (exposes useIsMobile) */
 import * as React from 'react'
 
 const MOBILE_BREAKPOINT = 768
+const SHORT_VIEWPORT_HEIGHT = 640
+
+function readIsMobile() {
+  if (typeof window === 'undefined') return false
+  return window.innerWidth < MOBILE_BREAKPOINT
+}
+
+function readIsShortViewport() {
+  if (typeof window === 'undefined') return false
+  return window.innerHeight < SHORT_VIEWPORT_HEIGHT
+}
 
 export function useIsMobile() {
-  const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)
+  const [isMobile, setIsMobile] = React.useState(readIsMobile)
 
   React.useEffect(() => {
-    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
-    const onChange = () => {
-      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
+    const mediaQuery = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
+    const syncMobileState = () => {
+      setIsMobile(readIsMobile())
     }
-    mql.addEventListener('change', onChange)
-    setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
-    return () => mql.removeEventListener('change', onChange)
+
+    mediaQuery.addEventListener('change', syncMobileState)
+    syncMobileState()
+    return () => mediaQuery.removeEventListener('change', syncMobileState)
   }, [])
 
-  return !!isMobile
+  return isMobile
+}
+
+export function useIsShortViewport() {
+  const [isShortViewport, setIsShortViewport] = React.useState(readIsShortViewport)
+
+  React.useEffect(() => {
+    const mediaQuery = window.matchMedia(`(max-height: ${SHORT_VIEWPORT_HEIGHT - 1}px)`)
+    const syncShortViewport = () => {
+      setIsShortViewport(readIsShortViewport())
+    }
+
+    mediaQuery.addEventListener('change', syncShortViewport)
+    syncShortViewport()
+    return () => mediaQuery.removeEventListener('change', syncShortViewport)
+  }, [])
+
+  return isShortViewport
 }

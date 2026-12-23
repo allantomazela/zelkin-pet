@@ -28,7 +28,7 @@ export function CheckoutSummary({
 }: CheckoutSummaryProps) {
   return (
     <div className="lg:col-span-5">
-      <div className="sticky top-28 bg-white rounded-3xl p-6 border border-gray-100 card-shadow space-y-6">
+      <div className="sticky sticky-below-header-gap bg-white rounded-3xl p-6 border border-gray-100 card-shadow space-y-6">
         <div className="flex items-center gap-4 border-b border-gray-100 pb-5">
           <img
             src={listing.photos[0]}

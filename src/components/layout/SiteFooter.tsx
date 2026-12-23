@@ -7,9 +7,9 @@ export function SiteFooter() {
   const whatsappHref = getWhatsAppHref(SITE_CONTACT.whatsapp)
 
   return (
-    <footer className="bg-white border-t border-gray-200 mt-20 pt-16 pb-12">
-      <div className="max-w-[1200px] mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
+    <footer className="mt-12 border-t border-gray-200 bg-white pt-12 pb-[max(3rem,calc(1.5rem+env(safe-area-inset-bottom)))] md:mt-20 md:pt-16">
+      <div className="mx-auto max-w-[1200px] px-4">
+        <div className="mb-10 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:mb-14 lg:grid-cols-4">
           <div className="lg:col-span-2 space-y-4">
             <Link to="/" className="inline-flex items-center">
               <BrandLogo />
@@ -100,12 +100,12 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-gray-100 pt-8 text-center text-xs text-gray-500 sm:flex-row sm:text-left">
           <p>© {new Date().getFullYear()} Zelkin Pet. Todos os direitos reservados.</p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
             <span>Feito com 💚 para quem ama animais</span>
-            <span>•</span>
-            <span className="text-[#35124A] font-semibold">Pet-friendly</span>
+            <span className="hidden sm:inline">•</span>
+            <span className="font-semibold text-[#35124A]">Pet-friendly</span>
           </div>
         </div>
       </div>

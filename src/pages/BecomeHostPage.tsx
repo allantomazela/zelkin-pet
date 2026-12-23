@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import {
@@ -10,17 +9,12 @@ import {
 import { PageMeta } from '@/components/seo/PageMeta'
 import { PAGE_META } from '@/lib/pageMeta'
 import { useData } from '@/context/DataContext'
+import { canOperateAsHost, needsTutorRegistration } from '@/lib/registrationAccess'
 
 export default function BecomeHostPage() {
   const navigate = useNavigate()
-  const { currentUser, isAuthenticated, becomeHost } = useData()
-  const [activating, setActivating] = useState(false)
-
-  useEffect(() => {
-    if (activating && currentUser.canHost) {
-      navigate('/host')
-    }
-  }, [activating, currentUser.canHost, navigate])
+  const { currentUser, isAuthenticated } = useData()
+  const hostReady = canOperateAsHost(currentUser)
 
   const handleStart = () => {
     if (!isAuthenticated) {
@@ -28,13 +22,17 @@ export default function BecomeHostPage() {
       return
     }
 
-    if (currentUser.canHost) {
+    if (needsTutorRegistration(currentUser)) {
+      navigate('/cadastro', { state: { from: '/cadastro-anfitriao' } })
+      return
+    }
+
+    if (hostReady) {
       navigate('/host')
       return
     }
 
-    setActivating(true)
-    becomeHost()
+    navigate('/cadastro-anfitriao')
   }
 
   return (
@@ -51,7 +49,7 @@ export default function BecomeHostPage() {
           onClick={handleStart}
           className="bg-[#FF6F59] text-[#35124A] hover:bg-[#F75A42] font-bold rounded-xl"
         >
-          {currentUser.canHost ? 'Abrir painel do anfitrião' : 'Quero anunciar'}
+          {hostReady ? 'Abrir painel do anfitrião' : 'Quero anunciar'}
         </Button>
       </section>
 
@@ -59,7 +57,8 @@ export default function BecomeHostPage() {
         <h2 className="text-2xl text-[#35124A]">Como funciona</h2>
         <ol className="space-y-3 text-[#66547A] leading-relaxed list-decimal pl-5">
           <li>Crie sua conta ou entre com o e-mail já cadastrado.</li>
-          <li>Ative o perfil de anfitrião nesta página.</li>
+          <li>Complete o cadastro de tutor com identidade, endereço e documentos.</li>
+          <li>Envie o cadastro de anfitrião com o local da hospedagem, regras e Pix.</li>
           <li>Publique o anúncio com fotos, preço, regras e localização.</li>
           <li>Marque as datas disponíveis no calendário.</li>
           <li>Receba o pedido, converse com o tutor e acompanhe a estadia pelo painel.</li>
@@ -69,7 +68,9 @@ export default function BecomeHostPage() {
       <section className="space-y-4">
         <h2 className="text-2xl text-[#35124A]">Requisitos</h2>
         <ul className="space-y-3 text-[#66547A] leading-relaxed list-disc pl-5">
-          <li>Ter uma conta no Zelkin Pet.</li>
+          <li>Ter cadastro de tutor aprovado, com CPF, endereço e documentos.</li>
+          <li>Informar o endereço onde o pet será recebido, contato de emergência e regras da casa.</li>
+          <li>Enviar comprovante de endereço e chave Pix para o pagamento futuro.</li>
           <li>Informar dados verdadeiros do espaço, das regras e da disponibilidade.</li>
           <li>Responder aos pedidos de reserva pelo painel.</li>
           <li>Usar o chat e o diário da estadia durante a hospedagem.</li>

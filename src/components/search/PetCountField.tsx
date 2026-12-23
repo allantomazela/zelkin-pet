@@ -54,12 +54,12 @@ export function PetCountField({ petCounts, onChange }: PetCountFieldProps) {
     return (
       <Drawer open={open} onOpenChange={setOpen}>
         <DrawerTrigger asChild>{trigger}</DrawerTrigger>
-        <DrawerContent className="px-4 pb-6 max-h-[92vh]">
+        <DrawerContent className="max-h-[92dvh] px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
           <DrawerHeader>
             <DrawerTitle>Pets da hospedagem</DrawerTitle>
             <DrawerDescription>Escolha quantos pets e de quais tipos.</DrawerDescription>
           </DrawerHeader>
-          <div className="overflow-y-auto max-h-[70vh] px-1 pb-2">{panel}</div>
+          <div className="max-h-[70dvh] overflow-y-auto px-1 pb-2">{panel}</div>
           <Button
             type="button"
             onClick={() => setOpen(false)}
@@ -76,7 +76,7 @@ export function PetCountField({ petCounts, onChange }: PetCountFieldProps) {
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>{trigger}</PopoverTrigger>
       <PopoverContent
-        className="z-[70] w-96 max-w-[calc(100vw-2rem)] overflow-hidden p-4 rounded-2xl shadow-xl"
+        className="z-[70] w-96 max-w-[calc(100vw-2rem-env(safe-area-inset-left)-env(safe-area-inset-right))] overflow-hidden p-4 rounded-2xl shadow-xl"
         align="end"
         side="bottom"
         collisionPadding={12}

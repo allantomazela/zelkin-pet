@@ -1,4 +1,5 @@
 import { useData } from '@/context/DataContext'
+import { AdminRegistrationQueue } from '@/components/admin/AdminRegistrationQueue'
 
 export default function AdminPage() {
   const { currentUser, users, listings, bookings } = useData()
@@ -20,6 +21,10 @@ export default function AdminPage() {
       <p className="text-[#66547A]">Usuários: {users.length}</p>
       <p className="text-[#66547A]">Anúncios: {listings.length}</p>
       <p className="text-[#66547A]">Reservas visíveis: {bookings.length}</p>
+      <section className="space-y-3 pt-6">
+        <h2 className="text-2xl text-[#35124A]">Cadastros em análise</h2>
+        <AdminRegistrationQueue users={users} />
+      </section>
     </div>
   )
 }

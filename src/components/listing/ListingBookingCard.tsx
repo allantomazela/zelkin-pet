@@ -38,7 +38,7 @@ export function ListingBookingCard({
   const hasStayDates = Boolean(checkIn && checkOut)
   return (
     <div className="lg:col-span-4">
-      <div className="sticky top-28 bg-white rounded-3xl p-6 border border-gray-200 shadow-xl space-y-6">
+      <div className="sticky sticky-below-header-gap bg-white rounded-3xl p-6 border border-gray-200 shadow-xl space-y-6">
         <div className="flex items-baseline justify-between border-b border-gray-100 pb-4">
           <div>
             <span className="text-2xl font-extrabold text-gray-900">R$ {listing.pricePerNight}</span>

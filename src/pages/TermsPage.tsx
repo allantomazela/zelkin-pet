@@ -9,7 +9,8 @@ export default function TermsPage() {
       <p className="text-[#66547A] leading-relaxed">
         O Zelkin Pet conecta tutores e anfitriões para hospedagem e daycare de pets. Ao criar uma
         conta, você se responsabiliza pelos dados informados, pelo cuidado do seu animal e pelo uso
-        respeitoso da plataforma.
+        respeitoso da plataforma. O uso de reservas e anúncios exige cadastro completo, com 18 anos
+        ou mais, documentos verdadeiros e aceite destes termos e da política de privacidade.
       </p>
       <p className="text-[#66547A] leading-relaxed">
         As reservas dependem da disponibilidade do anúncio e, quando o anfitrião exigir, da aprovação
@@ -18,7 +19,8 @@ export default function TermsPage() {
       </p>
       <p className="text-[#66547A] leading-relaxed">
         Conteúdos falsos, ofensivos ou que coloquem pessoas ou animais em risco podem ser removidos,
-        e a conta pode ser suspensa. Estes termos serão atualizados quando o pagamento e as regras
+        e a conta pode ser suspensa. Cadastros inconsistentes podem ficar em análise até a
+        conferência da equipe. Estes termos serão atualizados quando o pagamento e as regras
         comerciais definitivas entrarem em operação.
       </p>
     </div>

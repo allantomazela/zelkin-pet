@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zelkin-pet-shell-v1'
+const CACHE_NAME = 'zelkin-pet-shell-v2'
 const SHELL_ASSETS = [
   '/',
   '/index.html',
@@ -27,22 +27,51 @@ self.addEventListener('activate', (event) => {
 })
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return
+  const request = event.request
+  if (request.method !== 'GET') return
 
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        const copy = response.clone()
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy))
-        return response
-      })
-      .catch(async () => {
-        const cached = await caches.match(event.request)
-        if (cached) return cached
-        if (event.request.mode === 'navigate') {
-          return caches.match('/offline.html')
-        }
-        return new Response('Sem conexão', { status: 503, statusText: 'Offline' })
-      }),
-  )
+  const url = new URL(request.url)
+  if (url.origin !== self.location.origin) return
+
+  if (request.mode === 'navigate') {
+    event.respondWith(networkFirstNavigate(request))
+    return
+  }
+
+  if (isStaticAsset(url)) {
+    event.respondWith(staleWhileRevalidate(request))
+  }
 })
+
+function isStaticAsset(url) {
+  return (
+    url.pathname.startsWith('/assets/') ||
+    url.pathname.startsWith('/fonts/') ||
+    url.pathname.startsWith('/brand/') ||
+    /\.(?:js|css|woff2|png|jpg|jpeg|webp|svg|ico|webmanifest)$/.test(url.pathname)
+  )
+}
+
+async function networkFirstNavigate(request) {
+  try {
+    const response = await fetch(request)
+    const copy = response.clone()
+    caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', copy))
+    return response
+  } catch {
+    return (await caches.match(request)) || (await caches.match('/index.html')) || caches.match('/offline.html')
+  }
+}
+
+async function staleWhileRevalidate(request) {
+  const cache = await caches.open(CACHE_NAME)
+  const cached = await cache.match(request)
+  const networkPromise = fetch(request)
+    .then((response) => {
+      if (response.ok) cache.put(request, response.clone())
+      return response
+    })
+    .catch(() => cached)
+
+  return cached || networkPromise
+}

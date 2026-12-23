@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { CalendarDays, Dog, LayoutDashboard, LogOut, Star } from 'lucide-react'
+import { CalendarDays, Dog, LayoutDashboard, LogOut, Shield, Star } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import {
   DropdownMenu,
@@ -10,6 +10,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { useData } from '@/context/DataContext'
+import { canOperateAsHost } from '@/lib/registrationAccess'
 
 export function UserMenu() {
   const { currentUser, isAuthenticated, authReady, signOut } = useData()
@@ -23,7 +24,7 @@ export function UserMenu() {
     return (
       <Link
         to="/login"
-        className="inline-flex h-10 items-center justify-center rounded-full bg-[#EBDDFA] px-4 text-sm font-bold leading-none text-[#35124A]"
+        className="inline-flex h-10 items-center justify-center rounded-full bg-[#EBDDFA] px-3 text-sm font-bold leading-none text-[#35124A] sm:px-4"
       >
         Entrar
       </Link>
@@ -38,7 +39,7 @@ export function UserMenu() {
             {currentUser.name.split(' ')[0]}
           </span>
           <span className="mt-1 text-xs font-medium leading-none text-[#66547A]">
-            {currentUser.canHost ? 'Anfitrião' : 'Tutor'}
+            {canOperateAsHost(currentUser) ? 'Anfitrião' : 'Tutor'}
           </span>
         </div>
         <DropdownMenuTrigger asChild>
@@ -61,7 +62,7 @@ export function UserMenu() {
           <p className="text-xs text-gray-500 truncate">{currentUser.email}</p>
           <div className="mt-2 flex items-center gap-1.5">
             <Badge className="bg-[#EBDDFA] text-[#35124A] hover:bg-[#EBDDFA] text-[10px]">
-              {currentUser.canHost ? 'Anfitrião' : 'Tutor'}
+              {canOperateAsHost(currentUser) ? 'Anfitrião' : 'Tutor'}
             </Badge>
           </div>
         </DropdownMenuLabel>
@@ -78,7 +79,7 @@ export function UserMenu() {
             <span>Minhas Reservas & Diário</span>
           </Link>
         </DropdownMenuItem>
-        {currentUser.canHost ? (
+        {canOperateAsHost(currentUser) ? (
           <DropdownMenuItem asChild>
             <Link to="/host" className="cursor-pointer flex items-center gap-2.5 py-2">
               <LayoutDashboard className="w-4 h-4 text-[#FF6F59]" />
@@ -93,6 +94,14 @@ export function UserMenu() {
             </Link>
           </DropdownMenuItem>
         )}
+        {currentUser.isAdmin ? (
+          <DropdownMenuItem asChild>
+            <Link to="/admin" className="cursor-pointer flex items-center gap-2.5 py-2">
+              <Shield className="w-4 h-4 text-[#FF6F59]" />
+              <span>Painel administrativo</span>
+            </Link>
+          </DropdownMenuItem>
+        ) : null}
         <DropdownMenuItem asChild>
           <Link to="/reviews" className="cursor-pointer flex items-center gap-2.5 py-2">
             <Star className="w-4 h-4 text-[#FF6F59]" />

@@ -50,7 +50,7 @@ export function ReservationsList({
         </div>
       </div>
 
-      <div className="space-y-3 max-h-[75vh] overflow-y-auto pr-1">
+      <div className="max-h-[min(75dvh,calc(100dvh-var(--app-header-offset)-8rem))] space-y-3 overflow-y-auto pr-1">
         {bookings.length === 0 ? (
           <div className="bg-white rounded-3xl p-8 text-center border border-gray-100 text-gray-500 text-xs">
             Nenhuma reserva encontrada nesta aba.

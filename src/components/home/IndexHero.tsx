@@ -7,9 +7,9 @@ export function IndexHero() {
       <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 max-w-full rounded-full bg-[#35124A]/10 blur-2xl" />
 
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 text-center">
-        <div className="inline-flex items-center gap-2 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full border border-[#FF6F59]/20 shadow-sm mb-6 animate-fade-in">
-          <span className="flex h-2 w-2 rounded-full bg-[#FF6F59]"></span>
-          <span className="text-xs font-bold text-[#35124A]">
+        <div className="mx-auto mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-[#FF6F59]/20 bg-white/90 px-3 py-1.5 shadow-sm backdrop-blur-md animate-fade-in sm:px-4">
+          <span className="flex h-2 w-2 shrink-0 rounded-full bg-[#FF6F59]"></span>
+          <span className="text-left text-xs font-bold text-[#35124A] sm:text-center">
             Hospedagem e cuidado para o seu pet, com conversa e diário da estadia
           </span>
         </div>

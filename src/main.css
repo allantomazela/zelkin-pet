@@ -37,12 +37,37 @@
     letter-spacing: -0.02em;
   }
 
+  html {
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100dvh;
+  }
+
   body {
     background-color: #faf5fc;
     color: #35124a;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  img,
+  video {
+    max-width: 100%;
   }
 
   :root {
+    --brand-bar-height: 1.75rem;
+    --site-header-height: 5rem;
+    --app-header-offset: calc(
+      var(--brand-bar-height) + var(--site-header-height) + env(safe-area-inset-top, 0px) + 1px
+    );
+    --app-sticky-offset: calc(var(--app-header-offset) + 0.75rem);
     --ameixa: #35124a;
     --coral: #ff6f59;
     --lilas: #b98ae8;
@@ -355,5 +380,13 @@
 
   .scrollbar-none::-webkit-scrollbar {
     display: none;
+  }
+
+  .sticky-below-header {
+    top: var(--app-header-offset);
+  }
+
+  .sticky-below-header-gap {
+    top: var(--app-sticky-offset);
   }
 }

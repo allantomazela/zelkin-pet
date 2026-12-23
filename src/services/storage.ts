@@ -19,11 +19,21 @@ export async function uploadPublicMedia(
 }
 
 export async function uploadPrivateDocument(userId: string, file: File) {
+  return uploadPrivateFile('vaccine-cards', userId, file)
+}
+
+export async function uploadKycDocument(userId: string, file: File) {
+  return uploadPrivateFile('kyc-documents', userId, file)
+}
+
+async function uploadPrivateFile(
+  bucket: 'vaccine-cards' | 'kyc-documents',
+  userId: string,
+  file: File,
+) {
   assertFile(file, ALLOWED_DOC_TYPES)
   const path = buildObjectPath(userId, file.name)
-  const { error } = await requireSupabase()
-    .storage.from('vaccine-cards')
-    .upload(path, file, { upsert: false })
+  const { error } = await requireSupabase().storage.from(bucket).upload(path, file, { upsert: false })
   if (error) throw new Error(error.message)
   return path
 }

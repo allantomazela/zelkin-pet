@@ -17,7 +17,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer'
-import { useIsMobile } from '@/hooks/use-mobile'
+import { useIsMobile, useIsShortViewport } from '@/hooks/use-mobile'
 import { formatShortBrDate, formatStayRange } from '@/lib/dates'
 
 interface DateRangeFieldProps {
@@ -34,6 +34,7 @@ export function DateRangeField({
   variant = 'search',
 }: DateRangeFieldProps) {
   const isMobile = useIsMobile()
+  const isShortViewport = useIsShortViewport()
   const [open, setOpen] = useState(false)
   const today = new Date()
   today.setHours(0, 0, 0, 0)
@@ -43,7 +44,7 @@ export function DateRangeField({
       checkIn={checkIn}
       checkOut={checkOut}
       today={today}
-      monthCount={2}
+      monthCount={isMobile || isShortViewport ? 1 : 2}
       onChange={onChange}
       onConfirm={() => setOpen(false)}
     />
@@ -87,14 +88,14 @@ export function DateRangeField({
     return (
       <Drawer open={open} onOpenChange={setOpen}>
         <DrawerTrigger asChild>{trigger}</DrawerTrigger>
-        <DrawerContent className="px-4 pb-6 max-h-[92vh]">
+        <DrawerContent className="max-h-[92dvh] px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
           <DrawerHeader>
             <DrawerTitle>Período da hospedagem</DrawerTitle>
             <DrawerDescription>
               Escolha a entrada, depois a saída, e confirme o período.
             </DrawerDescription>
           </DrawerHeader>
-          <div className="overflow-y-auto max-h-[72vh]">{calendar}</div>
+          <div className="max-h-[72dvh] overflow-y-auto">{calendar}</div>
         </DrawerContent>
       </Drawer>
     )

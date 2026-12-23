@@ -48,7 +48,7 @@ export function DateRangeCalendarPanel({
   }
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 pb-16">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm font-extrabold text-[#35124A]">Escolha o período</p>

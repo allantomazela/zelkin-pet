@@ -30,6 +30,14 @@ export const PAGE_META = {
     title: 'Contato — Zelkin Pet',
     description: 'Fale com o Zelkin Pet e consulte os dados de contato da plataforma.',
   },
+  registration: {
+    title: 'Completar cadastro — Zelkin Pet',
+    description: 'Complete o cadastro de tutor com identidade, endereço, documentos e consentimentos.',
+  },
+  hostOnboarding: {
+    title: 'Cadastro de anfitrião — Zelkin Pet',
+    description: 'Complete endereço, regras, documentos e Pix para anunciar no Zelkin Pet.',
+  },
   becomeHost: {
     title: 'Seja um anfitrião — Zelkin Pet',
     description:

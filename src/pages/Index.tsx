@@ -56,7 +56,7 @@ export default function Index() {
   )
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex min-w-0 flex-col">
       <PageMeta title={PAGE_META.home.title} description={PAGE_META.home.description} />
       <IndexHero />
       <IndexFilters

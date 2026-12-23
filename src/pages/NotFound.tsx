@@ -13,7 +13,7 @@ export default function NotFound() {
   }, [location.pathname])
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#FAF5FC] px-4">
+    <div className="flex min-h-dvh items-center justify-center bg-[#FAF5FC] px-4 py-10">
       <PageMeta title={PAGE_META.notFound.title} description={PAGE_META.notFound.description} />
       <div className="text-center space-y-4">
         <div className="flex justify-center">

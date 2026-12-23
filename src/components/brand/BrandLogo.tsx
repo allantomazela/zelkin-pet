@@ -25,7 +25,7 @@ export function BrandLogo({
       ? 'h-10 w-10'
       : variant === 'vertical'
         ? 'h-24 w-auto'
-        : 'h-10 w-auto max-w-[180px]'
+        : 'h-8 w-auto max-w-[128px] sm:h-10 sm:max-w-[180px]'
 
   return (
     <img

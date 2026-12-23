@@ -9,20 +9,24 @@ import { PageMeta } from '@/components/seo/PageMeta'
 import { PAGE_META } from '@/lib/pageMeta'
 import { requireSupabase } from '@/lib/requireSupabase'
 import { useToast } from '@/hooks/use-toast'
+import { needsTutorRegistration } from '@/lib/registrationAccess'
+import { isDisposableEmail, isStrongPassword, looksLikeFullName } from '@/lib/registrationRules'
 
 export default function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const { toast } = useToast()
-  const { isAuthenticated, authReady } = useData()
+  const { isAuthenticated, authReady, currentUser } = useData()
   const from = (location.state as { from?: string } | null)?.from
   const redirectTo = from?.startsWith('/') && !from.startsWith('//') ? from : '/'
 
   useEffect(() => {
-    if (authReady && isAuthenticated) {
-      navigate(redirectTo, { replace: true })
-    }
-  }, [authReady, isAuthenticated, navigate, redirectTo])
+    if (!authReady || !isAuthenticated) return
+    navigate(needsTutorRegistration(currentUser) ? '/cadastro' : redirectTo, {
+      replace: true,
+      state: needsTutorRegistration(currentUser) ? { from: redirectTo } : undefined,
+    })
+  }, [authReady, currentUser, isAuthenticated, navigate, redirectTo])
 
   const [mode, setMode] = useState<'login' | 'signup'>('login')
   const [fullName, setFullName] = useState('')
@@ -36,6 +40,15 @@ export default function LoginPage() {
     try {
       const client = requireSupabase()
       if (mode === 'signup') {
+        if (!looksLikeFullName(fullName)) {
+          throw new Error('Informe o nome completo, sem números.')
+        }
+        if (isDisposableEmail(email)) {
+          throw new Error('Use um e-mail permanente, não temporário.')
+        }
+        if (!isStrongPassword(password)) {
+          throw new Error('A senha precisa ter pelo menos 8 caracteres, com letra e número.')
+        }
         const { data, error } = await client.auth.signUp({
           email,
           password,
@@ -56,10 +69,12 @@ export default function LoginPage() {
         const { error } = await client.auth.signInWithPassword({ email, password })
         if (error) throw error
       }
-      navigate(redirectTo)
+      navigate(mode === 'signup' ? '/cadastro' : redirectTo, {
+        state: mode === 'signup' ? { from: redirectTo } : undefined,
+      })
     } catch (error) {
       toast({
-        title: 'Não foi possível entrar',
+        title: mode === 'signup' ? 'Não foi possível criar a conta' : 'Não foi possível entrar',
         description: error instanceof Error ? error.message : 'Tente novamente.',
         variant: 'destructive',
       })
@@ -88,22 +103,22 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="max-w-md mx-auto px-4 py-16">
+    <div className="mx-auto max-w-md px-4 py-10 sm:py-16">
       <PageMeta title={PAGE_META.login.title} description={PAGE_META.login.description} />
-      <div className="bg-white rounded-3xl border border-[#E3D6EC] p-8 card-shadow space-y-6">
+      <div className="space-y-6 rounded-3xl border border-[#E3D6EC] bg-white p-6 card-shadow sm:p-8">
         <div className="flex justify-center">
           <BrandLogo />
         </div>
         <div className="text-center">
           <h1 className="text-2xl text-[#35124A]">{mode === 'login' ? 'Entrar' : 'Criar conta'}</h1>
           <p className="text-sm text-[#66547A] mt-1">
-            Use seu e-mail ou continue com o Google para reservar e anunciar.
+            Crie a conta com e-mail ou Google. Depois você completa identidade, endereço e documentos.
           </p>
         </div>
         <form className="space-y-3" onSubmit={handleSubmit}>
           {mode === 'signup' ? (
             <div>
-              <Label htmlFor="fullName">Nome</Label>
+              <Label htmlFor="fullName">Nome completo</Label>
               <Input
                 id="fullName"
                 value={fullName}

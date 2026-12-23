@@ -262,8 +262,3 @@ export async function upsertHostReview(
   )
   if (error) throw new Error(error.message)
 }
-
-export async function enableHostProfile(userId: string) {
-  const { error } = await requireSupabase().from('profiles').update({ can_host: true }).eq('id', userId)
-  if (error) throw new Error(error.message)
-}

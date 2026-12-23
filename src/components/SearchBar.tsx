@@ -53,7 +53,7 @@ export function SearchBar() {
   return (
     <div>
       <div className="w-full max-w-5xl mx-auto bg-white rounded-[2rem] p-2 md:p-2.5 shadow-[0_12px_40px_rgba(53,18,74,0.12)] border border-white/80">
-        <div className="grid grid-cols-1 md:grid-cols-[1.3fr_1.2fr_1fr_auto] gap-1 items-center">
+        <div className="grid min-w-0 grid-cols-1 items-center gap-1 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.2fr_1fr_auto]">
           <LocationSearchField
             value={locationInput}
             onChange={setLocationInput}
@@ -80,10 +80,10 @@ export function SearchBar() {
               type="button"
               onClick={handleSearch}
               aria-label="Buscar acomodações"
-              className="w-full md:w-14 h-12 md:h-14 rounded-2xl md:rounded-full bg-[#FF6F59] hover:bg-[#F75A42] text-[#35124A] flex items-center justify-center shadow-md shadow-[#FF6F59]/30 btn-hover-effect"
+              className="flex h-12 w-full items-center justify-center rounded-2xl bg-[#FF6F59] text-[#35124A] shadow-md shadow-[#FF6F59]/30 btn-hover-effect hover:bg-[#F75A42] lg:h-14 lg:w-14 lg:rounded-full"
             >
               <Search className="w-5 h-5 text-[#35124A]" />
-              <span className="md:hidden ml-2 font-bold text-base">Buscar Acomodações</span>
+              <span className="ml-2 font-bold text-base lg:hidden">Buscar Acomodações</span>
             </Button>
           </div>
         </div>

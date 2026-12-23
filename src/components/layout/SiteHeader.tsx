@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Menu, Sparkles } from 'lucide-react'
 import { BrandLogo } from '@/components/brand/BrandLogo'
 import { useData } from '@/context/DataContext'
+import { canOperateAsHost } from '@/lib/registrationAccess'
 import { getPublicNavLinks, isNavActive } from '@/components/layout/navLinks'
 import { UserMenu } from '@/components/layout/UserMenu'
 
@@ -23,7 +24,7 @@ export function SiteHeader({ isScrolled, onOpenMobileMenu }: SiteHeaderProps) {
         isScrolled ? 'border-b border-gray-100 shadow-md' : 'border-b border-gray-100'
       }`}
     >
-      <div className="mx-auto flex h-20 w-full max-w-[1200px] items-center justify-between gap-3 px-4">
+      <div className="mx-auto flex h-20 w-full max-w-[1200px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4">
         <Link
           to="/"
           aria-label="Ir para o início"
@@ -55,11 +56,11 @@ export function SiteHeader({ isScrolled, onOpenMobileMenu }: SiteHeaderProps) {
 
         <div className="flex shrink-0 items-center gap-3">
           <Link
-            to={currentUser.canHost ? '/host' : '/seja-anfitriao'}
+            to={canOperateAsHost(currentUser) ? '/host' : '/seja-anfitriao'}
             className={`${HEADER_ACTION_CLASS} hidden bg-[#EBDDFA] text-[#35124A] hover:bg-[#E3D0F5] xl:inline-flex`}
           >
             <Sparkles className="h-3.5 w-3.5 text-[#FF6F59]" />
-            {currentUser.canHost ? 'Modo Anfitrião' : 'Seja um Anfitrião'}
+            {canOperateAsHost(currentUser) ? 'Modo Anfitrião' : 'Seja um Anfitrião'}
           </Link>
 
           <UserMenu />
@@ -68,7 +69,7 @@ export function SiteHeader({ isScrolled, onOpenMobileMenu }: SiteHeaderProps) {
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="Abrir menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6F59] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6F59] lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>

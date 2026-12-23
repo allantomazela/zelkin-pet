@@ -41,8 +41,8 @@ export function IndexHowItWorks() {
               description="Filtre por quintal gramado, telas de proteção, ausência de outros pets e proximidade veterinária. Alguns anúncios pedem aprovação; outros aceitam reserva instantânea."
             >
               <div className="mt-6 pt-4 border-t border-gray-200/60">
-                <span className="text-xs font-semibold text-gray-500 flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FF6F59]" /> Anfitriões com perfil e anúncio na plataforma
+                <span className="flex items-start gap-1 text-xs font-semibold text-gray-500">
+                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF6F59]" /> Anfitriões com perfil e anúncio na plataforma
                 </span>
               </div>
             </HowItWorksCard>
@@ -52,8 +52,8 @@ export function IndexHowItWorks() {
               description="Receba fotos diárias, atualizações de humor, registros de alimentação e passeios direto no chat durante toda a estadia do pet."
             >
               <div className="mt-6 pt-4 border-t border-gray-200/60">
-                <span className="text-xs font-semibold text-gray-500 flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FF6F59]" /> Fotos e registros no diário da estadia
+                <span className="flex items-start gap-1 text-xs font-semibold text-gray-500">
+                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF6F59]" /> Fotos e registros no diário da estadia
                 </span>
               </div>
             </HowItWorksCard>

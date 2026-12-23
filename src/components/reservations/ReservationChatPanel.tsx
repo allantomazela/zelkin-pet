@@ -41,7 +41,7 @@ export function ReservationChatPanel({
   const counterpart = isHost ? tutor : host
 
   return (
-    <div className="bg-white rounded-3xl border border-gray-100 card-shadow flex flex-col h-[75vh] overflow-hidden">
+    <div className="flex h-[min(75dvh,calc(100dvh-var(--app-header-offset)-6rem))] flex-col overflow-hidden rounded-3xl border border-gray-100 bg-white card-shadow">
       <div className="p-4 border-b border-gray-100 bg-[#FAF5FC] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <img

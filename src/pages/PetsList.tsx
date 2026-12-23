@@ -37,8 +37,8 @@ export default function PetsList() {
           </p>
         </div>
 
-        <Link to="/pets/novo">
-          <Button className="bg-[#FF6F59] hover:bg-[#F75A42] text-[#35124A] font-bold rounded-2xl px-5 py-6 shadow-md shadow-[#FF6F59]/20 btn-hover-effect flex items-center gap-2">
+        <Link to="/pets/novo" className="w-full sm:w-auto">
+          <Button className="w-full bg-[#FF6F59] hover:bg-[#F75A42] text-[#35124A] font-bold rounded-2xl px-5 py-6 shadow-md shadow-[#FF6F59]/20 btn-hover-effect flex items-center justify-center gap-2 sm:w-auto">
             <Plus className="w-5 h-5" />
             Cadastrar Novo Pet
           </Button>

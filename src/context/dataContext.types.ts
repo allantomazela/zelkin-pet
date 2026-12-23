@@ -37,7 +37,7 @@ export interface DataContextType {
   authReady: boolean
   isAuthenticated: boolean
   signOut: () => Promise<void>
-  becomeHost: () => void
+  refreshUser: () => Promise<void>
   addPet: (pet: Omit<Pet, 'id' | 'ownerId'>) => Promise<void>
   updatePet: (id: string, pet: Partial<Pet>) => void
   deletePet: (id: string) => void

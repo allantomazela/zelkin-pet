@@ -40,7 +40,7 @@ interface ReviewFormDialogProps {
 export function ReviewFormDialog(props: ReviewFormDialogProps) {
   return (
     <Dialog open={props.open} onOpenChange={props.onOpenChange}>
-      <DialogContent className="max-w-lg rounded-3xl p-6 sm:p-8 bg-white max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-lg rounded-3xl bg-white p-6 sm:p-8 max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-xl font-extrabold text-gray-900 flex items-center gap-2">
             <Star className="w-5 h-5 text-[#EAB308]" />

@@ -38,7 +38,7 @@ export function LocationSearchField({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverAnchor asChild>
         <div
-          className="w-full p-3 rounded-2xl hover:bg-gray-50/80 transition-colors text-left cursor-text"
+          className="min-w-0 w-full p-3 rounded-2xl hover:bg-gray-50/80 transition-colors text-left cursor-text"
           onClick={() => setOpen(true)}
         >
           <label
@@ -59,7 +59,7 @@ export function LocationSearchField({
               }}
               placeholder="Cidade ou estado"
               autoComplete="off"
-              className="w-full bg-transparent text-sm font-semibold text-gray-900 placeholder:text-gray-400 focus:outline-none"
+              className="min-w-0 w-full bg-transparent text-sm font-semibold text-gray-900 placeholder:text-gray-400 focus:outline-none"
             />
           </div>
         </div>

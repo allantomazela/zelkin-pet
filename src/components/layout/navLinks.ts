@@ -1,4 +1,5 @@
 import { CalendarDays, Compass, Dog, LayoutDashboard, Star } from 'lucide-react'
+import { canOperateAsHost } from '@/lib/registrationAccess'
 import type { User } from '@/types'
 
 export const NAV_LINKS = [
@@ -12,7 +13,7 @@ export const NAV_LINKS = [
 export function getPublicNavLinks(user: User) {
   return NAV_LINKS.filter((link) => {
     if (link.path === '/reviews') return false
-    if (link.path === '/host') return Boolean(user.canHost)
+    if (link.path === '/host') return canOperateAsHost(user)
     return true
   })
 }

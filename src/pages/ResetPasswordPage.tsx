@@ -84,12 +84,12 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="max-w-md mx-auto px-4 py-16">
+    <div className="mx-auto max-w-md px-4 py-10 sm:py-16">
       <PageMeta
         title={PAGE_META.resetPassword.title}
         description={PAGE_META.resetPassword.description}
       />
-      <div className="bg-white rounded-3xl border border-[#E3D6EC] p-8 card-shadow space-y-6">
+      <div className="space-y-6 rounded-3xl border border-[#E3D6EC] bg-white p-6 card-shadow sm:p-8">
         <div className="flex justify-center">
           <BrandLogo />
         </div>
