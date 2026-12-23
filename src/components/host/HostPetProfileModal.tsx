@@ -52,7 +52,7 @@ export function HostPetProfileModal({ pet, open, onOpenChange }: HostPetProfileM
                       pet.isVaccinated ? 'bg-[#EBDDFA] text-[#35124A]' : 'bg-red-100 text-red-700'
                     }`}
                   >
-                    {pet.isVaccinated ? 'Vacinas V8/V10 e Raiva Ok' : 'Vacinas Pendentes'}
+                    {pet.isVaccinated ? 'Vacinas em dia' : 'Vacinas pendentes'}
                   </Badge>
                 </div>
               </div>

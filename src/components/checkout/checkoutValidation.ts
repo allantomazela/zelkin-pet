@@ -1,10 +1,12 @@
-import type { Pet } from '@/types'
+import { listingAcceptsSpecies } from '@/lib/petSpecies'
+import type { Pet, PetSpecies } from '@/types'
 
 interface CheckoutValidationInput {
   selectedPetIds: string[]
   selectedPets: Pet[]
   petsCountParam: number
   acceptedPolicy: boolean
+  acceptedSpecies?: PetSpecies[]
 }
 
 export function validateCheckout(input: CheckoutValidationInput): Record<string, string> {
@@ -19,6 +21,12 @@ export function validateCheckout(input: CheckoutValidationInput): Record<string,
 
   if (input.selectedPets.some((pet) => !pet.isVaccinated)) {
     errors.pet = 'Há pet com vacinas pendentes. Atualize o perfil antes de reservar.'
+  }
+
+  if (
+    input.selectedPets.some((pet) => !listingAcceptsSpecies(input.acceptedSpecies, pet.species))
+  ) {
+    errors.pet = 'Esta acomodação não aceita o tipo de pet selecionado.'
   }
 
   if (!input.acceptedPolicy) {

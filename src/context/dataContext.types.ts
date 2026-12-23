@@ -10,14 +10,14 @@ import type {
   ReviewRatingTutorToHost,
   User,
 } from '@/types'
+import type { PetCounts } from '@/lib/petSpecies'
 import type { BusyRange } from '@/services/remoteData'
 
 export interface SearchFilters {
   location: string
   checkIn: string
   checkOut: string
-  dogsCount: number
-  catsCount: number
+  petCounts: PetCounts
   selectedCategory?: string
 }
 

@@ -5,6 +5,7 @@ import { useData } from '@/context/DataContext'
 import { defaultCheckInIso, defaultCheckOutIso, nightsBetween } from '@/lib/dates'
 import { calculatePriceBreakdown } from '@/lib/pricing'
 import { findListingById } from '@/services/listings'
+import { totalPetCount } from '@/lib/petSpecies'
 import { Badge } from '@/components/ui/badge'
 import { ListingBookingCard } from '@/components/listing/ListingBookingCard'
 import { ListingDetailsSections } from '@/components/listing/ListingDetailsSections'
@@ -25,7 +26,7 @@ export default function ListingDetails() {
   const [hostModalOpen, setHostModalOpen] = useState(false)
   const [checkIn, setCheckIn] = useState(searchFilters.checkIn || defaultCheckInIso())
   const [checkOut, setCheckOut] = useState(searchFilters.checkOut || defaultCheckOutIso())
-  const [petsCount, setPetsCount] = useState(1)
+  const [petsCount, setPetsCount] = useState(Math.max(1, totalPetCount(searchFilters.petCounts)))
 
   if (!listing || !host) {
     return (

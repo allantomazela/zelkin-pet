@@ -22,7 +22,9 @@ import { useToast } from '@/hooks/use-toast'
 import { uploadPublicMedia } from '@/services/storage'
 import { isKnownCity } from '@/lib/brazilLocations'
 import { HostListingAddressFields } from '@/components/host/HostListingAddressFields'
-import type { Listing, SpaceType } from '@/types'
+import { HostAcceptedSpeciesFields } from '@/components/host/HostAcceptedSpeciesFields'
+import { ALL_PET_SPECIES } from '@/lib/petSpecies'
+import type { Listing, PetSpecies, SpaceType } from '@/types'
 
 type NewListingPayload = Omit<
   Listing,
@@ -52,6 +54,7 @@ export function HostNewListingModal({
   const [price, setPrice] = useState('')
   const [cleaning, setCleaning] = useState('')
   const [photoFile, setPhotoFile] = useState<File | null>(null)
+  const [acceptedSpecies, setAcceptedSpecies] = useState<PetSpecies[]>([...ALL_PET_SPECIES])
   const [isSaving, setIsSaving] = useState(false)
 
   const resetForm = () => {
@@ -62,6 +65,7 @@ export function HostNewListingModal({
     setNeighborhood('')
     setPrice('')
     setCleaning('')
+    setAcceptedSpecies([...ALL_PET_SPECIES])
   }
 
   const handleSubmit = async (event: FormEvent) => {
@@ -78,6 +82,11 @@ export function HostNewListingModal({
 
     if (!(Number(price) > 0)) {
       toast({ title: 'Informe o valor da diária', variant: 'destructive' })
+      return
+    }
+
+    if (acceptedSpecies.length === 0) {
+      toast({ title: 'Escolha ao menos um tipo de pet aceito', variant: 'destructive' })
       return
     }
 
@@ -105,6 +114,7 @@ export function HostNewListingModal({
         rules: {
           maxPets: 1,
           allowedSizes: ['Pequeno', 'Médio', 'Grande'],
+          acceptedSpecies,
           acceptsFemalesInHeat: false,
           acceptsNonNeutered: false,
           acceptsPuppies: false,
@@ -169,6 +179,11 @@ export function HostNewListingModal({
               </SelectContent>
             </Select>
           </div>
+
+          <HostAcceptedSpeciesFields
+            acceptedSpecies={acceptedSpecies}
+            onChange={setAcceptedSpecies}
+          />
 
           <HostListingAddressFields
             city={city}

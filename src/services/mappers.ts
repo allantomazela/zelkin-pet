@@ -6,8 +6,10 @@ import type {
   Listing,
   Pet,
   PetSize,
+  PetSpecies,
   User,
 } from '@/types'
+import { normalizeAcceptedSpecies } from '@/lib/petSpecies'
 
 export interface ProfileRow {
   id: string
@@ -68,6 +70,7 @@ export interface ListingRow {
   amenities: string[]
   max_pets: number
   allowed_sizes: PetSize[]
+  accepted_species?: PetSpecies[] | string[] | null
   accepts_females_in_heat: boolean
   accepts_non_neutered: boolean
   accepts_puppies: boolean
@@ -185,6 +188,7 @@ export function mapListing(row: ListingRow, blockedDates: string[]): Listing {
     rules: {
       maxPets: row.max_pets,
       allowedSizes: row.allowed_sizes ?? [],
+      acceptedSpecies: normalizeAcceptedSpecies(row.accepted_species),
       acceptsFemalesInHeat: row.accepts_females_in_heat,
       acceptsNonNeutered: row.accepts_non_neutered,
       acceptsPuppies: row.accepts_puppies,

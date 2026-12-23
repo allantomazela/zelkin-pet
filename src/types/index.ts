@@ -17,7 +17,16 @@ export interface User {
   joinedDate: string
 }
 
-export type PetSpecies = 'cachorro' | 'gato' | 'outro'
+export type PetSpecies =
+  | 'cachorro'
+  | 'gato'
+  | 'ave'
+  | 'reptil'
+  | 'equino'
+  | 'suino'
+  | 'roedor'
+  | 'peixe'
+  | 'outro'
 export type PetSize = 'Pequeno' | 'Médio' | 'Grande'
 export type EnergyLevel = 'Baixo' | 'Médio' | 'Alto'
 
@@ -31,7 +40,7 @@ export interface Pet {
   age: string
   gender: 'Macho' | 'Fêmea'
   isNeutered: boolean
-  isVaccinated: boolean // V8/V10 + Raiva
+  isVaccinated: boolean
   vaccineCardUrl?: string
   vetClinic: string
   behaviorTags: string[] // ex: "Amigável com cães", "Bom com gatos", "Adora crianças"
@@ -64,6 +73,7 @@ export interface Amenity {
 export interface AcceptanceRules {
   maxPets: number
   allowedSizes: PetSize[]
+  acceptedSpecies: PetSpecies[]
   acceptsFemalesInHeat: boolean
   acceptsNonNeutered: boolean
   acceptsPuppies: boolean

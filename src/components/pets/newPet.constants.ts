@@ -8,6 +8,8 @@ export const BEHAVIOR_PRESETS = [
   'Acostumado a arranhadores',
   'Sabe comandos básicos',
   'Passeia bem na guia',
+  'Sociável com outros animais',
+  'Prefere ambiente silencioso',
 ]
 
 export const NEW_PET_STEP_TITLES = [

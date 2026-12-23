@@ -1,21 +1,15 @@
-import React from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { useData } from '@/context/DataContext'
 import {
-  PawPrint,
   CheckCircle2,
   AlertCircle,
   ShieldCheck,
   ChevronLeft,
-  FileText,
   Phone,
   Heart,
-  Dog,
-  Cat,
-  Zap,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
+import { getPetSpeciesLabel } from '@/lib/petSpecies'
 
 export default function PetDetails() {
   const { id } = useParams<{ id: string }>()
@@ -55,7 +49,7 @@ export default function PetDetails() {
           <div className="absolute bottom-6 left-6 text-white">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-xs bg-white/20 backdrop-blur-md px-2.5 py-0.5 rounded-full uppercase tracking-wider font-bold">
-                {pet.species}
+                {getPetSpeciesLabel(pet.species)}
               </span>
               <span className="text-xs bg-white/20 backdrop-blur-md px-2.5 py-0.5 rounded-full font-bold">
                 Porte {pet.size}
@@ -116,7 +110,7 @@ export default function PetDetails() {
                 </span>
               </div>
               <div className="flex justify-between items-center py-1 border-b border-gray-200/60">
-                <span className="font-semibold text-gray-500">Vacinas V8/V10 e Raiva:</span>
+                <span className="font-semibold text-gray-500">Vacinas e proteção sanitária:</span>
                 <span
                   className={`font-bold flex items-center gap-1 ${
                     pet.isVaccinated ? 'text-[#1B7449]' : 'text-[#B3261E]'

@@ -1,6 +1,7 @@
 import { Booking, Listing } from '@/types'
 import { eachDateInRange } from '@/lib/dates'
 import { findStateByLocationQuery } from '@/lib/brazilLocations'
+import { listingAcceptsSpecies, selectedPetSpecies, totalPetCount, type PetCounts } from '@/lib/petSpecies'
 import { normalizeSearchText } from '@/lib/searchText'
 
 interface ListingSearchInput {
@@ -10,8 +11,7 @@ interface ListingSearchInput {
   location: string
   checkIn: string
   checkOut: string
-  dogsCount: number
-  catsCount: number
+  petCounts: PetCounts
   selectedCategory?: string
   spaceType?: string
 }
@@ -71,12 +71,12 @@ export function searchListings({
   location,
   checkIn,
   checkOut,
-  dogsCount,
-  catsCount,
+  petCounts,
   selectedCategory,
   spaceType,
 }: ListingSearchInput): Listing[] {
-  const petsCount = dogsCount + catsCount
+  const petsCount = totalPetCount(petCounts)
+  const requestedSpecies = selectedPetSpecies(petCounts)
   const occupiedBookings = [
     ...bookings,
     ...busyRanges.map((range, index) => ({
@@ -109,6 +109,9 @@ export function searchListings({
     if (location && !matchesListingLocation(listing, location)) return false
 
     if (petsCount > listing.rules.maxPets) return false
+    if (requestedSpecies.some((species) => !listingAcceptsSpecies(listing.rules.acceptedSpecies, species))) {
+      return false
+    }
     return isListingAvailable(listing, occupiedBookings, checkIn, checkOut)
   })
 }

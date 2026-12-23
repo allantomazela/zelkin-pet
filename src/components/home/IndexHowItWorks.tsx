@@ -25,7 +25,7 @@ export function IndexHowItWorks() {
             <HowItWorksCard
               step="1"
               title="Cadastre seu pet"
-              description="Crie a ficha médica e comportamental do seu cão ou gato, com carteira de vacinas, preferências, hábitos e contato de emergência."
+              description="Crie a ficha médica e comportamental do seu pet, seja cão, gato, ave, réptil ou outro animal, com vacinas, hábitos e contato de emergência."
             >
               <div className="mt-6 pt-4 border-t border-gray-200/60">
                 <Link

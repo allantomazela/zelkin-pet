@@ -65,6 +65,7 @@ export default function Checkout() {
       selectedPets,
       petsCountParam,
       acceptedPolicy,
+      acceptedSpecies: listing.rules.acceptedSpecies,
     })
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return

@@ -41,7 +41,7 @@ export default function NewPetForm() {
   const [hasRabies, setHasRabies] = useState(true)
   const [uploadedDocName, setUploadedDocName] = useState('')
   const [uploadError, setUploadError] = useState('')
-  const [selectedTags, setSelectedTags] = useState<string[]>(['Dócil com cães', 'Adora crianças'])
+  const [selectedTags, setSelectedTags] = useState<string[]>(['Sociável com outros animais', 'Adora crianças'])
   const [energyLevel, setEnergyLevel] = useState<EnergyLevel>('Médio')
   const [specialNeeds, setSpecialNeeds] = useState('')
   const [fearsAndTriggers, setFearsAndTriggers] = useState('')

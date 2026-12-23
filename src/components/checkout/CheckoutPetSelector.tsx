@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { AlertCircle, CheckCircle2, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
+import { getPetSpeciesLabel } from '@/lib/petSpecies'
 import type { Pet } from '@/types'
 
 interface CheckoutPetSelectorProps {
@@ -84,7 +85,7 @@ export function CheckoutPetSelector({
                   <div>
                     <p className="font-bold text-sm text-gray-900">{pet.name}</p>
                     <p className="text-xs text-gray-500">
-                      {pet.breed} • {pet.age} • Porte {pet.size}
+                      {getPetSpeciesLabel(pet.species)} • {pet.breed} • {pet.age} • Porte {pet.size}
                     </p>
                   </div>
                 </div>

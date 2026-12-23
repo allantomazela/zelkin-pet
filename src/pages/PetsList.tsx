@@ -7,14 +7,13 @@ import {
   CheckCircle2,
   AlertCircle,
   Eye,
-  Heart,
-  Dog,
-  Cat,
-  Edit,
+  PawPrint,
   Trash2,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { getPetSpeciesLabel } from '@/lib/petSpecies'
+import { PetSpeciesIcon } from '@/components/pets/PetSpeciesIcon'
 
 export default function PetsList() {
   const { pets, currentUser, deletePet } = useData()
@@ -50,7 +49,7 @@ export default function PetsList() {
       <div className="bg-[#EBDDFA] border border-[#E3D6EC] rounded-2xl p-4 mb-8 flex items-start gap-3">
         <ShieldCheck className="w-5 h-5 text-[#35124A] flex-shrink-0 mt-0.5" />
         <div className="text-xs sm:text-sm text-[#35124A]">
-          <strong>Dica Zelkin Pet:</strong> Pets com vacinação V8/V10 e Raiva comprovadas têm acesso à{' '}
+          <strong>Dica Zelkin Pet:</strong> Pets com vacinas em dia e comprovação sanitária têm acesso à{' '}
           <strong>Reserva Instantânea</strong>, além de maior taxa de aprovação imediata pelos
           anfitriões.
         </div>
@@ -60,13 +59,13 @@ export default function PetsList() {
       {myPets.length === 0 ? (
         <div className="bg-white rounded-3xl p-12 text-center border border-gray-100 card-shadow max-w-md mx-auto">
           <div className="w-16 h-16 rounded-full bg-[#EBDDFA] text-[#35124A] flex items-center justify-center mx-auto mb-4">
-            <Dog className="w-8 h-8" />
+            <PawPrint className="w-8 h-8" />
           </div>
           <h3 className="text-lg font-bold text-gray-900 mb-1">
             Você ainda não tem pets cadastrados
           </h3>
           <p className="text-xs text-gray-500 mb-6">
-            Cadastre seu cão ou gato para poder reservar hospedagens e daycare com segurança.
+            Cadastre seu pet, seja cão, gato, ave, réptil ou outro animal, para reservar hospedagens com segurança.
           </p>
           <Link to="/pets/novo">
             <Button className="bg-[#FF6F59] hover:bg-[#F75A42] text-[#35124A] font-bold rounded-xl">
@@ -106,12 +105,8 @@ export default function PetsList() {
                   </div>
 
                   <div className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-md text-white text-[11px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1">
-                    {pet.species === 'gato' ? (
-                      <Cat className="w-3 h-3" />
-                    ) : (
-                      <Dog className="w-3 h-3" />
-                    )}
-                    Porte {pet.size}
+                    <PetSpeciesIcon species={pet.species} className="w-3 h-3" />
+                    {getPetSpeciesLabel(pet.species)} · Porte {pet.size}
                   </div>
                 </div>
 

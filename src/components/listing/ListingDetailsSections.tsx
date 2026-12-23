@@ -1,6 +1,7 @@
 import { CheckCircle, MapPin, ShieldCheck, XCircle } from 'lucide-react'
 import { LISTING_AMENITY_ITEMS } from '@/components/listing/listingAmenities'
 import { ListingHostCard } from '@/components/listing/ListingHostCard'
+import { formatAcceptedSpecies } from '@/lib/petSpecies'
 import type { Listing, User } from '@/types'
 
 interface ListingDetailsSectionsProps {
@@ -64,6 +65,10 @@ function ListingRulesSection({ listing }: { listing: Listing }) {
       <div className="bg-[#FAF5FC] rounded-3xl p-6 border border-gray-100 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <RuleRow label="Máximo de pets simultâneos:" value={`${listing.rules.maxPets} pets`} />
+          <RuleRow
+            label="Tipos de pet aceitos:"
+            value={formatAcceptedSpecies(listing.rules.acceptedSpecies)}
+          />
           <RuleRow label="Portes permitidos:" value={listing.rules.allowedSizes.join(', ')} />
           <RuleBoolean label="Aceita fêmeas no cio:" value={listing.rules.acceptsFemalesInHeat} />
           <RuleBoolean label="Aceita pets não castrados:" value={listing.rules.acceptsNonNeutered} />

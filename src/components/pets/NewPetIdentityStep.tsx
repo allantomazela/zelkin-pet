@@ -1,6 +1,6 @@
-import { Cat, Dog, PawPrint } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { PET_SPECIES_OPTIONS } from '@/lib/petSpecies'
 import type { PetSize, PetSpecies } from '@/types'
 
 interface NewPetIdentityStepProps {
@@ -31,11 +31,7 @@ export function NewPetIdentityStep(props: NewPetIdentityStepProps) {
           Espécie do Pet *
         </Label>
         <div className="grid grid-cols-3 gap-3">
-          {[
-            { id: 'cachorro' as const, label: 'Cachorro', icon: Dog },
-            { id: 'gato' as const, label: 'Gato', icon: Cat },
-            { id: 'outro' as const, label: 'Outro', icon: PawPrint },
-          ].map((option) => {
+          {PET_SPECIES_OPTIONS.map((option) => {
             const Icon = option.icon
             const isSelected = props.species === option.id
             return (

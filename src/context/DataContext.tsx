@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Booking, ChatMessage, DoubleBlindReview, Listing, Pet, User } from '@/types'
 import { GUEST_USER } from '@/lib/guestUser'
+import { createDefaultPetCounts } from '@/lib/petSpecies'
 import { isSupabaseConfigured, supabase } from '@/lib/supabase'
 import { useToast } from '@/hooks/use-toast'
 import { loadAppData, type BusyRange } from '@/services/remoteData'
@@ -40,8 +41,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     location: '',
     checkIn: '',
     checkOut: '',
-    dogsCount: 1,
-    catsCount: 0,
+    petCounts: createDefaultPetCounts(),
     selectedCategory: '',
   })
 

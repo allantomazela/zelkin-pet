@@ -5,6 +5,7 @@ import { defaultCheckInIso, defaultCheckOutIso } from '@/lib/dates'
 import { DateRangeField } from '@/components/search/DateRangeField'
 import { LocationSearchField } from '@/components/search/LocationSearchField'
 import { PetCountField } from '@/components/search/PetCountField'
+import { normalizePetCounts } from '@/lib/petSpecies'
 import { Button } from '@/components/ui/button'
 import { useToast } from '@/hooks/use-toast'
 
@@ -15,8 +16,7 @@ export function SearchBar() {
   const [locationInput, setLocationInput] = useState(searchFilters.location)
   const [checkIn, setCheckIn] = useState(searchFilters.checkIn || defaultCheckInIso())
   const [checkOut, setCheckOut] = useState(searchFilters.checkOut || defaultCheckOutIso())
-  const [dogs, setDogs] = useState(searchFilters.dogsCount || 1)
-  const [cats, setCats] = useState(searchFilters.catsCount || 0)
+  const [petCounts, setPetCounts] = useState(normalizePetCounts(searchFilters.petCounts))
 
   const handleSearch = () => {
     if (checkIn && !checkOut) {
@@ -29,8 +29,7 @@ export function SearchBar() {
       location: locationInput,
       checkIn,
       checkOut,
-      dogsCount: dogs,
-      catsCount: cats,
+      petCounts,
     }))
 
     const feedElement = document.getElementById('explore-feed')
@@ -53,12 +52,7 @@ export function SearchBar() {
           }}
         />
 
-        <PetCountField
-          dogs={dogs}
-          cats={cats}
-          onDogsChange={setDogs}
-          onCatsChange={setCats}
-        />
+        <PetCountField petCounts={petCounts} onChange={setPetCounts} />
 
         <div className="flex justify-end p-1">
           <Button

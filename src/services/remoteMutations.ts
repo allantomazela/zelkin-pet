@@ -68,6 +68,7 @@ export async function insertListing(
     amenities: listing.amenities,
     max_pets: listing.rules.maxPets,
     allowed_sizes: listing.rules.allowedSizes,
+    accepted_species: listing.rules.acceptedSpecies,
     accepts_females_in_heat: listing.rules.acceptsFemalesInHeat,
     accepts_non_neutered: listing.rules.acceptsNonNeutered,
     accepts_puppies: listing.rules.acceptsPuppies,

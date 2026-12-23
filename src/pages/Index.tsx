@@ -6,6 +6,7 @@ import { IndexFilters } from '@/components/home/IndexFilters'
 import { IndexHero } from '@/components/home/IndexHero'
 import { IndexHowItWorks } from '@/components/home/IndexHowItWorks'
 import { searchListings } from '@/services/listings'
+import { createDefaultPetCounts } from '@/lib/petSpecies'
 
 export default function Index() {
   const { listings, bookings, busyRanges, searchFilters, setSearchFilters } = useData()
@@ -18,8 +19,7 @@ export default function Index() {
     location: searchFilters.location,
     checkIn: searchFilters.checkIn,
     checkOut: searchFilters.checkOut,
-    dogsCount: searchFilters.dogsCount,
-    catsCount: searchFilters.catsCount,
+    petCounts: searchFilters.petCounts,
     selectedCategory: searchFilters.selectedCategory,
     spaceType: selectedType,
   })
@@ -36,8 +36,7 @@ export default function Index() {
       location: '',
       checkIn: '',
       checkOut: '',
-      dogsCount: 1,
-      catsCount: 0,
+      petCounts: createDefaultPetCounts(),
       selectedCategory: '',
     })
     setSelectedType('all')

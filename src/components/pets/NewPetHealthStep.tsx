@@ -62,13 +62,13 @@ export function NewPetHealthStep(props: NewPetHealthStepProps) {
         </p>
         <VaccineCheck
           id="vac-v8"
-          label="V8 ou V10 / Quádrupla Felina (em dia)"
+          label="Vacinas obrigatórias da espécie (em dia)"
           checked={props.hasV8}
           onChange={props.onHasV8Change}
         />
         <VaccineCheck
           id="vac-rabies"
-          label="Antirrábica (em dia)"
+          label="Proteção contra raiva, quando a espécie exigir"
           checked={props.hasRabies}
           onChange={props.onHasRabiesChange}
         />
