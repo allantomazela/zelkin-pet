@@ -24,6 +24,7 @@ import { isKnownCity } from '@/lib/brazilLocations'
 import { HostListingAddressFields } from '@/components/host/HostListingAddressFields'
 import { HostAcceptedSpeciesFields } from '@/components/host/HostAcceptedSpeciesFields'
 import { ALL_PET_SPECIES } from '@/lib/petSpecies'
+import { FREE_LISTING_SUMMARY, PLATFORM_COMMISSION_PERCENT } from '@/lib/platformFee'
 import type { Listing, PetSpecies, SpaceType } from '@/types'
 
 type NewListingPayload = Omit<
@@ -107,7 +108,7 @@ export function HostNewListingModal({
         },
         pricePerNight: Number(price) || 0,
         cleaningFee: Number(cleaning) || 0,
-        serviceFeePercent: 12,
+        serviceFeePercent: PLATFORM_COMMISSION_PERCENT,
         securityDeposit: 0,
         photos: [photoUrl],
         amenities: [],
@@ -150,7 +151,7 @@ export function HostNewListingModal({
             Cadastrar Nova Acomodação Pet
           </DialogTitle>
           <DialogDescription className="text-xs text-gray-500">
-            Defina o tipo de espaço, endereço, diária e comodidades do seu anúncio.
+            {FREE_LISTING_SUMMARY} Defina o tipo de espaço, endereço, diária e comodidades.
           </DialogDescription>
         </DialogHeader>
 

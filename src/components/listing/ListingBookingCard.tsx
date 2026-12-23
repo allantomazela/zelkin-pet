@@ -12,7 +12,6 @@ interface ListingBookingCardProps {
   nights: number
   baseCost: number
   extraPetFee: number
-  serviceFee: number
   totalCost: number
   hasEligiblePet: boolean
   onDatesChange: (checkIn: string, checkOut: string) => void
@@ -28,7 +27,6 @@ export function ListingBookingCard({
   nights,
   baseCost,
   extraPetFee,
-  serviceFee,
   totalCost,
   hasEligiblePet,
   onDatesChange,
@@ -104,10 +102,6 @@ export function ListingBookingCard({
           <div className="flex justify-between">
             <span>Taxa de limpeza pet</span>
             <span className="font-semibold text-gray-800">R$ {listing.cleaningFee.toFixed(2)}</span>
-          </div>
-          <div className="flex justify-between">
-            <span>Taxa de serviço da plataforma ({listing.serviceFeePercent}%)</span>
-            <span className="font-semibold text-gray-800">R$ {serviceFee.toFixed(2)}</span>
           </div>
           <div className="flex justify-between text-amber-700 bg-amber-50 p-2 rounded-xl border border-amber-200/60">
             <span className="flex items-center gap-1">

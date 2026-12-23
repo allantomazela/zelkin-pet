@@ -41,7 +41,7 @@ export const PAGE_META = {
   becomeHost: {
     title: 'Seja um anfitrião — Zelkin Pet',
     description:
-      'Veja como anunciar hospedagem ou daycare no Zelkin Pet, os requisitos e as perguntas frequentes.',
+      'Anuncie grátis hospedagem ou daycare no Zelkin Pet. A plataforma só retém 12% quando a reserva é paga.',
   },
   listingFallback: {
     title: 'Anúncio — Zelkin Pet',

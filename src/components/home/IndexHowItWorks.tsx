@@ -71,8 +71,8 @@ export function IndexHowItWorks() {
               Você tem espaço seguro e adora animais?
             </h2>
             <p className="text-sm text-white/90 leading-relaxed">
-              Torne-se um Anfitrião Zelkin Pet, defina suas próprias tarifas, escolha as datas
-              disponíveis e receba pedidos de reserva pelo painel.
+              Anunciar é grátis. Defina suas tarifas, escolha as datas disponíveis e receba pedidos
+              pelo painel. A Zelkin Pet só retém 12% quando a reserva é paga.
             </p>
           </div>
           <Link to="/seja-anfitriao">

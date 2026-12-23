@@ -19,6 +19,8 @@ export function CheckoutPaymentForm({ isSubmitting, onConfirm }: CheckoutPayment
       <p className="text-sm text-[#66547A] leading-relaxed">
         O pagamento online ainda não está ativo. Ao confirmar, a solicitação segue para o anfitrião
         ou entra como reserva instantânea, conforme o anúncio. Nenhum cartão é cobrado nesta etapa.
+        O total acima é o valor da estadia; a comissão da plataforma sai do repasse ao anfitrião
+        quando o pagamento existir.
       </p>
 
       <Button

@@ -10,6 +10,7 @@ import { PageMeta } from '@/components/seo/PageMeta'
 import { PAGE_META } from '@/lib/pageMeta'
 import { useData } from '@/context/DataContext'
 import { canOperateAsHost, needsTutorRegistration } from '@/lib/registrationAccess'
+import { FREE_LISTING_SUMMARY, PLATFORM_COMMISSION_PERCENT } from '@/lib/platformFee'
 
 export default function BecomeHostPage() {
   const navigate = useNavigate()
@@ -43,7 +44,7 @@ export default function BecomeHostPage() {
         <h1 className="text-3xl sm:text-4xl text-[#35124A]">Seja um anfitrião</h1>
         <p className="text-[#66547A] leading-relaxed">
           Publique seu espaço, defina as datas disponíveis e receba pedidos de reserva de tutores.
-          Você conversa pelo chat e registra o diário da estadia com fotos.
+          Você conversa pelo chat e registra o diário da estadia com fotos. {FREE_LISTING_SUMMARY}
         </p>
         <Button
           onClick={handleStart}
@@ -59,7 +60,8 @@ export default function BecomeHostPage() {
           <li>Crie sua conta ou entre com o e-mail já cadastrado.</li>
           <li>Complete o cadastro de tutor com identidade, endereço e documentos.</li>
           <li>Envie o cadastro de anfitrião com o local da hospedagem, regras e Pix.</li>
-          <li>Publique o anúncio com fotos, preço, regras e localização.</li>
+          <li>Publique o anúncio grátis, com fotos, preço, regras e localização.</li>
+          <li>Quando a reserva for paga, a plataforma retém {PLATFORM_COMMISSION_PERCENT}% e repassa o restante.</li>
           <li>Marque as datas disponíveis no calendário.</li>
           <li>Receba o pedido, converse com o tutor e acompanhe a estadia pelo painel.</li>
         </ol>
@@ -112,7 +114,12 @@ const HOST_FAQ = [
   {
     question: 'Preciso pagar para anunciar?',
     answer:
-      'O cadastro do anúncio é feito pelo painel. O pagamento online da reserva ainda não está disponível na plataforma.',
+      'Não. Publicar o anúncio é grátis e não há mensalidade. A Zelkin Pet só recebe quando a reserva é paga: retém 12% e repassa o restante ao anfitrião. Reserva cancelada sem pagamento não gera comissão. O pagamento online da reserva ainda não está disponível na plataforma.',
+  },
+  {
+    question: 'Quando a plataforma recebe a comissão?',
+    answer:
+      'Somente depois que a reserva for paga e o anfitrião também receber. A taxa de 12% sai do valor da estadia no repasse, sem cobrança extra para publicar o anúncio.',
   },
   {
     question: 'Eu escolho o preço e as datas?',

@@ -14,14 +14,16 @@ export default function TermsPage() {
       </p>
       <p className="text-[#66547A] leading-relaxed">
         As reservas dependem da disponibilidade do anúncio e, quando o anfitrião exigir, da aprovação
-        da solicitação. O pagamento online ainda não está disponível; nenhuma cobrança de cartão é
-        feita no momento da reserva.
+        da solicitação. Publicar anúncio é grátis e não há mensalidade. A Zelkin Pet só recebe
+        quando a reserva é paga: retém 12% do valor da estadia e repassa o restante ao anfitrião.
+        Reserva cancelada sem pagamento não gera comissão. O pagamento online ainda não está
+        disponível; nenhuma cobrança de cartão é feita no momento da reserva.
       </p>
       <p className="text-[#66547A] leading-relaxed">
         Conteúdos falsos, ofensivos ou que coloquem pessoas ou animais em risco podem ser removidos,
         e a conta pode ser suspensa. Cadastros inconsistentes podem ficar em análise até a
-        conferência da equipe. Estes termos serão atualizados quando o pagamento e as regras
-        comerciais definitivas entrarem em operação.
+        conferência da equipe. A comissão de 12% vale para o lançamento e poderá ser revista quando
+        o pagamento online entrar em operação.
       </p>
     </div>
   )

@@ -57,7 +57,9 @@ export function calculateHostStats(listings: Listing[], bookings: Booking[]): Ho
 }
 
 function hostReservationAmount(booking: Booking): number {
-  return booking.baseTotal + booking.petExtraFee + booking.cleaningFee
+  return Number(
+    (booking.baseTotal + booking.petExtraFee + booking.cleaningFee - booking.serviceFee).toFixed(2),
+  )
 }
 
 function sumListingReviews(listings: Listing[]): { weighted: number; count: number } {

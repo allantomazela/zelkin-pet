@@ -145,7 +145,6 @@ export default function ListingDetails() {
           nights={nights}
           baseCost={price.baseTotal}
           extraPetFee={price.petExtraFee}
-          serviceFee={price.serviceFee}
           totalCost={price.stayTotal}
           hasEligiblePet={hasEligiblePet}
           onDatesChange={(nextCheckIn, nextCheckOut) => {

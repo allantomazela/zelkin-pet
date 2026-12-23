@@ -166,7 +166,6 @@ export default function Checkout() {
           selectedPets={selectedPets}
           baseCost={price.baseTotal}
           petExtraFee={price.petExtraFee}
-          serviceFee={price.serviceFee}
           stayTotal={price.stayTotal}
         />
       </div>

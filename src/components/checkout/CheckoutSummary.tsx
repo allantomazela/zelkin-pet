@@ -10,7 +10,6 @@ interface CheckoutSummaryProps {
   selectedPets: Pet[]
   baseCost: number
   petExtraFee: number
-  serviceFee: number
   stayTotal: number
 }
 
@@ -23,7 +22,6 @@ export function CheckoutSummary({
   selectedPets,
   baseCost,
   petExtraFee,
-  serviceFee,
   stayTotal,
 }: CheckoutSummaryProps) {
   return (
@@ -87,10 +85,6 @@ export function CheckoutSummary({
           <div className="flex justify-between">
             <span>Taxa de limpeza pet</span>
             <span className="font-semibold text-gray-800">R$ {listing.cleaningFee.toFixed(2)}</span>
-          </div>
-          <div className="flex justify-between">
-            <span>Taxa de serviço da plataforma ({listing.serviceFeePercent}%)</span>
-            <span className="font-semibold text-gray-800">R$ {serviceFee.toFixed(2)}</span>
           </div>
           <div className="flex justify-between text-amber-800 bg-amber-50 p-2.5 rounded-xl border border-amber-200">
             <span className="flex items-center gap-1 font-medium">

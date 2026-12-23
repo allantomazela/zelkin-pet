@@ -81,8 +81,9 @@ export function HostPendingBookings({
                       {booking.nights} noites)
                     </p>
                     <p className="text-xs text-[#35124A] font-bold mt-0.5">
-                      Total da Estadia: R$ {booking.totalAmount.toFixed(2)} (Caução: R${' '}
-                      {booking.securityDeposit})
+                      Você recebe: R${' '}
+                      {(booking.baseTotal + booking.petExtraFee + booking.cleaningFee - booking.serviceFee).toFixed(2)}{' '}
+                      (Caução: R$ {booking.securityDeposit})
                     </p>
                     {booking.healthInstructions && (
                       <p className="text-[11px] text-amber-800 bg-amber-50 px-2 py-0.5 rounded mt-1.5 border border-amber-200">

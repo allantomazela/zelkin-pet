@@ -37,7 +37,7 @@ export function HostStatsOverview() {
       <HostStatCard
         label="Reservas do mês"
         value={formatBrl(stats.monthReservationTotal)}
-        hint="Confirmadas, em andamento ou concluídas"
+        hint="Valor líquido após a comissão da plataforma"
         hintClassName="text-[#35124A] font-semibold"
         valueClassName="text-[#35124A]"
         icon={<DollarSign className="w-6 h-6" />}
