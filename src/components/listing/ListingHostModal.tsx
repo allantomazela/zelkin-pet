@@ -1,4 +1,4 @@
-import { CheckCircle, ShieldCheck, UserCheck } from 'lucide-react'
+import { ShieldCheck, UserCheck } from 'lucide-react'
 import {
   Dialog,
   DialogContent,
@@ -24,7 +24,7 @@ export function ListingHostModal({ host, open, onOpenChange }: ListingHostModalP
             Perfil do Anfitrião
           </DialogTitle>
           <DialogDescription className="text-xs text-gray-500">
-            Informações verificadas pela equipe de segurança do Zelkin Pet.
+            Dados do perfil informados pelo anfitrião.
           </DialogDescription>
         </DialogHeader>
 
@@ -38,7 +38,9 @@ export function ListingHostModal({ host, open, onOpenChange }: ListingHostModalP
             <div>
               <h4 className="font-bold text-base text-gray-900">{host.name}</h4>
               <p className="text-xs text-[#35124A] font-semibold">
-                ⭐ {host.rating} • {host.reviewsCount} avaliações positivas
+                {host.reviewsCount && host.reviewsCount > 0
+                  ? `⭐ ${host.rating} • ${host.reviewsCount} avaliações`
+                  : 'Ainda sem avaliações'}
               </p>
               <p className="text-[11px] text-gray-400">Membro desde {host.joinedDate}</p>
             </div>
@@ -53,14 +55,11 @@ export function ListingHostModal({ host, open, onOpenChange }: ListingHostModalP
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="p-3 bg-[#EBDDFA] rounded-xl border border-[#E3D6EC] text-[#35124A] font-semibold flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4" /> Identidade Checada
+          {host.isHostVerified ? (
+            <div className="p-3 bg-[#EBDDFA] rounded-xl border border-[#E3D6EC] text-[#35124A] font-semibold flex items-center gap-1.5 text-xs">
+              <ShieldCheck className="w-4 h-4" /> Identidade verificada
             </div>
-            <div className="p-3 bg-[#EBDDFA] rounded-xl border border-[#E3D6EC] text-[#35124A] font-semibold flex items-center gap-1.5">
-              <CheckCircle className="w-4 h-4" /> Vistoria Presencial
-            </div>
-          </div>
+          ) : null}
         </div>
       </DialogContent>
     </Dialog>

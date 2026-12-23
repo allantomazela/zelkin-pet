@@ -2,7 +2,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { X } from 'lucide-react'
 import { BrandLogo } from '@/components/brand/BrandLogo'
 import { useData } from '@/context/DataContext'
-import { isNavActive, NAV_LINKS } from '@/components/layout/navLinks'
+import { getPublicNavLinks, isNavActive } from '@/components/layout/navLinks'
 
 interface MobileDrawerProps {
   open: boolean
@@ -42,7 +42,7 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
         </div>
 
         <nav className="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
-          {NAV_LINKS.map((link) => {
+          {getPublicNavLinks(currentUser).map((link) => {
             const isActive = isNavActive(location.pathname, link.path)
             const Icon = link.icon
             return (
@@ -61,10 +61,10 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
 
           <div className="pt-4 border-t border-gray-100 mt-4">
             <Link
-              to={currentUser.id ? '/host' : '/login'}
+              to={currentUser.canHost ? '/host' : currentUser.id ? '/seja-anfitriao' : '/login'}
               className="block px-4 py-3 rounded-2xl text-base font-semibold text-[#35124A] bg-[#EBDDFA]"
             >
-              {currentUser.id ? 'Painel do Anfitrião' : 'Entrar'}
+              {currentUser.canHost ? 'Painel do Anfitrião' : currentUser.id ? 'Seja um Anfitrião' : 'Entrar'}
             </Link>
           </div>
         </nav>

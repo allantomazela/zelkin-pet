@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /pets
+Disallow: /checkout
+Disallow: /host
+Disallow: /reservations
+Disallow: /reviews
+Disallow: /admin
+Disallow: /recuperar-senha
+Disallow: /redefinir-senha
+Disallow: /conexao-supabase
+
+Sitemap: https://zelkinpet.com.br/sitemap.xml

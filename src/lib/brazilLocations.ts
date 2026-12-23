@@ -96,6 +96,22 @@ export function isKnownCity(name: string, uf: string): boolean {
   )
 }
 
+export function findCityByNameAndUf(name: string, uf: string): BrazilCity | undefined {
+  const normalizedName = normalizeSearchText(name)
+  const normalizedUf = uf.trim().toUpperCase()
+  return BRAZIL_CITIES.find(
+    (city) => city.uf === normalizedUf && normalizeSearchText(city.name) === normalizedName,
+  )
+}
+
+export function matchBrazilLocationLabel(cityName: string, uf: string, stateName = ''): string | undefined {
+  const city = findCityByNameAndUf(cityName, uf)
+  if (city) return formatCityLabel(city)
+
+  const state = getStateByUf(uf) ?? findStateByLocationQuery(stateName)
+  return state?.name
+}
+
 export function findStateByLocationQuery(location: string): BrazilState | undefined {
   const query = normalizeSearchText(location)
   if (!query) return undefined

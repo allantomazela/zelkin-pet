@@ -1,0 +1,46 @@
+export const DEFAULT_PAGE_TITLE = 'Zelkin Pet — Hospedagem e cuidado para o seu pet'
+
+export const PAGE_META = {
+  home: {
+    title: 'Zelkin Pet — Hospedagem e daycare para pets',
+    description:
+      'Encontre hospedagem e daycare para pets, com conversa e diário de fotos da estadia.',
+  },
+  login: {
+    title: 'Entrar — Zelkin Pet',
+    description: 'Entre ou crie sua conta no Zelkin Pet para reservar ou anunciar um espaço.',
+  },
+  forgotPassword: {
+    title: 'Esqueci minha senha — Zelkin Pet',
+    description: 'Peça um link por e-mail para criar uma nova senha da sua conta Zelkin Pet.',
+  },
+  resetPassword: {
+    title: 'Nova senha — Zelkin Pet',
+    description: 'Crie uma nova senha para acessar sua conta Zelkin Pet.',
+  },
+  terms: {
+    title: 'Termos de Uso — Zelkin Pet',
+    description: 'Leia as regras de uso da plataforma Zelkin Pet para tutores e anfitriões.',
+  },
+  privacy: {
+    title: 'Privacidade e Cookies — Zelkin Pet',
+    description: 'Saiba como o Zelkin Pet trata dados pessoais, sessão, fotos e localização.',
+  },
+  contact: {
+    title: 'Contato — Zelkin Pet',
+    description: 'Fale com o Zelkin Pet e consulte os dados de contato da plataforma.',
+  },
+  becomeHost: {
+    title: 'Seja um anfitrião — Zelkin Pet',
+    description:
+      'Veja como anunciar hospedagem ou daycare no Zelkin Pet, os requisitos e as perguntas frequentes.',
+  },
+  listingFallback: {
+    title: 'Anúncio — Zelkin Pet',
+    description: 'Veja fotos, localização, regras e valores deste espaço no Zelkin Pet.',
+  },
+  notFound: {
+    title: 'Página não encontrada — Zelkin Pet',
+    description: 'O endereço acessado não existe no Zelkin Pet.',
+  },
+} as const

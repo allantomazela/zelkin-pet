@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { BrandLogo } from '@/components/brand/BrandLogo'
+import { PageMeta } from '@/components/seo/PageMeta'
+import { PAGE_META } from '@/lib/pageMeta'
 import { requireSupabase } from '@/lib/requireSupabase'
 import { useToast } from '@/hooks/use-toast'
 
@@ -78,6 +80,7 @@ export default function LoginPage() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-16">
+      <PageMeta title={PAGE_META.login.title} description={PAGE_META.login.description} />
       <div className="bg-white rounded-3xl border border-[#E3D6EC] p-8 card-shadow space-y-6">
         <div className="flex justify-center">
           <BrandLogo />
@@ -120,6 +123,13 @@ export default function LoginPage() {
               minLength={8}
               required
             />
+            {mode === 'login' ? (
+              <div className="pt-1 text-right">
+                <Link to="/recuperar-senha" className="text-xs font-semibold text-[#5E2B7E]">
+                  Esqueci minha senha
+                </Link>
+              </div>
+            ) : null}
           </div>
           <Button
             type="submit"

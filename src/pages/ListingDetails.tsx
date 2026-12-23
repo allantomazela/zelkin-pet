@@ -12,6 +12,8 @@ import { ListingDetailsSections } from '@/components/listing/ListingDetailsSecti
 import { ListingGallery } from '@/components/listing/ListingGallery'
 import { ListingHostModal } from '@/components/listing/ListingHostModal'
 import { ListingRating } from '@/components/listing/ListingRating'
+import { PageMeta } from '@/components/seo/PageMeta'
+import { PAGE_META } from '@/lib/pageMeta'
 
 export default function ListingDetails() {
   const { id } = useParams<{ id: string }>()
@@ -31,6 +33,10 @@ export default function ListingDetails() {
   if (!listing || !host) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center">
+        <PageMeta
+          title={PAGE_META.listingFallback.title}
+          description={PAGE_META.listingFallback.description}
+        />
         <h1 className="text-2xl text-[#35124A] mb-2">Anúncio não encontrado</h1>
         <p className="text-sm text-[#66547A] mb-6">Este espaço não existe ou foi removido.</p>
         <Link to="/" className="text-sm font-bold text-[#5E2B7E] hover:underline">
@@ -61,6 +67,13 @@ export default function ListingDetails() {
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 py-8">
+      <PageMeta
+        title={`${listing.title} — Zelkin Pet`}
+        description={
+          listing.description.trim() ||
+          `${listing.title} em ${listing.address.city}, ${listing.address.state}.`
+        }
+      />
       <div className="mb-4">
         <Link
           to="/"

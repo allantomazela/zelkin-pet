@@ -2,6 +2,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { BrandLogo } from '@/components/brand/BrandLogo'
+import { PageMeta } from '@/components/seo/PageMeta'
+import { PAGE_META } from '@/lib/pageMeta'
 
 export default function NotFound() {
   const location = useLocation()
@@ -12,6 +14,7 @@ export default function NotFound() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#FAF5FC] px-4">
+      <PageMeta title={PAGE_META.notFound.title} description={PAGE_META.notFound.description} />
       <div className="text-center space-y-4">
         <div className="flex justify-center">
           <BrandLogo />

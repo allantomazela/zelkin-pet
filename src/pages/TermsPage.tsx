@@ -1,6 +1,10 @@
+import { PageMeta } from '@/components/seo/PageMeta'
+import { PAGE_META } from '@/lib/pageMeta'
+
 export default function TermsPage() {
   return (
     <div className="max-w-[800px] mx-auto px-4 py-16 space-y-6">
+      <PageMeta title={PAGE_META.terms.title} description={PAGE_META.terms.description} />
       <h1 className="text-3xl text-[#35124A]">Termos de Uso</h1>
       <p className="text-[#66547A] leading-relaxed">
         O Zelkin Pet conecta tutores e anfitriões para hospedagem e daycare de pets. Ao criar uma

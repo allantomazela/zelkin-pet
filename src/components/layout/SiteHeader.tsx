@@ -2,7 +2,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Menu, Sparkles } from 'lucide-react'
 import { BrandLogo } from '@/components/brand/BrandLogo'
 import { useData } from '@/context/DataContext'
-import { isNavActive, NAV_LINKS } from '@/components/layout/navLinks'
+import { getPublicNavLinks, isNavActive } from '@/components/layout/navLinks'
 import { UserMenu } from '@/components/layout/UserMenu'
 
 interface SiteHeaderProps {
@@ -33,7 +33,7 @@ export function SiteHeader({ isScrolled, onOpenMobileMenu }: SiteHeaderProps) {
         </Link>
 
         <nav className="hidden min-w-0 items-center gap-2 lg:flex">
-          {NAV_LINKS.map((link) => {
+          {getPublicNavLinks(currentUser).map((link) => {
             const isActive = isNavActive(location.pathname, link.path)
             const Icon = link.icon
             return (
@@ -55,7 +55,7 @@ export function SiteHeader({ isScrolled, onOpenMobileMenu }: SiteHeaderProps) {
 
         <div className="flex shrink-0 items-center gap-3">
           <Link
-            to="/host"
+            to={currentUser.canHost ? '/host' : '/seja-anfitriao'}
             className={`${HEADER_ACTION_CLASS} hidden bg-[#EBDDFA] text-[#35124A] hover:bg-[#E3D0F5] xl:inline-flex`}
           >
             <Sparkles className="h-3.5 w-3.5 text-[#FF6F59]" />

@@ -36,7 +36,7 @@ export function CheckInDialog(props: CheckInDialogProps) {
             Checklist Fotográfico de Check-in
           </DialogTitle>
           <DialogDescription className="text-xs text-gray-500">
-            Vistoria mútua na chegada do pet para garantir segurança e saúde.
+            Checklist de check-in preenchido pelo anfitrião na chegada do pet.
           </DialogDescription>
         </DialogHeader>
 

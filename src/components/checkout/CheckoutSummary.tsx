@@ -109,14 +109,6 @@ export function CheckoutSummary({
           </div>
           <span className="text-2xl font-extrabold text-[#35124A]">R$ {stayTotal.toFixed(2)}</span>
         </div>
-
-        <div className="p-3 bg-[#EBDDFA] rounded-2xl border border-[#E3D6EC] flex items-center gap-2 text-[11px] text-[#35124A]">
-          <ShieldCheck className="w-4 h-4 flex-shrink-0" />
-          <span>
-            <strong>Garantia Veterinária Zelkin Pet:</strong> Atendimento emergencial coberto durante
-            todo o período da estadia.
-          </span>
-        </div>
       </div>
     </div>
   )

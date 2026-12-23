@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Navigate } from 'react-router-dom'
 import { Award, Plus } from 'lucide-react'
 import { useData } from '@/context/DataContext'
 import { Badge } from '@/components/ui/badge'
@@ -22,7 +23,6 @@ export default function HostDashboard() {
     rejectBooking,
     toggleListingStatus,
     createListing,
-    becomeHost,
   } = useData()
 
   const hostListings = listings.filter((listing) => listing.hostId === currentUser.id)
@@ -56,17 +56,7 @@ export default function HostDashboard() {
   }
 
   if (!currentUser.canHost) {
-    return (
-      <div className="max-w-xl mx-auto px-4 py-16 text-center space-y-4">
-        <h1 className="text-3xl text-[#35124A]">Seja um anfitrião</h1>
-        <p className="text-[#66547A]">
-          Ative o perfil de anfitrião para publicar seu espaço e receber reservas.
-        </p>
-        <Button onClick={becomeHost} className="bg-[#FF6F59] text-[#35124A] hover:bg-[#F75A42]">
-          Quero anunciar meu espaço
-        </Button>
-      </div>
-    )
+    return <Navigate to="/seja-anfitriao" replace />
   }
 
   return (

@@ -74,12 +74,21 @@ export function UserMenu() {
             <span>Minhas Reservas & Diário</span>
           </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link to="/host" className="cursor-pointer flex items-center gap-2.5 py-2">
-            <LayoutDashboard className="w-4 h-4 text-[#FF6F59]" />
-            <span>Painel do Anfitrião</span>
-          </Link>
-        </DropdownMenuItem>
+        {currentUser.canHost ? (
+          <DropdownMenuItem asChild>
+            <Link to="/host" className="cursor-pointer flex items-center gap-2.5 py-2">
+              <LayoutDashboard className="w-4 h-4 text-[#FF6F59]" />
+              <span>Painel do Anfitrião</span>
+            </Link>
+          </DropdownMenuItem>
+        ) : (
+          <DropdownMenuItem asChild>
+            <Link to="/seja-anfitriao" className="cursor-pointer flex items-center gap-2.5 py-2">
+              <LayoutDashboard className="w-4 h-4 text-[#FF6F59]" />
+              <span>Seja um Anfitrião</span>
+            </Link>
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem asChild>
           <Link to="/reviews" className="cursor-pointer flex items-center gap-2.5 py-2">
             <Star className="w-4 h-4 text-[#FF6F59]" />

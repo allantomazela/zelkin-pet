@@ -30,7 +30,7 @@ export function IndexEmptyState({ marketplaceEmpty, onClearFilters }: IndexEmpty
               Cadastrar meu pet
             </Button>
           </Link>
-          <Link to="/host">
+          <Link to="/seja-anfitriao">
             <Button variant="outline" className="rounded-xl font-bold border-gray-200">
               Quero anunciar
             </Button>

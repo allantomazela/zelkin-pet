@@ -1,14 +1,23 @@
 import { useMemo, useState } from 'react'
-import { MapPin } from 'lucide-react'
+import { LocateFixed, MapPin } from 'lucide-react'
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover'
 import { searchLocations } from '@/lib/brazilLocations'
 
 interface LocationSearchFieldProps {
   value: string
   onChange: (value: string) => void
+  onSelect?: (value: string) => void
+  onUseCurrentLocation?: () => void
+  isDetectingLocation?: boolean
 }
 
-export function LocationSearchField({ value, onChange }: LocationSearchFieldProps) {
+export function LocationSearchField({
+  value,
+  onChange,
+  onSelect,
+  onUseCurrentLocation,
+  isDetectingLocation = false,
+}: LocationSearchFieldProps) {
   const [open, setOpen] = useState(false)
   const suggestions = useMemo(() => searchLocations(value), [value])
   const citySuggestions = suggestions.filter((item) => item.type === 'city')
@@ -16,6 +25,12 @@ export function LocationSearchField({ value, onChange }: LocationSearchFieldProp
 
   const selectLocation = (nextValue: string) => {
     onChange(nextValue)
+    onSelect?.(nextValue)
+    setOpen(false)
+  }
+
+  const handleUseCurrentLocation = () => {
+    onUseCurrentLocation?.()
     setOpen(false)
   }
 
@@ -42,7 +57,6 @@ export function LocationSearchField({ value, onChange }: LocationSearchFieldProp
                 onChange(event.target.value)
                 setOpen(true)
               }}
-              onFocus={() => setOpen(true)}
               placeholder="Cidade ou estado"
               autoComplete="off"
               className="w-full bg-transparent text-sm font-semibold text-gray-900 placeholder:text-gray-400 focus:outline-none"
@@ -59,6 +73,18 @@ export function LocationSearchField({ value, onChange }: LocationSearchFieldProp
         className="w-[min(100vw-2rem,22rem)] p-2 rounded-2xl shadow-xl border-gray-100"
       >
         <div className="max-h-72 overflow-y-auto">
+          {onUseCurrentLocation && (
+            <button
+              type="button"
+              onClick={handleUseCurrentLocation}
+              disabled={isDetectingLocation}
+              className="w-full text-left px-3 py-2 mb-1 rounded-xl text-xs font-bold text-[#35124A] hover:bg-[#EBDDFA] flex items-center gap-2 transition-colors disabled:opacity-60"
+            >
+              <LocateFixed className="w-3.5 h-3.5 text-[#FF6F59] flex-shrink-0" />
+              <span>{isDetectingLocation ? 'Localizando...' : 'Usar minha localização'}</span>
+            </button>
+          )}
+
           {!value.trim() && (
             <>
               <p className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gray-400">

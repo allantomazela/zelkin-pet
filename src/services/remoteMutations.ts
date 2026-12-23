@@ -190,7 +190,7 @@ export async function completeStayCheckIn(bookingId: string, notes?: string, pho
     .update({
       status: 'in_progress',
       check_in_completed: true,
-      check_in_notes: notes ?? 'Check-in e vistoria concluídos com sucesso.',
+      check_in_notes: notes ?? 'Check-in registrado.',
       check_in_photo_url: photo ?? null,
       check_in_completed_at: new Date().toISOString(),
     })

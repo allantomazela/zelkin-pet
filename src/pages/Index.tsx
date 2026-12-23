@@ -1,5 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useData } from '@/context/DataContext'
+import { PageMeta } from '@/components/seo/PageMeta'
+import { PAGE_META } from '@/lib/pageMeta'
 import { ListingCard } from '@/components/ListingCard'
 import { IndexEmptyState } from '@/components/home/IndexEmptyState'
 import { IndexFilters } from '@/components/home/IndexFilters'
@@ -10,7 +13,13 @@ import { createDefaultPetCounts } from '@/lib/petSpecies'
 
 export default function Index() {
   const { listings, bookings, busyRanges, searchFilters, setSearchFilters } = useData()
+  const location = useLocation()
   const [selectedType, setSelectedType] = useState<string>('all')
+
+  useEffect(() => {
+    if (location.hash !== '#como-funciona') return
+    document.getElementById('como-funciona')?.scrollIntoView({ behavior: 'smooth' })
+  }, [location.hash])
 
   const filteredListings = searchListings({
     listings,
@@ -48,6 +57,7 @@ export default function Index() {
 
   return (
     <div className="flex flex-col min-h-screen">
+      <PageMeta title={PAGE_META.home.title} description={PAGE_META.home.description} />
       <IndexHero />
       <IndexFilters
         selectedCategory={searchFilters.selectedCategory}
@@ -73,7 +83,7 @@ export default function Index() {
 
         {filteredListings.length === 0 ? (
           <IndexEmptyState
-            marketplaceEmpty={listings.length === 0 && !hasActiveFilters}
+            marketplaceEmpty={listings.length === 0}
             onClearFilters={clearFilters}
           />
         ) : (

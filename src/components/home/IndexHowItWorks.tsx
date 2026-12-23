@@ -16,8 +16,7 @@ export function IndexHowItWorks() {
               Como Funciona o Zelkin Pet
             </h2>
             <p className="text-sm text-[#66547A]">
-              Do check-in ao retorno para casa, garantimos bem-estar e tranquilidade para você e seu
-              bichinho.
+              Acompanhe o pet do check-in ao retorno, com conversa e fotos da estadia.
             </p>
           </div>
 
@@ -39,11 +38,11 @@ export function IndexHowItWorks() {
             <HowItWorksCard
               step="2"
               title="Encontre o anfitrião ideal"
-              description="Filtre por quintal gramado, telas de proteção, ausência de outros pets e proximidade veterinária. Reserve com aprovação em até 24h ou instantaneamente."
+              description="Filtre por quintal gramado, telas de proteção, ausência de outros pets e proximidade veterinária. Alguns anúncios pedem aprovação; outros aceitam reserva instantânea."
             >
               <div className="mt-6 pt-4 border-t border-gray-200/60">
                 <span className="text-xs font-semibold text-gray-500 flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FF6F59]" /> Anfitriões 100% verificados
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FF6F59]" /> Anfitriões com perfil e anúncio na plataforma
                 </span>
               </div>
             </HowItWorksCard>
@@ -54,7 +53,7 @@ export function IndexHowItWorks() {
             >
               <div className="mt-6 pt-4 border-t border-gray-200/60">
                 <span className="text-xs font-semibold text-gray-500 flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FF6F59]" /> Suporte & vistoria com fotos
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FF6F59]" /> Fotos e registros no diário da estadia
                 </span>
               </div>
             </HowItWorksCard>
@@ -66,19 +65,19 @@ export function IndexHowItWorks() {
         <div className="max-w-[1200px] mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="max-w-xl">
             <span className="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-              Renda Extra com Amor por Pets
+              Anuncie no Zelkin Pet
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mt-3 mb-2">
               Você tem espaço seguro e adora animais?
             </h2>
             <p className="text-sm text-white/90 leading-relaxed">
               Torne-se um Anfitrião Zelkin Pet, defina suas próprias tarifas, escolha as datas
-              disponíveis e receba pets adoráveis na sua casa com proteção completa.
+              disponíveis e receba pedidos de reserva pelo painel.
             </p>
           </div>
-          <Link to="/host">
+          <Link to="/seja-anfitriao">
             <Button className="bg-[#FF6F59] text-[#35124A] hover:bg-[#F75A42] text-sm font-extrabold px-8 py-6 rounded-2xl shadow-xl btn-hover-effect">
-              Acessar Painel do Anfitrião
+              Seja um Anfitrião
             </Button>
           </Link>
         </div>

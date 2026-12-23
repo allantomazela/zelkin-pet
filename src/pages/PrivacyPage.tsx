@@ -1,6 +1,12 @@
+import { Link } from 'react-router-dom'
+import { PageMeta } from '@/components/seo/PageMeta'
+import { PAGE_META } from '@/lib/pageMeta'
+import { SITE_CONTACT } from '@/lib/siteContact'
+
 export default function PrivacyPage() {
   return (
     <div className="max-w-[800px] mx-auto px-4 py-16 space-y-6">
+      <PageMeta title={PAGE_META.privacy.title} description={PAGE_META.privacy.description} />
       <h1 className="text-3xl text-[#35124A]">Privacidade e Cookies</h1>
       <p className="text-[#66547A] leading-relaxed">
         O Zelkin Pet trata dados pessoais para criar a conta, autenticar o acesso, publicar anúncios,
@@ -12,9 +18,30 @@ export default function PrivacyPage() {
         Fotos de pets, anúncios e diário da estadia são armazenadas para o funcionamento do serviço.
       </p>
       <p className="text-[#66547A] leading-relaxed">
-        Você pode pedir correção ou exclusão dos seus dados pelo administrador da plataforma. Não
-        vendemos dados pessoais. Esta política será ampliada quando o pagamento online e os canais
-        de atendimento estiverem ativos.
+        Se você autorizar, o Zelkin Pet usa a localização do navegador apenas para identificar sua
+        cidade e preencher a busca de acomodações. Guardamos no aparelho a cidade escolhida, sem
+        salvar as coordenadas. Você pode recusar e escolher a cidade manualmente.
+      </p>
+      <p className="text-[#66547A] leading-relaxed">
+        {SITE_CONTACT.email ? (
+          <>
+            Você pode pedir correção ou exclusão dos seus dados pelo e-mail{' '}
+            <a href={`mailto:${SITE_CONTACT.email}`} className="text-[#5E2B7E] font-semibold">
+              {SITE_CONTACT.email}
+            </a>
+            .{' '}
+          </>
+        ) : (
+          <>
+            Você pode pedir correção ou exclusão dos seus dados pela{' '}
+            <Link to="/contato" className="text-[#5E2B7E] font-semibold">
+              página de contato
+            </Link>
+            .{' '}
+          </>
+        )}
+        Não vendemos dados pessoais. Esta política será ampliada quando o pagamento online e os
+        canais de atendimento estiverem ativos.
       </p>
     </div>
   )

@@ -19,6 +19,10 @@ import SupabaseConnectionPage from './pages/SupabaseConnectionPage'
 import AdminPage from './pages/AdminPage'
 import TermsPage from './pages/TermsPage'
 import PrivacyPage from './pages/PrivacyPage'
+import ContactPage from './pages/ContactPage'
+import BecomeHostPage from './pages/BecomeHostPage'
+import ForgotPasswordPage from './pages/ForgotPasswordPage'
+import ResetPasswordPage from './pages/ResetPasswordPage'
 import Layout from './components/Layout'
 
 export default function App() {
@@ -36,6 +40,10 @@ export default function App() {
               <Route path="/conexao-supabase" element={<SupabaseConnectionPage />} />
               <Route path="/termos" element={<TermsPage />} />
               <Route path="/privacidade" element={<PrivacyPage />} />
+              <Route path="/contato" element={<ContactPage />} />
+              <Route path="/seja-anfitriao" element={<BecomeHostPage />} />
+              <Route path="/recuperar-senha" element={<ForgotPasswordPage />} />
+              <Route path="/redefinir-senha" element={<ResetPasswordPage />} />
               <Route element={<RequireAuth />}>
                 <Route path="/pets" element={<PetsList />} />
                 <Route path="/pets/novo" element={<NewPetForm />} />
