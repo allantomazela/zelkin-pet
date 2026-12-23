@@ -1,0 +1,165 @@
+# Deploy de produção do Zelkin Pet.
+# Push na main gera o build no GitHub e publica só em /var/www/zelkinpet.
+# Não altera os outros sites do mesmo servidor.
+
+name: Deploy Zelkin Pet
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-zelkinpet
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Instalar dependências
+        run: pnpm install --frozen-lockfile
+
+      - name: Gerar build de produção
+        env:
+          VITE_APP_ENV: prod
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$VITE_SUPABASE_URL" ] || [ -z "$VITE_SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "Faltam os secrets VITE_SUPABASE_URL e/ou VITE_SUPABASE_PUBLISHABLE_KEY."
+            exit 1
+          fi
+          pnpm build
+          test -f dist/index.html
+          grep -q "wsebdvctysxbivjfiurc.supabase.co" dist/assets/*.js
+
+      - name: Configurar SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          if [ -z "$SSH_PRIVATE_KEY" ] || [ -z "$VPS_HOST" ]; then
+            echo "Faltam os secrets VPS_SSH_KEY e/ou VPS_HOST."
+            exit 1
+          fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+
+      - name: Registrar status dos outros sites
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/zelkin-deploy
+          : > /tmp/zelkin-deploy/neighbors-before.txt
+          for site in \
+            "https://bandabmb.com.br/" \
+            "https://www.templariosdapazoficial.com.br/" \
+            "https://megadosmilionarios.com.br/" \
+            "https://sistemascuesta.com.br/"
+          do
+            CODE=$(curl -4 -sS -o /dev/null -w "%{http_code}" --max-time 30 "$site" || echo "000")
+            echo "$site $CODE" | tee -a /tmp/zelkin-deploy/neighbors-before.txt
+          done
+
+      - name: Publicar release no Vultr
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PATH: ${{ secrets.VPS_PATH }}
+          RELEASE_ID: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ -z "$VPS_USER" ]; then
+            echo "Falta o secret VPS_USER."
+            exit 1
+          fi
+
+          BASE_PATH="${VPS_PATH:-/var/www/zelkinpet}"
+          RELEASE_PATH="${BASE_PATH}/releases/${RELEASE_ID}"
+          SSH_OPTS="-i ${HOME}/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes"
+
+          ssh $SSH_OPTS "${VPS_USER}@${VPS_HOST}" "mkdir -p '${RELEASE_PATH}'"
+          rsync -az --delete \
+            -e "ssh $SSH_OPTS" \
+            ./dist/ \
+            "${VPS_USER}@${VPS_HOST}:${RELEASE_PATH}/"
+
+          ssh $SSH_OPTS "${VPS_USER}@${VPS_HOST}" "
+            set -euo pipefail
+            test -f '${RELEASE_PATH}/index.html'
+            ln -sfn '${RELEASE_PATH}' '${BASE_PATH}/current'
+            chown -R www-data:www-data '${RELEASE_PATH}'
+            CURRENT_TARGET=\$(readlink -f '${BASE_PATH}/current')
+            cd '${BASE_PATH}/releases'
+            ls -1dt */ | tail -n +6 | while read -r OLD_RELEASE; do
+              OLD_PATH=\$(readlink -f "\$OLD_RELEASE")
+              if [ "\$OLD_PATH" != "\$CURRENT_TARGET" ]; then
+                rm -rf "\$OLD_PATH"
+              fi
+            done
+            test -L '${BASE_PATH}/current'
+            test -f '${BASE_PATH}/current/index.html'
+          "
+
+      - name: Conferir o site publicado
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            HTML_CODE=$(curl -4 -sS -o /dev/null -w "%{http_code}" --max-time 30 "https://zelkinpet.com.br/" || echo "000")
+            echo "Tentativa ${attempt}: HTTP ${HTML_CODE}"
+            if [ "$HTML_CODE" = "200" ]; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "O site não respondeu HTTP 200 depois do deploy."
+              exit 1
+            fi
+            sleep 8
+          done
+
+      - name: Conferir se os outros sites continuam no ar
+        run: |
+          set -euo pipefail
+          FAILED=0
+          while read -r SITE BEFORE; do
+            AFTER=$(curl -4 -sS -o /dev/null -w "%{http_code}" --max-time 30 "$SITE" || echo "000")
+            echo "$SITE antes=$BEFORE depois=$AFTER"
+            if [ "$AFTER" = "000" ] || [ "${AFTER#5}" != "$AFTER" ]; then
+              echo "O site vizinho $SITE ficou indisponível depois do deploy."
+              FAILED=1
+              continue
+            fi
+            case "$BEFORE" in
+              2*|3*)
+                case "$AFTER" in
+                  2*|3*) ;;
+                  *)
+                    echo "O site vizinho $SITE saiu do ar depois do deploy."
+                    FAILED=1
+                    ;;
+                esac
+                ;;
+            esac
+          done < /tmp/zelkin-deploy/neighbors-before.txt
+          if [ "$FAILED" -ne 0 ]; then
+            exit 1
+          fi

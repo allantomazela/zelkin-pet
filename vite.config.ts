@@ -28,6 +28,10 @@ function loadCustomEnv(fileName: string) {
     }, {})
 }
 
+function readEnv(customEnv: Record<string, string>, key: string, fallback = '') {
+  return customEnv[key] || process.env[key] || fallback
+}
+
 export default defineConfig(({ mode }) => {
   const customEnv = loadCustomEnv(resolveEnvFile(mode))
 
@@ -54,11 +58,13 @@ export default defineConfig(({ mode }) => {
     plugins: [mode === 'development' ? uidPlugin() : undefined, react()].filter(Boolean),
     define: {
       'process.env.NODE_ENV': JSON.stringify(mode ?? process.env.NODE_ENV ?? 'production'),
-      'import.meta.env.VITE_APP_ENV': JSON.stringify(customEnv.VITE_APP_ENV ?? 'dev'),
-      'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(customEnv.VITE_SUPABASE_URL ?? ''),
-      'import.meta.env.VITE_SUPABASE_ANON_KEY': JSON.stringify(customEnv.VITE_SUPABASE_ANON_KEY ?? ''),
+      'import.meta.env.VITE_APP_ENV': JSON.stringify(
+        readEnv(customEnv, 'VITE_APP_ENV', mode === 'production' ? 'prod' : 'dev'),
+      ),
+      'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(readEnv(customEnv, 'VITE_SUPABASE_URL')),
+      'import.meta.env.VITE_SUPABASE_ANON_KEY': JSON.stringify(readEnv(customEnv, 'VITE_SUPABASE_ANON_KEY')),
       'import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY': JSON.stringify(
-        customEnv.VITE_SUPABASE_PUBLISHABLE_KEY ?? customEnv.VITE_SUPABASE_ANON_KEY ?? '',
+        readEnv(customEnv, 'VITE_SUPABASE_PUBLISHABLE_KEY') || readEnv(customEnv, 'VITE_SUPABASE_ANON_KEY'),
       ),
     },
     resolve: {
