@@ -13,8 +13,15 @@ export function canEditHostProfile(user: User) {
   return user.hostRegistrationStatus !== 'not_started' && user.hostRegistrationStatus !== undefined
 }
 
+export function isVetProfileLocked(user: User) {
+  return !user.isAdmin && user.vetRegistrationStatus === 'pending_review'
+}
+
 export function profilePersonaLabel(user: User) {
   if (user.isAdmin) return 'Administrador'
+  if (user.vetRegistrationStatus === 'approved' && !(user.canHost && user.hostRegistrationStatus === 'approved')) {
+    return 'Veterinário'
+  }
   if (user.canHost && user.hostRegistrationStatus === 'approved') return 'Anfitrião'
   return 'Tutor'
 }

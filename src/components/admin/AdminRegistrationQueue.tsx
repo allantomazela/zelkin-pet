@@ -93,7 +93,7 @@ export function AdminRegistrationQueue({ users }: { users: User[] }) {
           <article key={review.id} className="space-y-3 rounded-3xl border border-[#E3D6EC] bg-white p-4">
             <div>
               <h3 className="text-lg text-[#35124A]">
-                {user?.name || 'Conta'} · {review.persona === 'host' ? 'Anfitrião' : 'Tutor'}
+                {user?.name || 'Conta'} · {personaLabel(review.persona)}
               </h3>
               <p className="text-sm text-[#66547A]">{user?.email}</p>
             </div>
@@ -133,4 +133,10 @@ export function AdminRegistrationQueue({ users }: { users: User[] }) {
       })}
     </div>
   )
+}
+
+function personaLabel(persona: string) {
+  if (persona === 'host') return 'Anfitrião'
+  if (persona === 'vet') return 'Veterinário'
+  return 'Tutor'
 }

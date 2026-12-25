@@ -84,7 +84,13 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
             )
           })}
 
-          <div className="pt-4 border-t border-gray-100 mt-4">
+          <div className="pt-4 border-t border-gray-100 mt-4 space-y-2">
+            <Link
+              to="/seja-veterinario"
+              className="block px-4 py-3 rounded-2xl text-base font-semibold text-[#35124A] bg-[#FFF4F1]"
+            >
+              Cadastro gratuito de veterinário
+            </Link>
             <Link
               to={canOperateAsHost(currentUser) ? '/host' : isAuthenticated ? '/seja-anfitriao' : '/login'}
               className="block px-4 py-3 rounded-2xl text-base font-semibold text-[#35124A] bg-[#EBDDFA]"

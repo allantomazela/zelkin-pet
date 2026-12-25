@@ -47,6 +47,16 @@ export const PAGE_META = {
     description:
       'Anuncie grátis hospedagem ou daycare no Zelkin Pet. A plataforma só retém 12% quando a reserva é paga.',
   },
+  becomeVeterinarian: {
+    title: 'Seja um veterinário — Zelkin Pet',
+    description:
+      'Cadastre-se grátis como veterinário no Zelkin Pet para ser acionado quando um pet precisar de atendimento.',
+  },
+  veterinarians: {
+    title: 'Veterinários parceiros — Zelkin Pet',
+    description:
+      'Encontre veterinários verificados no Zelkin Pet e acione o profissional quando necessário.',
+  },
   listingFallback: {
     title: 'Anúncio — Zelkin Pet',
     description: 'Veja fotos, localização, regras e valores deste espaço no Zelkin Pet.',

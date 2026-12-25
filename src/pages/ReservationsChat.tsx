@@ -8,6 +8,7 @@ import { CheckInDialog, CheckOutDialog } from '@/components/reservations/StayIns
 import { DailyLogDialog, type PetMood } from '@/components/reservations/DailyLogDialog'
 import { ReservationChatPanel } from '@/components/reservations/ReservationChatPanel'
 import { ReservationsList } from '@/components/reservations/ReservationsList'
+import { NearbyVeterinarians } from '@/components/veterinarian/NearbyVeterinarians'
 
 export default function ReservationsChat() {
   const {
@@ -151,6 +152,8 @@ export default function ReservationsChat() {
           )}
         </div>
       </div>
+
+      <NearbyVeterinarians />
 
       <DailyLogDialog
         open={dailyLogModalOpen}

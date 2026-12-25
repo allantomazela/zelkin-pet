@@ -24,6 +24,7 @@ export interface ProfileRow {
   is_super_host: boolean
   tutor_registration_status?: User['tutorRegistrationStatus']
   host_registration_status?: User['hostRegistrationStatus']
+  vet_registration_status?: User['vetRegistrationStatus']
   rating: number | null
   reviews_count: number
   created_at: string
@@ -132,6 +133,7 @@ export function mapProfile(row: ProfileRow): User {
     isAdmin: row.is_admin,
     tutorRegistrationStatus: row.tutor_registration_status ?? 'incomplete',
     hostRegistrationStatus: row.host_registration_status ?? 'not_started',
+    vetRegistrationStatus: row.vet_registration_status ?? 'not_started',
     rating: row.rating ?? undefined,
     reviewsCount: row.reviews_count,
     joinedDate: new Date(row.created_at).toLocaleDateString('pt-BR', {

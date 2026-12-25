@@ -22,6 +22,11 @@ import TermsPage from './pages/TermsPage'
 import PrivacyPage from './pages/PrivacyPage'
 import ContactPage from './pages/ContactPage'
 import BecomeHostPage from './pages/BecomeHostPage'
+import BecomeVeterinarianPage from './pages/BecomeVeterinarianPage'
+import VeterinariansPage from './pages/VeterinariansPage'
+import VeterinarianDetailsPage from './pages/VeterinarianDetailsPage'
+import VetOnboardingPage from './pages/VetOnboardingPage'
+import VetDashboardPage from './pages/VetDashboardPage'
 import RegistrationPage from './pages/RegistrationPage'
 import HostOnboardingPage from './pages/HostOnboardingPage'
 import ProfilePage from './pages/ProfilePage'
@@ -46,11 +51,16 @@ export default function App() {
               <Route path="/privacidade" element={<PrivacyPage />} />
               <Route path="/contato" element={<ContactPage />} />
               <Route path="/seja-anfitriao" element={<BecomeHostPage />} />
+              <Route path="/seja-veterinario" element={<BecomeVeterinarianPage />} />
+              <Route path="/veterinarios" element={<VeterinariansPage />} />
+              <Route path="/veterinarios/:id" element={<VeterinarianDetailsPage />} />
               <Route path="/recuperar-senha" element={<ForgotPasswordPage />} />
               <Route path="/redefinir-senha" element={<ResetPasswordPage />} />
               <Route element={<RequireAuth />}>
                 <Route path="/cadastro" element={<RegistrationPage />} />
                 <Route path="/cadastro-anfitriao" element={<HostOnboardingPage />} />
+                <Route path="/cadastro-veterinario" element={<VetOnboardingPage />} />
+                <Route path="/veterinario" element={<VetDashboardPage />} />
                 <Route path="/perfil" element={<ProfilePage />} />
                 <Route path="/admin" element={<AdminPage />} />
                 <Route element={<RequireCompleteProfile />}>

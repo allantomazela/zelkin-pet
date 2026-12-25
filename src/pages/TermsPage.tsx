@@ -20,6 +20,11 @@ export default function TermsPage() {
         disponível; nenhuma cobrança de cartão é feita no momento da reserva.
       </p>
       <p className="text-[#66547A] leading-relaxed">
+        Veterinários podem se cadastrar gratuitamente para serem acionados quando necessário. A
+        publicação no diretório depende da conferência do CRMV. A Zelkin Pet não cobra mensalidade
+        nem comissão desse cadastro profissional.
+      </p>
+      <p className="text-[#66547A] leading-relaxed">
         Conteúdos falsos, ofensivos ou que coloquem pessoas ou animais em risco podem ser removidos,
         e a conta pode ser suspensa. Cadastros inconsistentes podem ficar em análise até a
         conferência da equipe. A comissão de 12% vale para o lançamento e poderá ser revista quando

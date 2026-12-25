@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { CalendarDays, ChevronDown, Dog, LayoutDashboard, LogOut, Shield, Star, UserRound } from 'lucide-react'
+import { CalendarDays, ChevronDown, Dog, LayoutDashboard, LogOut, Shield, Star, Stethoscope, UserRound } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import {
   DropdownMenu,
@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { useData } from '@/context/DataContext'
-import { canOperateAsHost } from '@/lib/registrationAccess'
+import { canOperateAsHost, canOperateAsVet } from '@/lib/registrationAccess'
 
 export function UserMenu() {
   const { currentUser, isAuthenticated, authReady, signOut } = useData()
@@ -104,6 +104,21 @@ export function UserMenu() {
             <Link to="/seja-anfitriao" className="cursor-pointer flex items-center gap-2.5 py-2">
               <LayoutDashboard className="w-4 h-4 text-[#FF6F59]" />
               <span>Seja um Anfitrião</span>
+            </Link>
+          </DropdownMenuItem>
+        )}
+        {canOperateAsVet(currentUser) ? (
+          <DropdownMenuItem asChild>
+            <Link to="/veterinario" className="cursor-pointer flex items-center gap-2.5 py-2">
+              <Stethoscope className="w-4 h-4 text-[#FF6F59]" />
+              <span>Área do veterinário</span>
+            </Link>
+          </DropdownMenuItem>
+        ) : (
+          <DropdownMenuItem asChild>
+            <Link to="/seja-veterinario" className="cursor-pointer flex items-center gap-2.5 py-2">
+              <Stethoscope className="w-4 h-4 text-[#FF6F59]" />
+              <span>Cadastro de veterinário</span>
             </Link>
           </DropdownMenuItem>
         )}

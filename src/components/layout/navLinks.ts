@@ -1,9 +1,10 @@
-import { CalendarDays, Compass, Dog, LayoutDashboard, Star } from 'lucide-react'
+import { CalendarDays, Compass, Dog, LayoutDashboard, Star, Stethoscope } from 'lucide-react'
 import { canOperateAsHost } from '@/lib/registrationAccess'
 import type { User } from '@/types'
 
 export const NAV_LINKS = [
   { label: 'Explorar', path: '/', icon: Compass },
+  { label: 'Veterinários', path: '/veterinarios', icon: Stethoscope },
   { label: 'Meus Pets', path: '/pets', icon: Dog },
   { label: 'Viagens & Chat', path: '/reservations', icon: CalendarDays },
   { label: 'Painel do Anfitrião', path: '/host', icon: LayoutDashboard },

@@ -42,6 +42,9 @@ export default function ProfilePage() {
           <Badge variant="outline">
             Anfitrião: {registrationStatusLabel(currentUser.hostRegistrationStatus)}
           </Badge>
+          <Badge variant="outline">
+            Veterinário: {registrationStatusLabel(currentUser.vetRegistrationStatus)}
+          </Badge>
         </div>
         {needsTutorRegistration(currentUser) ? (
           <p className="rounded-2xl bg-[#FFF4F1] px-3 py-2 text-sm text-[#35124A]">

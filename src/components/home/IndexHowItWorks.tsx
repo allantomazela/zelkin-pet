@@ -82,6 +82,35 @@ export function IndexHowItWorks() {
           </Link>
         </div>
       </section>
+
+      <section className="border-t border-gray-100 bg-[#FAF5FC] py-16">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-8 px-4 md:flex-row">
+          <div className="max-w-xl">
+            <span className="rounded-full bg-[#EBDDFA] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#35124A]">
+              Rede de cuidado
+            </span>
+            <h2 className="mt-3 mb-2 text-2xl font-extrabold tracking-tight text-[#35124A] sm:text-3xl">
+              Veterinário parceiro, cadastro gratuito
+            </h2>
+            <p className="text-sm leading-relaxed text-[#66547A]">
+              Profissionais verificados entram no diretório sem mensalidade e podem ser acionados
+              quando o pet precisar. A presença deles aumenta a credibilidade da Zelkin Pet.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link to="/veterinarios">
+              <Button className="rounded-2xl bg-[#35124A] px-8 py-6 text-sm font-extrabold text-white hover:bg-[#4A1C66]">
+                Ver veterinários
+              </Button>
+            </Link>
+            <Link to="/seja-veterinario">
+              <Button className="rounded-2xl bg-[#FF6F59] px-8 py-6 text-sm font-extrabold text-[#35124A] hover:bg-[#F75A42]">
+                Sou veterinário
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   )
 }

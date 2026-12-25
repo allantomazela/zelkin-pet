@@ -12,7 +12,8 @@ export default function PrivacyPage() {
         O Zelkin Pet trata dados pessoais para criar a conta, autenticar o acesso, validar o
         cadastro, publicar anúncios, registrar pets, reservas, mensagens e avaliações. Isso inclui
         nome completo, CPF, data de nascimento, telefone, endereço, foto de documento, selfie,
-        comprovante de residência, chave Pix do anfitrião e informações de saúde e rotina do pet.
+        comprovante de residência, chave Pix do anfitrião, CRMV e carteira profissional do
+        veterinário, além de informações de saúde e rotina do pet.
       </p>
       <p className="text-[#66547A] leading-relaxed">
         A autenticação usa e-mail e senha ou Google. A sessão fica no navegador para manter o login.

@@ -1,6 +1,7 @@
 export type UserRole = 'tutor' | 'host' | 'admin'
 export type RegistrationStatus = 'incomplete' | 'pending_review' | 'approved' | 'rejected'
 export type HostRegistrationStatus = RegistrationStatus | 'not_started'
+export type VetRegistrationStatus = HostRegistrationStatus
 
 export interface User {
   id: string
@@ -16,6 +17,7 @@ export interface User {
   isAdmin?: boolean
   tutorRegistrationStatus?: RegistrationStatus
   hostRegistrationStatus?: HostRegistrationStatus
+  vetRegistrationStatus?: VetRegistrationStatus
   rating?: number
   reviewsCount?: number
   joinedDate: string
@@ -210,4 +212,23 @@ export interface DoubleBlindReview {
   }
   isRevealed: boolean // Revealed when both submit OR timer simulated
   revealedAt?: string
+}
+
+export interface VeterinarianListing {
+  userId: string
+  displayName: string
+  clinicName: string
+  crmvNumber: string
+  crmvState: string
+  phone: string
+  whatsapp: string
+  city: string
+  state: string
+  neighborhood: string
+  bio: string
+  acceptedSpecies: PetSpecies[]
+  offersEmergency: boolean
+  offers24h: boolean
+  homeVisits: boolean
+  listingStatus: 'active' | 'paused'
 }

@@ -11,6 +11,7 @@ import { ListingBookingCard } from '@/components/listing/ListingBookingCard'
 import { ListingDetailsSections } from '@/components/listing/ListingDetailsSections'
 import { ListingGallery } from '@/components/listing/ListingGallery'
 import { ListingHostModal } from '@/components/listing/ListingHostModal'
+import { NearbyVeterinarians } from '@/components/veterinarian/NearbyVeterinarians'
 import { ListingRating } from '@/components/listing/ListingRating'
 import { PageMeta } from '@/components/seo/PageMeta'
 import { PAGE_META } from '@/lib/pageMeta'
@@ -155,6 +156,8 @@ export default function ListingDetails() {
           onBook={handleBookClick}
         />
       </div>
+
+      <NearbyVeterinarians city={listing.address.city} state={listing.address.state} />
 
       <ListingHostModal host={host} open={hostModalOpen} onOpenChange={setHostModalOpen} />
     </div>
