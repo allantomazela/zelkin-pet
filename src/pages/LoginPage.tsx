@@ -22,9 +22,11 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (!authReady || !isAuthenticated) return
-    navigate(needsTutorRegistration(currentUser) ? '/cadastro' : redirectTo, {
+    const canOpenIncomplete =
+      redirectTo === '/perfil' || redirectTo === '/cadastro' || redirectTo === '/cadastro-anfitriao'
+    navigate(!canOpenIncomplete && needsTutorRegistration(currentUser) ? '/cadastro' : redirectTo, {
       replace: true,
-      state: needsTutorRegistration(currentUser) ? { from: redirectTo } : undefined,
+      state: !canOpenIncomplete && needsTutorRegistration(currentUser) ? { from: redirectTo } : undefined,
     })
   }, [authReady, currentUser, isAuthenticated, navigate, redirectTo])
 

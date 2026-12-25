@@ -38,6 +38,10 @@ export const PAGE_META = {
     title: 'Cadastro de anfitrião — Zelkin Pet',
     description: 'Complete endereço, regras, documentos e Pix para anunciar no Zelkin Pet.',
   },
+  profile: {
+    title: 'Meu perfil — Zelkin Pet',
+    description: 'Atualize foto, dados públicos e os requisitos de cadastro da sua conta Zelkin Pet.',
+  },
   becomeHost: {
     title: 'Seja um anfitrião — Zelkin Pet',
     description:

@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { CalendarDays, Dog, LayoutDashboard, LogOut, Shield, Star } from 'lucide-react'
+import { CalendarDays, ChevronDown, Dog, LayoutDashboard, LogOut, Shield, Star, UserRound } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import {
   DropdownMenu,
@@ -33,7 +33,7 @@ export function UserMenu() {
 
   return (
     <DropdownMenu>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1 sm:gap-3">
         <div className="hidden min-w-0 flex-col items-end sm:flex">
           <span className="max-w-[140px] truncate text-sm font-bold leading-none text-[#35124A]">
             {currentUser.name.split(' ')[0]}
@@ -42,17 +42,24 @@ export function UserMenu() {
             {canOperateAsHost(currentUser) ? 'Anfitrião' : 'Tutor'}
           </span>
         </div>
+        <Link
+          to="/perfil"
+          aria-label="Abrir meu perfil"
+          className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-full ring-2 ring-[#FF6F59]/40 transition-shadow hover:ring-[#FF6F59] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6F59]"
+        >
+          <img
+            src={currentUser.avatar}
+            alt={currentUser.name}
+            className="h-10 w-10 object-cover"
+          />
+        </Link>
         <DropdownMenuTrigger asChild>
           <button
             type="button"
             aria-label="Menu do usuário"
-            className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-full ring-2 ring-[#FF6F59]/40 transition-shadow hover:ring-[#FF6F59] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6F59]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#35124A] hover:bg-[#EBDDFA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6F59] sm:h-10 sm:w-10"
           >
-            <img
-              src={currentUser.avatar}
-              alt={currentUser.name}
-              className="h-10 w-10 object-cover"
-            />
+            <ChevronDown className="h-4 w-4" />
           </button>
         </DropdownMenuTrigger>
       </div>
@@ -67,6 +74,12 @@ export function UserMenu() {
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <Link to="/perfil" className="cursor-pointer flex items-center gap-2.5 py-2">
+            <UserRound className="w-4 h-4 text-[#FF6F59]" />
+            <span>Meu perfil</span>
+          </Link>
+        </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link to="/pets" className="cursor-pointer flex items-center gap-2.5 py-2">
             <Dog className="w-4 h-4 text-[#FF6F59]" />

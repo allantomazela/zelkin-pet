@@ -33,19 +33,38 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
           </button>
         </div>
 
-        <div className="p-4 mx-4 mt-4 bg-[#FAF5FC] border border-gray-100 rounded-2xl flex items-center gap-3">
-          <img
-            src={currentUser.avatar}
-            alt={currentUser.name}
-            className="w-12 h-12 rounded-full object-cover ring-2 ring-[#FF6F59]"
-          />
-          <div className="flex flex-col min-w-0">
-            <span className="font-bold text-sm text-gray-900 truncate">{currentUser.name}</span>
-            <span className="text-xs text-gray-500">
-              {canOperateAsHost(currentUser) ? 'Anfitrião Pet' : 'Tutor / Hóspede'}
-            </span>
+        {isAuthenticated ? (
+          <Link
+            to="/perfil"
+            onClick={onClose}
+            className="p-4 mx-4 mt-4 bg-[#FAF5FC] border border-gray-100 rounded-2xl flex items-center gap-3"
+          >
+            <img
+              src={currentUser.avatar}
+              alt={currentUser.name}
+              className="w-12 h-12 rounded-full object-cover ring-2 ring-[#FF6F59]"
+            />
+            <div className="flex flex-col min-w-0">
+              <span className="font-bold text-sm text-gray-900 truncate">{currentUser.name}</span>
+              <span className="text-xs text-gray-500">
+                {canOperateAsHost(currentUser) ? 'Anfitrião Pet' : 'Tutor / Hóspede'}
+              </span>
+              <span className="text-xs font-semibold text-[#5E2B7E]">Meu perfil</span>
+            </div>
+          </Link>
+        ) : (
+          <div className="p-4 mx-4 mt-4 bg-[#FAF5FC] border border-gray-100 rounded-2xl flex items-center gap-3">
+            <img
+              src={currentUser.avatar}
+              alt={currentUser.name}
+              className="w-12 h-12 rounded-full object-cover ring-2 ring-[#FF6F59]"
+            />
+            <div className="flex flex-col min-w-0">
+              <span className="font-bold text-sm text-gray-900 truncate">{currentUser.name}</span>
+              <span className="text-xs text-gray-500">Entre para editar o perfil</span>
+            </div>
           </div>
-        </div>
+        )}
 
         <nav className="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
           {getPublicNavLinks(currentUser).map((link) => {

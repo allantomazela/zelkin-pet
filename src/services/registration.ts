@@ -66,8 +66,8 @@ export async function saveTutorRegistration(userId: string, input: TutorRegistra
   const { error } = await requireSupabase().from('profile_private').upsert({
     user_id: userId,
     legal_name: input.legalName.trim(),
-    cpf: normalizeDigits(input.cpf),
-    birth_date: input.birthDate,
+    cpf: normalizeDigits(input.cpf) || null,
+    birth_date: input.birthDate || null,
     phone: normalizeDigits(input.phone),
     cep: normalizeDigits(input.cep),
     street: input.street.trim(),

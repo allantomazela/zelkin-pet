@@ -19,6 +19,7 @@ interface AddressFieldsProps {
   value: AddressFormValue
   errors: Record<string, string>
   phoneLabel?: string
+  idPrefix?: string
   onChange: (patch: Partial<AddressFormValue>) => void
   onCepBlur: () => void
 }
@@ -27,15 +28,18 @@ export function AddressFields({
   value,
   errors,
   phoneLabel = 'Telefone',
+  idPrefix = '',
   onChange,
   onCepBlur,
 }: AddressFieldsProps) {
+  const fieldId = (name: string) => `${idPrefix}${name}`
+
   return (
     <div className="space-y-4">
       <div>
-        <Label htmlFor="phone">{phoneLabel}</Label>
+        <Label htmlFor={fieldId('phone')}>{phoneLabel}</Label>
         <Input
-          id="phone"
+          id={fieldId('phone')}
           inputMode="tel"
           value={formatBrazilPhone(value.phone)}
           onChange={(event) => onChange({ phone: event.target.value })}
@@ -44,9 +48,9 @@ export function AddressFields({
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <Label htmlFor="cep">CEP</Label>
+          <Label htmlFor={fieldId('cep')}>CEP</Label>
           <Input
-            id="cep"
+            id={fieldId('cep')}
             inputMode="numeric"
             value={formatCep(value.cep)}
             onChange={(event) => onChange({ cep: event.target.value })}
@@ -55,9 +59,9 @@ export function AddressFields({
           <RegistrationFieldError message={errors.cep} />
         </div>
         <div>
-          <Label htmlFor="state">UF</Label>
+          <Label htmlFor={fieldId('state')}>UF</Label>
           <Input
-            id="state"
+            id={fieldId('state')}
             maxLength={2}
             value={value.state}
             onChange={(event) => onChange({ state: event.target.value.toUpperCase() })}
@@ -66,41 +70,49 @@ export function AddressFields({
         </div>
       </div>
       <div>
-        <Label htmlFor="street">Rua</Label>
-        <Input id="street" value={value.street} onChange={(event) => onChange({ street: event.target.value })} />
+        <Label htmlFor={fieldId('street')}>Rua</Label>
+        <Input
+          id={fieldId('street')}
+          value={value.street}
+          onChange={(event) => onChange({ street: event.target.value })}
+        />
         <RegistrationFieldError message={errors.street} />
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <Label htmlFor="addressNumber">Número</Label>
+          <Label htmlFor={fieldId('addressNumber')}>Número</Label>
           <Input
-            id="addressNumber"
+            id={fieldId('addressNumber')}
             value={value.addressNumber}
             onChange={(event) => onChange({ addressNumber: event.target.value })}
           />
           <RegistrationFieldError message={errors.addressNumber} />
         </div>
         <div>
-          <Label htmlFor="complement">Complemento</Label>
+          <Label htmlFor={fieldId('complement')}>Complemento</Label>
           <Input
-            id="complement"
+            id={fieldId('complement')}
             value={value.complement}
             onChange={(event) => onChange({ complement: event.target.value })}
           />
         </div>
       </div>
       <div>
-        <Label htmlFor="neighborhood">Bairro</Label>
+        <Label htmlFor={fieldId('neighborhood')}>Bairro</Label>
         <Input
-          id="neighborhood"
+          id={fieldId('neighborhood')}
           value={value.neighborhood}
           onChange={(event) => onChange({ neighborhood: event.target.value })}
         />
         <RegistrationFieldError message={errors.neighborhood} />
       </div>
       <div>
-        <Label htmlFor="city">Cidade</Label>
-        <Input id="city" value={value.city} onChange={(event) => onChange({ city: event.target.value })} />
+        <Label htmlFor={fieldId('city')}>Cidade</Label>
+        <Input
+          id={fieldId('city')}
+          value={value.city}
+          onChange={(event) => onChange({ city: event.target.value })}
+        />
         <RegistrationFieldError message={errors.city} />
       </div>
     </div>

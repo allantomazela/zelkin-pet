@@ -24,6 +24,7 @@ import ContactPage from './pages/ContactPage'
 import BecomeHostPage from './pages/BecomeHostPage'
 import RegistrationPage from './pages/RegistrationPage'
 import HostOnboardingPage from './pages/HostOnboardingPage'
+import ProfilePage from './pages/ProfilePage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
 import Layout from './components/Layout'
@@ -50,6 +51,7 @@ export default function App() {
               <Route element={<RequireAuth />}>
                 <Route path="/cadastro" element={<RegistrationPage />} />
                 <Route path="/cadastro-anfitriao" element={<HostOnboardingPage />} />
+                <Route path="/perfil" element={<ProfilePage />} />
                 <Route path="/admin" element={<AdminPage />} />
                 <Route element={<RequireCompleteProfile />}>
                   <Route path="/pets" element={<PetsList />} />
