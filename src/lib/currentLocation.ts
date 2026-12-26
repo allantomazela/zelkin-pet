@@ -39,7 +39,7 @@ export async function getGeolocationPermissionState(): Promise<PermissionState |
   }
 }
 
-export function getCurrentCoordinates(): Promise<GeolocationCoordinates> {
+export function getCurrentCoordinates(options?: { highAccuracy?: boolean }): Promise<GeolocationCoordinates> {
   return new Promise((resolve, reject) => {
     if (!isGeolocationSupported()) {
       reject(new Error('Seu navegador não oferece localização.'))
@@ -50,12 +50,34 @@ export function getCurrentCoordinates(): Promise<GeolocationCoordinates> {
       (position) => resolve(position.coords),
       (error) => reject(error),
       {
-        enableHighAccuracy: false,
+        enableHighAccuracy: Boolean(options?.highAccuracy),
         timeout: GEOLOCATION_TIMEOUT_MS,
-        maximumAge: 5 * 60 * 1000,
+        maximumAge: options?.highAccuracy ? 15 * 1000 : 5 * 60 * 1000,
       },
     )
   })
+}
+
+export function watchCurrentCoordinates(
+  onUpdate: (coords: GeolocationCoordinates) => void,
+  onError: (error: unknown) => void,
+) {
+  if (!isGeolocationSupported()) {
+    onError(new Error('Seu navegador não oferece localização.'))
+    return () => undefined
+  }
+
+  const watchId = navigator.geolocation.watchPosition(
+    (position) => onUpdate(position.coords),
+    (error) => onError(error),
+    {
+      enableHighAccuracy: true,
+      timeout: GEOLOCATION_TIMEOUT_MS,
+      maximumAge: 10 * 1000,
+    },
+  )
+
+  return () => navigator.geolocation.clearWatch(watchId)
 }
 
 export async function reverseGeocodeBrazil(

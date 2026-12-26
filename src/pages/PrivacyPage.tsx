@@ -23,9 +23,15 @@ export default function PrivacyPage() {
         validação e, quando houver inconsistência, por revisão humana.
       </p>
       <p className="text-[#66547A] leading-relaxed">
-        Se você autorizar, o Zelkin Pet usa a localização do navegador apenas para identificar sua
-        cidade e preencher a busca de acomodações. Guardamos no aparelho a cidade escolhida, sem
-        salvar as coordenadas. Você pode recusar e escolher a cidade manualmente.
+        Se você autorizar, o Zelkin Pet usa a localização do navegador para identificar sua cidade e
+        preencher a busca de acomodações. Guardamos no aparelho a cidade escolhida. Você pode recusar
+        e escolher a cidade manualmente.
+      </p>
+      <p className="text-[#66547A] leading-relaxed">
+        O dog walker pode autorizar o compartilhamento da localização enquanto estiver disponível no
+        mapa. Nesse caso, guardamos só uma posição aproximada e recente, visível para quem busca
+        profissionais próximos. Ao sair do mapa, a disponibilidade deixa de ser pública. A posição
+        exata da casa não é publicada no diretório.
       </p>
       <p className="text-[#66547A] leading-relaxed">
         {SITE_CONTACT.email ? (

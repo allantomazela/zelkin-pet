@@ -1,46 +1,58 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
 import { PageMeta } from '@/components/seo/PageMeta'
 import { DogWalkerCard } from '@/components/dogWalker/DogWalkerCard'
+import { DogWalkerNearbyMap } from '@/components/dogWalker/DogWalkerNearbyMap'
 import { PAGE_META } from '@/lib/pageMeta'
-import { listPublicDogWalkers } from '@/services/dogWalkers'
-import type { DogWalkerListing } from '@/types'
+import { formatDistanceKm } from '@/lib/dogWalkerPresence'
+import { useNearbyDogWalkers } from '@/hooks/useNearbyDogWalkers'
 
 export default function DogWalkersPage() {
-  const [items, setItems] = useState<DogWalkerListing[]>([])
   const [query, setQuery] = useState('')
   const [onlyPickup, setOnlyPickup] = useState(false)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
-
-  useEffect(() => {
-    let cancelled = false
-    listPublicDogWalkers()
-      .then((rows) => {
-        if (!cancelled) setItems(rows)
-      })
-      .catch((loadError: unknown) => {
-        if (!cancelled) {
-          setError(loadError instanceof Error ? loadError.message : 'Não foi possível carregar o diretório.')
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [])
+  const [selectedId, setSelectedId] = useState('')
+  const {
+    nearbyWalkers,
+    tutorLocation,
+    onlyNearby,
+    locating,
+    loading,
+    error,
+    locationError,
+    radiusKm,
+    setOnlyNearby,
+    locateTutor,
+  } = useNearbyDogWalkers()
 
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase()
-    return items.filter((item) => {
+    return nearbyWalkers.filter((item) => {
       if (onlyPickup && !item.offersPickup) return false
+      if (onlyNearby && (item.distanceKm == null || item.distanceKm > radiusKm)) return false
       if (!term) return true
       return [item.displayName, item.city, item.state, item.neighborhood].join(' ').toLowerCase().includes(term)
     })
-  }, [items, onlyPickup, query])
+  }, [nearbyWalkers, onlyNearby, onlyPickup, query, radiusKm])
+
+  const markers = useMemo(
+    () =>
+      filtered
+        .filter((item) => item.isLive && item.latitude != null && item.longitude != null)
+        .map((item) => ({
+          userId: item.userId,
+          name: item.displayName,
+          latitude: item.latitude as number,
+          longitude: item.longitude as number,
+        })),
+    [filtered],
+  )
+
+  const handleSelect = useCallback((userId: string) => {
+    setSelectedId(userId)
+    document.getElementById(`walker-${userId}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }, [])
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-10 sm:py-16">
@@ -48,21 +60,32 @@ export default function DogWalkersPage() {
       <div className="mb-8 space-y-3">
         <h1 className="text-3xl text-[#35124A]">Dog walkers parceiros</h1>
         <p className="max-w-2xl leading-relaxed text-[#66547A]">
-          Pessoas com identidade validada e cadastro aprovado para passear cães. O contato é direto,
-          por telefone ou WhatsApp.
+          Veja no mapa quem está disponível perto de você. A posição é aproximada e só aparece
+          enquanto o dog walker estiver online.
         </p>
         <Link to="/seja-dog-walker" className="inline-flex text-sm font-semibold text-[#5E2B7E]">
           Tenho cadastro aprovado e quero oferecer passeios
         </Link>
       </div>
 
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row">
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <Button
+          type="button"
+          onClick={() => void locateTutor()}
+          disabled={locating}
+          className="bg-[#35124A] font-bold text-white hover:bg-[#4A1C66]"
+        >
+          {locating ? 'Localizando...' : 'Ver dog walkers perto de mim'}
+        </Button>
         <Input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Buscar por nome, bairro ou cidade"
           className="sm:max-w-md"
         />
+      </div>
+
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row">
         <label className="flex items-center gap-2 text-sm text-[#35124A]">
           <input
             type="checkbox"
@@ -71,20 +94,52 @@ export default function DogWalkersPage() {
           />
           Só quem busca em casa
         </label>
+        <label className="flex items-center gap-2 text-sm text-[#35124A]">
+          <input
+            type="checkbox"
+            checked={onlyNearby}
+            disabled={!tutorLocation}
+            onChange={(event) => setOnlyNearby(event.target.checked)}
+          />
+          Só disponíveis até {radiusKm} km
+        </label>
+      </div>
+
+      {locationError ? <p className="mb-4 text-sm font-semibold text-[#B3261E]">{locationError}</p> : null}
+      <div className="mb-8">
+        <DogWalkerNearbyMap
+          tutorLocation={tutorLocation}
+          markers={markers}
+          selectedId={selectedId}
+          onSelect={handleSelect}
+        />
+        <p className="mt-2 text-xs text-[#66547A]">
+          {markers.length === 0
+            ? 'Nenhum dog walker disponível no mapa agora. Os perfis publicados continuam na lista.'
+            : `${markers.length} ${markers.length === 1 ? 'dog walker disponível' : 'dog walkers disponíveis'} no mapa.`}
+        </p>
       </div>
 
       {loading ? <p className="text-[#66547A]">Carregando dog walkers...</p> : null}
       {error ? <p className="text-sm font-semibold text-[#B3261E]">{error}</p> : null}
       {!loading && !error && filtered.length === 0 ? (
         <p className="rounded-3xl border border-[#E3D6EC] bg-white p-6 text-[#66547A]">
-          {items.length === 0
+          {nearbyWalkers.length === 0
             ? 'Ainda não há dog walkers publicados. Perfis aprovados aparecem aqui.'
             : 'Nenhum dog walker encontrado com esses filtros.'}
         </p>
       ) : null}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
         {filtered.map((item) => (
-          <DogWalkerCard key={item.userId} walker={item} />
+          <div key={item.userId} id={`walker-${item.userId}`} className="space-y-2">
+            {item.isLive ? (
+              <p className="text-xs font-semibold text-[#5E2B7E]">
+                Disponível agora
+                {item.distanceKm != null ? ` · ${formatDistanceKm(item.distanceKm)}` : ''}
+              </p>
+            ) : null}
+            <DogWalkerCard walker={item} />
+          </div>
         ))}
       </div>
     </div>

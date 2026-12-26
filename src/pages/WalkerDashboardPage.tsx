@@ -6,7 +6,9 @@ import { useData } from '@/context/DataContext'
 import { useToast } from '@/hooks/use-toast'
 import { describeWalkerAvailability } from '@/lib/dogWalker'
 import { canOperateAsWalker } from '@/lib/registrationAccess'
+import { WalkerAvailabilityPanel } from '@/components/dogWalker/WalkerAvailabilityPanel'
 import { loadOwnDogWalkerListing, updateOwnDogWalkerListing } from '@/services/dogWalkers'
+import { upsertOwnWalkerPresence } from '@/services/dogWalkerPresence'
 import type { DogWalkerListing } from '@/types'
 
 export default function WalkerDashboardPage() {
@@ -46,6 +48,9 @@ export default function WalkerDashboardPage() {
     const nextStatus = listing.listingStatus === 'active' ? 'paused' : 'active'
     try {
       await updateOwnDogWalkerListing(currentUser.id, { listingStatus: nextStatus })
+      if (nextStatus === 'paused') {
+        await upsertOwnWalkerPresence(0, 0, false).catch(() => undefined)
+      }
       setListing({ ...listing, listingStatus: nextStatus })
       toast({
         title: nextStatus === 'active' ? 'Perfil publicado' : 'Perfil pausado',
@@ -71,6 +76,9 @@ export default function WalkerDashboardPage() {
         diretório.
       </p>
       {loading ? <p className="text-[#66547A]">Carregando...</p> : null}
+      {listing ? (
+        <WalkerAvailabilityPanel userId={currentUser.id} listingActive={listing.listingStatus === 'active'} />
+      ) : null}
       {listing ? (
         <div className="space-y-3 rounded-3xl border border-[#E3D6EC] bg-white p-6">
           <p className="font-semibold text-[#35124A]">{listing.displayName}</p>

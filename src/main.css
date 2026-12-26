@@ -18,6 +18,11 @@
 @tailwind components;
 @tailwind utilities;
 
+.leaflet-container {
+  z-index: 0;
+  font-family: inherit;
+}
+
 @layer base {
   * {
     font-family:
