@@ -17,7 +17,7 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex lg:hidden">
+    <div className="fixed inset-0 z-50 flex xl:hidden">
       <div className="fixed inset-0 bg-black/40 backdrop-blur-sm transition-opacity" onClick={onClose} />
 
       <div className="relative z-10 flex h-full w-[min(20rem,86vw)] flex-col bg-white pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] shadow-2xl animate-in slide-in-from-left duration-300">
