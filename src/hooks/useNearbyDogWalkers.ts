@@ -26,7 +26,7 @@ export function useNearbyDogWalkers() {
   const [presence, setPresence] = useState<DogWalkerPresence[]>([])
   const [tutorLocation, setTutorLocation] = useState<GeoPoint | null>(null)
   const [onlyNearby, setOnlyNearby] = useState(false)
-  const [locating, setLocating] = useState(false)
+  const [locating, setLocating] = useState(true)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [locationError, setLocationError] = useState('')
@@ -70,7 +70,7 @@ export function useNearbyDogWalkers() {
     }
   }, [reload])
 
-  const locateTutor = async () => {
+  const locateTutor = useCallback(async () => {
     setLocating(true)
     setLocationError('')
     try {
@@ -82,7 +82,11 @@ export function useNearbyDogWalkers() {
     } finally {
       setLocating(false)
     }
-  }
+  }, [])
+
+  useEffect(() => {
+    void locateTutor()
+  }, [locateTutor])
 
   const nearbyWalkers = useMemo(() => {
     const presenceById = new Map(presence.map((item) => [item.userId, item]))

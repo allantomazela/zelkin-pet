@@ -60,8 +60,8 @@ export default function DogWalkersPage() {
       <div className="mb-8 space-y-3">
         <h1 className="text-3xl text-[#35124A]">Dog walkers parceiros</h1>
         <p className="max-w-2xl leading-relaxed text-[#66547A]">
-          Veja no mapa quem está disponível perto de você. A posição é aproximada e só aparece
-          enquanto o dog walker estiver online.
+          O mapa abre com a sua localização. A posição dos dog walkers é aproximada e só aparece
+          enquanto eles estiverem online.
         </p>
         <Link to="/seja-dog-walker" className="inline-flex text-sm font-semibold text-[#5E2B7E]">
           Tenho cadastro aprovado e quero oferecer passeios
@@ -75,7 +75,7 @@ export default function DogWalkersPage() {
           disabled={locating}
           className="bg-[#35124A] font-bold text-white hover:bg-[#4A1C66]"
         >
-          {locating ? 'Localizando...' : 'Ver dog walkers perto de mim'}
+          {locating ? 'Localizando...' : tutorLocation ? 'Atualizar minha posição' : 'Usar minha localização'}
         </Button>
         <Input
           value={query}
@@ -114,9 +114,11 @@ export default function DogWalkersPage() {
           onSelect={handleSelect}
         />
         <p className="mt-2 text-xs text-[#66547A]">
-          {markers.length === 0
-            ? 'Nenhum dog walker disponível no mapa agora. Os perfis publicados continuam na lista.'
-            : `${markers.length} ${markers.length === 1 ? 'dog walker disponível' : 'dog walkers disponíveis'} no mapa.`}
+          {locating
+            ? 'Localizando sua posição no mapa...'
+            : markers.length === 0
+              ? 'Nenhum dog walker disponível no mapa agora. Os perfis publicados continuam na lista.'
+              : `${markers.length} ${markers.length === 1 ? 'dog walker disponível' : 'dog walkers disponíveis'} no mapa.`}
         </p>
       </div>
 
