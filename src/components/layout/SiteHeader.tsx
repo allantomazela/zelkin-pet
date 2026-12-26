@@ -35,24 +35,26 @@ export function SiteHeader({ isScrolled, onOpenMobileMenu }: SiteHeaderProps) {
         </Link>
 
         <nav className="hidden min-w-0 items-center gap-2 xl:flex">
-          {getPublicNavLinks(currentUser).map((link) => {
-            const isActive = isNavActive(location.pathname, link.path)
-            const Icon = link.icon
-            return (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`${HEADER_ACTION_CLASS} whitespace-nowrap ${
-                  isActive
-                    ? 'bg-[#EBDDFA] text-[#35124A] shadow-sm'
-                    : 'text-[#66547A] hover:bg-gray-100/70 hover:text-[#35124A]'
-                }`}
-              >
-                <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-[#FF6F59]' : 'text-gray-400'}`} />
-                {link.label}
-              </Link>
-            )
-          })}
+          {getPublicNavLinks(currentUser)
+            .filter((link) => link.path !== '/host')
+            .map((link) => {
+              const isActive = isNavActive(location.pathname, link.path)
+              const Icon = link.icon
+              return (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`${HEADER_ACTION_CLASS} whitespace-nowrap ${
+                    isActive
+                      ? 'bg-[#EBDDFA] text-[#35124A] shadow-sm'
+                      : 'text-[#66547A] hover:bg-gray-100/70 hover:text-[#35124A]'
+                  }`}
+                >
+                  <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-[#FF6F59]' : 'text-gray-400'}`} />
+                  {link.label}
+                </Link>
+              )
+            })}
         </nav>
 
         <div className="flex shrink-0 items-center gap-3">

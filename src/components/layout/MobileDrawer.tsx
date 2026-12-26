@@ -92,12 +92,6 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
               Cadastro gratuito de veterinário
             </Link>
             <Link
-              to="/dog-walkers"
-              className="block px-4 py-3 rounded-2xl text-base font-semibold text-[#35124A] bg-[#FAF5FC]"
-            >
-              Dog walkers parceiros
-            </Link>
-            <Link
               to="/seja-dog-walker"
               className="block px-4 py-3 rounded-2xl text-base font-semibold text-[#35124A] bg-[#FFF4F1]"
             >
