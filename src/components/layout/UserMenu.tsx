@@ -34,8 +34,8 @@ export function UserMenu() {
   return (
     <DropdownMenu>
       <div className="flex items-center gap-1 sm:gap-3">
-        <div className="hidden min-w-0 flex-col items-end whitespace-nowrap sm:flex">
-          <span className="max-w-[120px] truncate text-sm font-bold leading-none text-[#35124A] min-[1680px]:max-w-[140px]">
+        <div className="hidden min-w-0 flex-col items-end sm:flex">
+          <span className="max-w-[140px] truncate text-sm font-bold leading-none text-[#35124A]">
             {currentUser.name.split(' ')[0]}
           </span>
           <span className="mt-1 text-xs font-medium leading-none text-[#66547A]">

@@ -12,7 +12,7 @@ interface SiteHeaderProps {
 }
 
 const HEADER_ACTION_CLASS =
-  'inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full px-2.5 text-sm font-bold leading-none min-[1680px]:px-3.5'
+  'inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 text-sm font-bold leading-none'
 
 export function SiteHeader({ isScrolled, onOpenMobileMenu }: SiteHeaderProps) {
   const { currentUser } = useData()
@@ -25,7 +25,7 @@ export function SiteHeader({ isScrolled, onOpenMobileMenu }: SiteHeaderProps) {
         isScrolled ? 'border-b border-gray-100 shadow-md' : 'border-b border-gray-100'
       }`}
     >
-      <div className="mx-auto flex h-20 w-full items-center gap-2 px-3 sm:gap-3 sm:px-4 lg:px-6">
+      <div className="mx-auto flex h-20 w-full max-w-[1400px] items-center justify-between gap-3 px-3 sm:px-4">
         <Link
           to="/"
           aria-label="Ir para o início"
@@ -34,7 +34,7 @@ export function SiteHeader({ isScrolled, onOpenMobileMenu }: SiteHeaderProps) {
           <BrandLogo />
         </Link>
 
-        <nav className="ml-auto hidden min-w-0 items-center justify-end gap-1 xl:flex min-[1680px]:gap-2">
+        <nav className="hidden min-w-0 items-center gap-2 xl:flex">
           {getPublicNavLinks(currentUser).map((link) => {
             const isActive = isNavActive(location.pathname, link.path)
             const Icon = link.icon
@@ -42,8 +42,6 @@ export function SiteHeader({ isScrolled, onOpenMobileMenu }: SiteHeaderProps) {
               <Link
                 key={link.path}
                 to={link.path}
-                title={link.label}
-                aria-label={link.label}
                 className={`${HEADER_ACTION_CLASS} whitespace-nowrap ${
                   isActive
                     ? 'bg-[#EBDDFA] text-[#35124A] shadow-sm'
@@ -51,21 +49,19 @@ export function SiteHeader({ isScrolled, onOpenMobileMenu }: SiteHeaderProps) {
                 }`}
               >
                 <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-[#FF6F59]' : 'text-gray-400'}`} />
-                <span className="hidden min-[1680px]:inline">{link.label}</span>
+                {link.label}
               </Link>
             )
           })}
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3 xl:ml-0">
+        <div className="flex shrink-0 items-center gap-3">
           <Link
             to={canOperateAsHost(currentUser) ? '/host' : '/seja-anfitriao'}
-            title={hostActionLabel}
-            aria-label={hostActionLabel}
             className={`${HEADER_ACTION_CLASS} hidden bg-[#EBDDFA] text-[#35124A] hover:bg-[#E3D0F5] xl:inline-flex`}
           >
             <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#FF6F59]" />
-            <span className="hidden min-[1680px]:inline">{hostActionLabel}</span>
+            {hostActionLabel}
           </Link>
 
           <UserMenu />
