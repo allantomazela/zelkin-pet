@@ -57,6 +57,16 @@ export const PAGE_META = {
     description:
       'Encontre veterinários verificados no Zelkin Pet e acione o profissional quando necessário.',
   },
+  becomeDogWalker: {
+    title: 'Seja um dog walker — Zelkin Pet',
+    description:
+      'Com cadastro aprovado no Zelkin Pet, ofereça passeios para cães e apareça no diretório de dog walkers.',
+  },
+  dogWalkers: {
+    title: 'Dog walkers parceiros — Zelkin Pet',
+    description:
+      'Encontre dog walkers com identidade validada no Zelkin Pet e combine o passeio do seu cão.',
+  },
   listingFallback: {
     title: 'Anúncio — Zelkin Pet',
     description: 'Veja fotos, localização, regras e valores deste espaço no Zelkin Pet.',

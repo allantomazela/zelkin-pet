@@ -25,6 +25,11 @@ export default function TermsPage() {
         nem comissão desse cadastro profissional.
       </p>
       <p className="text-[#66547A] leading-relaxed">
+        Dog walkers só podem se cadastrar depois que a identidade estiver totalmente aprovada. O
+        sistema confere os dados do serviço e publica o perfil quando não houver inconsistência. O
+        cadastro é gratuito e o contato com o tutor acontece direto pelo telefone ou WhatsApp informado.
+      </p>
+      <p className="text-[#66547A] leading-relaxed">
         Conteúdos falsos, ofensivos ou que coloquem pessoas ou animais em risco podem ser removidos,
         e a conta pode ser suspensa. Cadastros inconsistentes podem ficar em análise até a
         conferência da equipe. A comissão de 12% vale para o lançamento e poderá ser revista quando

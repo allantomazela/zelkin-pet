@@ -27,6 +27,11 @@ import VeterinariansPage from './pages/VeterinariansPage'
 import VeterinarianDetailsPage from './pages/VeterinarianDetailsPage'
 import VetOnboardingPage from './pages/VetOnboardingPage'
 import VetDashboardPage from './pages/VetDashboardPage'
+import BecomeDogWalkerPage from './pages/BecomeDogWalkerPage'
+import DogWalkersPage from './pages/DogWalkersPage'
+import DogWalkerDetailsPage from './pages/DogWalkerDetailsPage'
+import WalkerOnboardingPage from './pages/WalkerOnboardingPage'
+import WalkerDashboardPage from './pages/WalkerDashboardPage'
 import RegistrationPage from './pages/RegistrationPage'
 import HostOnboardingPage from './pages/HostOnboardingPage'
 import ProfilePage from './pages/ProfilePage'
@@ -54,6 +59,9 @@ export default function App() {
               <Route path="/seja-veterinario" element={<BecomeVeterinarianPage />} />
               <Route path="/veterinarios" element={<VeterinariansPage />} />
               <Route path="/veterinarios/:id" element={<VeterinarianDetailsPage />} />
+              <Route path="/seja-dog-walker" element={<BecomeDogWalkerPage />} />
+              <Route path="/dog-walkers" element={<DogWalkersPage />} />
+              <Route path="/dog-walkers/:id" element={<DogWalkerDetailsPage />} />
               <Route path="/recuperar-senha" element={<ForgotPasswordPage />} />
               <Route path="/redefinir-senha" element={<ResetPasswordPage />} />
               <Route element={<RequireAuth />}>
@@ -61,6 +69,8 @@ export default function App() {
                 <Route path="/cadastro-anfitriao" element={<HostOnboardingPage />} />
                 <Route path="/cadastro-veterinario" element={<VetOnboardingPage />} />
                 <Route path="/veterinario" element={<VetDashboardPage />} />
+                <Route path="/cadastro-dog-walker" element={<WalkerOnboardingPage />} />
+                <Route path="/dog-walker" element={<WalkerDashboardPage />} />
                 <Route path="/perfil" element={<ProfilePage />} />
                 <Route path="/admin" element={<AdminPage />} />
                 <Route element={<RequireCompleteProfile />}>

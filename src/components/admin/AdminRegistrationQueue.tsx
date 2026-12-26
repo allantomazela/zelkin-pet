@@ -138,5 +138,6 @@ export function AdminRegistrationQueue({ users }: { users: User[] }) {
 function personaLabel(persona: string) {
   if (persona === 'host') return 'Anfitrião'
   if (persona === 'vet') return 'Veterinário'
+  if (persona === 'walker') return 'Dog walker'
   return 'Tutor'
 }

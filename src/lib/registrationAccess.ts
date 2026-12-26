@@ -24,3 +24,11 @@ export function canOperateAsVet(user: User) {
 export function needsVetRegistration(user: User) {
   return Boolean(user.id) && user.vetRegistrationStatus !== 'approved'
 }
+
+export function canStartWalkerOnboarding(user: User) {
+  return isTutorRegistrationApproved(user) && user.walkerRegistrationStatus !== 'pending_review'
+}
+
+export function canOperateAsWalker(user: User) {
+  return user.walkerRegistrationStatus === 'approved'
+}

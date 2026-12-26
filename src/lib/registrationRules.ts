@@ -121,6 +121,33 @@ export function vetPracticeErrors(input: {
   return errors
 }
 
+export function walkerPracticeErrors(input: {
+  acceptedSizes: string[]
+  bio: string
+  maxDogs: number
+  durationMinutes: number
+  availableWeekdays: boolean
+  availableWeekends: boolean
+}) {
+  const errors: Record<string, string> = {}
+  if (input.acceptedSizes.length === 0) {
+    errors.acceptedSizes = 'Escolha ao menos um porte de cão.'
+  }
+  if (!Number.isInteger(input.maxDogs) || input.maxDogs < 1 || input.maxDogs > 6) {
+    errors.maxDogs = 'Informe de 1 a 6 cães por passeio.'
+  }
+  if (![30, 45, 60, 90].includes(input.durationMinutes)) {
+    errors.durationMinutes = 'Escolha a duração do passeio.'
+  }
+  if (!input.availableWeekdays && !input.availableWeekends) {
+    errors.availability = 'Marque dias úteis, fins de semana ou os dois.'
+  }
+  if (input.bio.trim().length < 20) {
+    errors.bio = 'Descreva o passeio com pelo menos 20 caracteres.'
+  }
+  return errors
+}
+
 export function contactErrors(input: {
   phone: string
   cep: string

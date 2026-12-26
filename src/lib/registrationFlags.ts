@@ -22,6 +22,9 @@ const FLAG_LABELS: Record<string, string> = {
   bio_incompleta: 'Descreva o atendimento com pelo menos 20 caracteres.',
   crmv_documento_pendente: 'Envie a foto ou o PDF da carteira do CRMV.',
   crmv_duplicado: 'Este CRMV já está em outro cadastro.',
+  identidade_nao_validada: 'O cadastro de identidade precisa estar aprovado.',
+  portes_pendentes: 'Escolha ao menos um porte de cão atendido.',
+  disponibilidade_pendente: 'Informe se atende em dias úteis, fins de semana ou nos dois.',
 }
 
 export function describeRegistrationFlags(flags: string[]) {

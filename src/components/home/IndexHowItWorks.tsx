@@ -111,6 +111,35 @@ export function IndexHowItWorks() {
           </div>
         </div>
       </section>
+
+      <section className="border-t border-gray-100 bg-white py-16">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-8 px-4 md:flex-row">
+          <div className="max-w-xl">
+            <span className="rounded-full bg-[#FFF4F1] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#35124A]">
+              Passeios com segurança
+            </span>
+            <h2 className="mt-3 mb-2 text-2xl font-extrabold tracking-tight text-[#35124A] sm:text-3xl">
+              Dog walker com cadastro validado
+            </h2>
+            <p className="text-sm leading-relaxed text-[#66547A]">
+              Só entra no diretório quem já teve a identidade aprovada na Zelkin Pet. O sistema
+              confere os dados do passeio e publica o perfil quando estiver consistente.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link to="/dog-walkers">
+              <Button className="rounded-2xl bg-[#35124A] px-8 py-6 text-sm font-extrabold text-white hover:bg-[#4A1C66]">
+                Ver dog walkers
+              </Button>
+            </Link>
+            <Link to="/seja-dog-walker">
+              <Button className="rounded-2xl bg-[#FF6F59] px-8 py-6 text-sm font-extrabold text-[#35124A] hover:bg-[#F75A42]">
+                Quero ser dog walker
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   )
 }

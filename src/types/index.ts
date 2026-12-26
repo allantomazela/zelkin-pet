@@ -2,6 +2,7 @@ export type UserRole = 'tutor' | 'host' | 'admin'
 export type RegistrationStatus = 'incomplete' | 'pending_review' | 'approved' | 'rejected'
 export type HostRegistrationStatus = RegistrationStatus | 'not_started'
 export type VetRegistrationStatus = HostRegistrationStatus
+export type WalkerRegistrationStatus = HostRegistrationStatus
 
 export interface User {
   id: string
@@ -18,6 +19,7 @@ export interface User {
   tutorRegistrationStatus?: RegistrationStatus
   hostRegistrationStatus?: HostRegistrationStatus
   vetRegistrationStatus?: VetRegistrationStatus
+  walkerRegistrationStatus?: WalkerRegistrationStatus
   rating?: number
   reviewsCount?: number
   joinedDate: string
@@ -230,5 +232,23 @@ export interface VeterinarianListing {
   offersEmergency: boolean
   offers24h: boolean
   homeVisits: boolean
+  listingStatus: 'active' | 'paused'
+}
+
+export interface DogWalkerListing {
+  userId: string
+  displayName: string
+  phone: string
+  whatsapp: string
+  city: string
+  state: string
+  neighborhood: string
+  bio: string
+  acceptedSizes: PetSize[]
+  maxDogs: number
+  durationMinutes: number
+  availableWeekdays: boolean
+  availableWeekends: boolean
+  offersPickup: boolean
   listingStatus: 'active' | 'paused'
 }
