@@ -7,6 +7,7 @@ import { useToast } from '@/hooks/use-toast'
 import { describeWalkerAvailability } from '@/lib/dogWalker'
 import { canOperateAsWalker } from '@/lib/registrationAccess'
 import { WalkerAvailabilityPanel } from '@/components/dogWalker/WalkerAvailabilityPanel'
+import { WalkerIncomingRequests } from '@/components/dogWalker/WalkerIncomingRequests'
 import { loadOwnDogWalkerListing, updateOwnDogWalkerListing } from '@/services/dogWalkers'
 import { upsertOwnWalkerPresence } from '@/services/dogWalkerPresence'
 import type { DogWalkerListing } from '@/types'
@@ -16,6 +17,7 @@ export default function WalkerDashboardPage() {
   const { toast } = useToast()
   const [listing, setListing] = useState<DogWalkerListing | null>(null)
   const [loading, setLoading] = useState(true)
+  const [liveWalk, setLiveWalk] = useState(false)
 
   useEffect(() => {
     if (!canOperateAsWalker(currentUser)) return
@@ -77,7 +79,14 @@ export default function WalkerDashboardPage() {
       </p>
       {loading ? <p className="text-[#66547A]">Carregando...</p> : null}
       {listing ? (
-        <WalkerAvailabilityPanel userId={currentUser.id} listingActive={listing.listingStatus === 'active'} />
+        <WalkerIncomingRequests walkerId={currentUser.id} onLiveWalkChange={setLiveWalk} />
+      ) : null}
+      {listing ? (
+        <WalkerAvailabilityPanel
+          userId={currentUser.id}
+          listingActive={listing.listingStatus === 'active'}
+          liveWalk={liveWalk}
+        />
       ) : null}
       {listing ? (
         <div className="space-y-3 rounded-3xl border border-[#E3D6EC] bg-white p-6">

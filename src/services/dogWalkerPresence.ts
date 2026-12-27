@@ -39,6 +39,10 @@ export async function listAvailableWalkerPresence() {
 }
 
 export async function loadOwnWalkerPresence(userId: string) {
+  return loadWalkerPresenceById(userId)
+}
+
+export async function loadWalkerPresenceById(userId: string) {
   const { data, error } = await requireSupabase()
     .from('dog_walker_presence')
     .select('user_id, latitude, longitude, is_available, updated_at')
@@ -61,10 +65,18 @@ export async function upsertOwnWalkerPresence(
   if (error) throw new Error(error.message)
 }
 
-export function subscribeWalkerPresence(onChange: () => void) {
+export async function updateOwnWalkerWalkPresence(latitude: number, longitude: number) {
+  const { error } = await requireSupabase().rpc('update_own_walker_walk_presence', {
+    p_latitude: roundApproximateCoordinate(latitude),
+    p_longitude: roundApproximateCoordinate(longitude),
+  })
+  if (error) throw new Error(error.message)
+}
+
+export function subscribeWalkerPresence(onChange: () => void, channelName = 'dog-walker-presence') {
   const client = requireSupabase()
   const channel = client
-    .channel('dog-walker-presence')
+    .channel(channelName)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'dog_walker_presence' }, () => {
       onChange()
     })

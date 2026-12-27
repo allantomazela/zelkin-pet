@@ -60,7 +60,7 @@ export default function BecomeDogWalkerPage() {
           <li>Entre na conta e conclua o cadastro de identidade, com documentos e aprovação.</li>
           <li>Informe contato, região de atendimento, portes, disponibilidade e como o passeio acontece.</li>
           <li>O sistema confere identidade, documentos e dados do passeio. Sem inconsistência, o perfil entra no diretório.</li>
-          <li>Tutores acionam você por telefone ou WhatsApp quando precisarem do passeio.</li>
+          <li>Tutores pedem o passeio pela plataforma. Você aceita ou recusa e, depois do aceite, o tutor acompanha sua posição aproximada.</li>
         </ol>
       </section>
 
@@ -106,7 +106,7 @@ const WALKER_FAQ = [
   {
     question: 'Preciso pagar para me cadastrar?',
     answer:
-      'Não. O cadastro é gratuito e não há mensalidade nem comissão nesta etapa. O contato com o tutor acontece direto pelo telefone ou WhatsApp.',
+      'Não. O cadastro é gratuito e não há mensalidade nem comissão nesta etapa. O pedido chega pela plataforma; o telefone do tutor aparece depois do aceite.',
   },
   {
     question: 'Como o cadastro é validado?',
@@ -115,6 +115,7 @@ const WALKER_FAQ = [
   },
   {
     question: 'Como serei acionado?',
-    answer: 'Seu telefone e WhatsApp ficam visíveis no diretório para o tutor combinar o passeio.',
+    answer:
+      'O tutor pede o passeio pela plataforma. Você aceita ou recusa na sua área. Depois do aceite, o tutor acompanha o status e a posição aproximada até a conclusão.',
   },
 ]

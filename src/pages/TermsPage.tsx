@@ -27,9 +27,11 @@ export default function TermsPage() {
       <p className="text-[#66547A] leading-relaxed">
         Dog walkers só podem se cadastrar depois que a identidade estiver totalmente aprovada. O
         sistema confere os dados do serviço e publica o perfil quando não houver inconsistência. O
-        cadastro é gratuito e o contato com o tutor acontece direto pelo telefone ou WhatsApp informado.
-        O dog walker pode ficar disponível no mapa com posição aproximada e deve encerrar o
-        compartilhamento quando não estiver atendendo.
+        cadastro é gratuito. O tutor pode pedir o passeio pela plataforma; o dog walker aceita ou
+        recusa o chamado. Depois do aceite, o tutor acompanha o status e a posição aproximada do
+        dog walker até a conclusão. O contato complementar pode seguir pelo telefone ou WhatsApp
+        informado. O dog walker pode ficar disponível no mapa com posição aproximada e deve
+        encerrar o compartilhamento quando não estiver atendendo.
       </p>
       <p className="text-[#66547A] leading-relaxed">
         Conteúdos falsos, ofensivos ou que coloquem pessoas ou animais em risco podem ser removidos,

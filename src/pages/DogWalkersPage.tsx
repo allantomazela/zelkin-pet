@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button'
 import { PageMeta } from '@/components/seo/PageMeta'
 import { DogWalkerCard } from '@/components/dogWalker/DogWalkerCard'
 import { DogWalkerNearbyMap } from '@/components/dogWalker/DogWalkerNearbyMap'
+import { WalkRequestPanel } from '@/components/dogWalker/WalkRequestPanel'
+import { WalkerMapSelectionCard } from '@/components/dogWalker/WalkerMapSelectionCard'
 import { PAGE_META } from '@/lib/pageMeta'
 import { formatDistanceKm } from '@/lib/dogWalkerPresence'
 import { useNearbyDogWalkers } from '@/hooks/useNearbyDogWalkers'
@@ -49,6 +51,8 @@ export default function DogWalkersPage() {
     [filtered],
   )
 
+  const selectedWalker = filtered.find((item) => item.userId === selectedId) ?? null
+
   const handleSelect = useCallback((userId: string) => {
     setSelectedId(userId)
     document.getElementById(`walker-${userId}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -58,10 +62,10 @@ export default function DogWalkersPage() {
     <div className="mx-auto max-w-[1200px] px-4 py-10 sm:py-16">
       <PageMeta title={PAGE_META.dogWalkers.title} description={PAGE_META.dogWalkers.description} />
       <div className="mb-8 space-y-3">
-        <h1 className="text-3xl text-[#35124A]">Dog walkers parceiros</h1>
+        <h1 className="text-3xl text-[#35124A]">Dog walkers perto de você</h1>
         <p className="max-w-2xl leading-relaxed text-[#66547A]">
-          O mapa abre com a sua localização. A posição dos dog walkers é aproximada e só aparece
-          enquanto eles estiverem online.
+          O mapa mostra você e os dog walkers disponíveis. Peça o passeio pela plataforma; o parceiro
+          aceita ou recusa na hora. Depois do aceite, você acompanha a posição aproximada até o fim.
         </p>
         <Link to="/seja-dog-walker" className="inline-flex text-sm font-semibold text-[#5E2B7E]">
           Tenho cadastro aprovado e quero oferecer passeios
@@ -87,11 +91,7 @@ export default function DogWalkersPage() {
 
       <div className="mb-6 flex flex-col gap-3 sm:flex-row">
         <label className="flex items-center gap-2 text-sm text-[#35124A]">
-          <input
-            type="checkbox"
-            checked={onlyPickup}
-            onChange={(event) => setOnlyPickup(event.target.checked)}
-          />
+          <input type="checkbox" checked={onlyPickup} onChange={(event) => setOnlyPickup(event.target.checked)} />
           Só quem busca em casa
         </label>
         <label className="flex items-center gap-2 text-sm text-[#35124A]">
@@ -106,20 +106,32 @@ export default function DogWalkersPage() {
       </div>
 
       {locationError ? <p className="mb-4 text-sm font-semibold text-[#B3261E]">{locationError}</p> : null}
-      <div className="mb-8">
-        <DogWalkerNearbyMap
-          tutorLocation={tutorLocation}
-          markers={markers}
-          selectedId={selectedId}
-          onSelect={handleSelect}
-        />
-        <p className="mt-2 text-xs text-[#66547A]">
-          {locating
-            ? 'Localizando sua posição no mapa...'
-            : markers.length === 0
-              ? 'Nenhum dog walker disponível no mapa agora. Os perfis publicados continuam na lista.'
-              : `${markers.length} ${markers.length === 1 ? 'dog walker disponível' : 'dog walkers disponíveis'} no mapa.`}
-        </p>
+      <div className="mb-6 grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.8fr)]">
+        <div>
+          <DogWalkerNearbyMap
+            tutorLocation={tutorLocation}
+            markers={markers}
+            selectedId={selectedId}
+            onSelect={handleSelect}
+          />
+          <p className="mt-2 text-xs text-[#66547A]">
+            {locating
+              ? 'Localizando sua posição no mapa...'
+              : markers.length === 0
+                ? 'Nenhum dog walker disponível no mapa agora. Os perfis publicados continuam na lista.'
+                : `${markers.length} ${markers.length === 1 ? 'dog walker disponível' : 'dog walkers disponíveis'} no mapa.`}
+          </p>
+        </div>
+        <div className="space-y-4">
+          <WalkRequestPanel tutorLocation={tutorLocation} selectedWalker={selectedWalker} />
+          {selectedWalker ? (
+            <WalkerMapSelectionCard walker={selectedWalker} />
+          ) : (
+            <p className="rounded-[24px] border border-dashed border-[#E3D6EC] bg-white p-4 text-sm text-[#66547A]">
+              Toque no ícone de um dog walker no mapa para ver o cartão e pedir o passeio.
+            </p>
+          )}
+        </div>
       </div>
 
       {loading ? <p className="text-[#66547A]">Carregando dog walkers...</p> : null}

@@ -65,7 +65,7 @@ export const PAGE_META = {
   dogWalkers: {
     title: 'Dog walkers parceiros — Zelkin Pet',
     description:
-      'Encontre dog walkers disponíveis perto de você no Zelkin Pet e combine o passeio do seu cão.',
+      'Veja dog walkers disponíveis no mapa, peça o passeio e acompanhe o parceiro até a conclusão.',
   },
   listingFallback: {
     title: 'Anúncio — Zelkin Pet',

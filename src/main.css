@@ -23,6 +23,43 @@
   font-family: inherit;
 }
 
+.zelkin-map-icon {
+  background: transparent;
+  border: 0;
+}
+
+.zelkin-map-pin {
+  display: flex;
+  height: 42px;
+  width: 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  box-shadow: 0 10px 20px rgba(53, 18, 74, 0.18);
+}
+
+.zelkin-map-pin svg {
+  height: 22px;
+  width: 22px;
+}
+
+.zelkin-map-pin-tutor {
+  background: #35124a;
+  border: 3px solid #fff;
+}
+
+.zelkin-map-pin-walker {
+  background: #ff6f59;
+  border: 3px solid #fff;
+}
+
+.zelkin-map-pin-walker.is-selected {
+  height: 48px;
+  width: 48px;
+  background: #35124a;
+  box-shadow: 0 0 0 6px rgba(255, 111, 89, 0.28);
+}
+
 @layer base {
   * {
     font-family:

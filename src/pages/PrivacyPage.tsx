@@ -31,7 +31,11 @@ export default function PrivacyPage() {
         O dog walker pode autorizar o compartilhamento da localização enquanto estiver disponível no
         mapa. Nesse caso, guardamos só uma posição aproximada e recente, visível para quem busca
         profissionais próximos. Ao sair do mapa, a disponibilidade deixa de ser pública. A posição
-        exata da casa não é publicada no diretório.
+        exata da casa não é publicada no diretório. No pedido de passeio, a plataforma usa a posição
+        aproximada do tutor para oferecer o chamado ao parceiro, que pode aceitar ou recusar. Depois
+        do aceite, o tutor daquele pedido acompanha a posição aproximada do dog walker até o passeio
+        ser concluído. Essa posição deixa de ser pública no mapa e fica visível só para as duas
+        partes do passeio.
       </p>
       <p className="text-[#66547A] leading-relaxed">
         {SITE_CONTACT.email ? (
