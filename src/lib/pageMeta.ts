@@ -55,7 +55,7 @@ export const PAGE_META = {
   veterinarians: {
     title: 'Veterinários parceiros — Zelkin Pet',
     description:
-      'Encontre veterinários verificados no Zelkin Pet e acione o profissional quando necessário.',
+      'Encontre veterinários verificados perto de você no Zelkin Pet e acione o profissional quando necessário.',
   },
   becomeDogWalker: {
     title: 'Seja um dog walker — Zelkin Pet',
