@@ -13,6 +13,14 @@ export default function TermsPage() {
         ou mais, documentos verdadeiros e aceite destes termos e da política de privacidade.
       </p>
       <p className="text-[#66547A] leading-relaxed">
+        Ao cadastrar um pet, o tutor informa idade, rotina, saúde e a carteirinha de vacinação, seja
+        preenchendo os dados no sistema, enviando a foto da carteirinha física, ou fazendo as duas
+        coisas. Esses dados são usados para a segurança da estadia e do passeio. O tutor declara que
+        as informações são verdadeiras e assume a responsabilidade por elas, inclusive sob as leis
+        aplicáveis. Informação falsa pode impedir reservas e levar à suspensão da conta. A Zelkin Pet
+        não substitui o veterinário e não confere o carimbo da carteirinha.
+      </p>
+      <p className="text-[#66547A] leading-relaxed">
         As reservas dependem da disponibilidade do anúncio e, quando o anfitrião exigir, da aprovação
         da solicitação. Publicar anúncio é grátis e não há mensalidade. A Zelkin Pet só recebe
         quando a reserva é paga: retém 12% do valor da estadia e repassa o restante ao anfitrião.

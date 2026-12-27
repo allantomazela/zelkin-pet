@@ -76,6 +76,7 @@ export default function App() {
                 <Route element={<RequireCompleteProfile />}>
                   <Route path="/pets" element={<PetsList />} />
                   <Route path="/pets/novo" element={<NewPetForm />} />
+                  <Route path="/pets/:id/editar" element={<NewPetForm />} />
                   <Route path="/pets/:id" element={<PetDetails />} />
                   <Route path="/checkout/:id" element={<Checkout />} />
                   <Route path="/host" element={<HostDashboard />} />

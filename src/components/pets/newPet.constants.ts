@@ -14,7 +14,8 @@ export const BEHAVIOR_PRESETS = [
 
 export const NEW_PET_STEP_TITLES = [
   '1. Identificação',
-  '2. Saúde & Vacinas',
+  '2. Saúde e carteirinha',
   '3. Comportamento',
   '4. Emergência',
+  '5. Responsabilidade',
 ]

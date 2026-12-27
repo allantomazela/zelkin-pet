@@ -42,6 +42,22 @@ export const PAGE_META = {
     title: 'Meu perfil — Zelkin Pet',
     description: 'Atualize foto, dados públicos e os requisitos de cadastro da sua conta Zelkin Pet.',
   },
+  pets: {
+    title: 'Meus pets — Zelkin Pet',
+    description: 'Cadastre a ficha, a idade e a carteirinha de vacinação dos seus pets.',
+  },
+  newPet: {
+    title: 'Cadastrar pet — Zelkin Pet',
+    description: 'Preencha idade, saúde, carteirinha e declaração de responsabilidade do pet.',
+  },
+  editPet: {
+    title: 'Editar pet — Zelkin Pet',
+    description: 'Atualize a ficha, a carteirinha e a declaração de responsabilidade do pet.',
+  },
+  petDetails: {
+    title: 'Ficha do pet — Zelkin Pet',
+    description: 'Veja idade, saúde, carteirinha de vacinação e cuidados do pet.',
+  },
   becomeHost: {
     title: 'Seja um anfitrião — Zelkin Pet',
     description:

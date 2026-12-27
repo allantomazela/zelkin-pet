@@ -66,7 +66,7 @@ export async function loadAppData(userId?: string): Promise<AppDataSnapshot> {
   }
 
   const [petsRes, bookingsRes] = await Promise.all([
-    client.from('pets').select('*'),
+    client.from('pets').select('*, pet_vaccinations(*)'),
     client.from('bookings').select('*'),
   ])
   throwIfError(petsRes.error)

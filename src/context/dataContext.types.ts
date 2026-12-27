@@ -39,7 +39,7 @@ export interface DataContextType {
   signOut: () => Promise<void>
   refreshUser: () => Promise<void>
   addPet: (pet: Omit<Pet, 'id' | 'ownerId'>) => Promise<void>
-  updatePet: (id: string, pet: Partial<Pet>) => void
+  updatePet: (id: string, pet: Partial<Pet>) => Promise<void>
   deletePet: (id: string) => void
   createBooking: (booking: Omit<Booking, 'id' | 'createdAt'>) => Promise<Booking>
   approveBooking: (bookingId: string) => void

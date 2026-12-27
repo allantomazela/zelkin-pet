@@ -1,4 +1,5 @@
 import { requireSupabase } from '@/lib/requireSupabase'
+import { toPetRow, toVaccinationRows } from '@/services/petPayload'
 import type {
   Booking,
   DailyLogEntry,
@@ -9,37 +10,40 @@ import type {
 } from '@/types'
 
 export async function insertPet(ownerId: string, pet: Omit<Pet, 'id' | 'ownerId'>) {
-  const { error } = await requireSupabase().from('pets').insert({
-    owner_id: ownerId,
-    name: pet.name,
-    species: pet.species,
-    breed: pet.breed,
-    size: pet.size,
-    age: pet.age,
-    gender: pet.gender,
-    is_neutered: pet.isNeutered,
-    is_vaccinated: pet.isVaccinated,
-    vaccine_card_url: pet.vaccineCardUrl ?? null,
-    vet_clinic: pet.vetClinic,
-    behavior_tags: pet.behaviorTags,
-    energy_level: pet.energyLevel,
-    special_needs: pet.specialNeeds ?? null,
-    fears_and_triggers: pet.fearsAndTriggers ?? null,
-    emergency_contact_name: pet.emergencyContact.name,
-    emergency_contact_phone: pet.emergencyContact.phone,
-    emergency_contact_relationship: pet.emergencyContact.relationship,
-    photo_url: pet.photo,
-  })
+  const client = requireSupabase()
+  const { data, error } = await client
+    .from('pets')
+    .insert({ owner_id: ownerId, ...toPetRow(pet) })
+    .select('id')
+    .single()
   if (error) throw new Error(error.message)
+
+  if (pet.vaccinations.length > 0) {
+    const { error: vaccineError } = await client
+      .from('pet_vaccinations')
+      .insert(toVaccinationRows(String(data.id), pet.vaccinations))
+    if (vaccineError) throw new Error(vaccineError.message)
+  }
 }
 
 export async function patchPet(id: string, pet: Partial<Pet>) {
-  const payload: Record<string, unknown> = {}
-  if (pet.name !== undefined) payload.name = pet.name
-  if (pet.photo !== undefined) payload.photo_url = pet.photo
-  if (pet.specialNeeds !== undefined) payload.special_needs = pet.specialNeeds
-  const { error } = await requireSupabase().from('pets').update(payload).eq('id', id)
-  if (error) throw new Error(error.message)
+  const client = requireSupabase()
+  const payload = toPetRow(pet)
+  if (Object.keys(payload).length > 0) {
+    const { error } = await client.from('pets').update(payload).eq('id', id)
+    if (error) throw new Error(error.message)
+  }
+
+  if (pet.vaccinations) {
+    const { error: deleteError } = await client.from('pet_vaccinations').delete().eq('pet_id', id)
+    if (deleteError) throw new Error(deleteError.message)
+    if (pet.vaccinations.length > 0) {
+      const { error: vaccineError } = await client
+        .from('pet_vaccinations')
+        .insert(toVaccinationRows(id, pet.vaccinations))
+      if (vaccineError) throw new Error(vaccineError.message)
+    }
+  }
 }
 
 export async function removePet(id: string) {

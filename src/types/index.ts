@@ -38,6 +38,15 @@ export type PetSpecies =
 export type PetSize = 'Pequeno' | 'Médio' | 'Grande'
 export type EnergyLevel = 'Baixo' | 'Médio' | 'Alto'
 
+export interface PetVaccination {
+  id: string
+  vaccineName: string
+  appliedOn: string
+  nextDueOn?: string
+  batchCode: string
+  veterinarianName: string
+}
+
 export interface Pet {
   id: string
   ownerId: string
@@ -46,10 +55,17 @@ export interface Pet {
   breed: string
   size: PetSize
   age: string
+  birthDate?: string
+  weightKg?: number
+  color?: string
+  microchip?: string
   gender: 'Macho' | 'Fêmea'
   isNeutered: boolean
   isVaccinated: boolean
   vaccineCardUrl?: string
+  vaccinations: PetVaccination[]
+  healthDeclaredAt?: string
+  healthDeclarationVersion?: string
   vetClinic: string
   behaviorTags: string[] // ex: "Amigável com cães", "Bom com gatos", "Adora crianças"
   energyLevel: EnergyLevel

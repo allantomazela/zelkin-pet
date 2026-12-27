@@ -152,12 +152,19 @@ export function DataProvider({ children }: { children: ReactNode }) {
         await supabase?.auth.signOut()
       },
       refreshUser: () => refresh(sessionUserId),
-      addPet: (pet) =>
-        run(() => insertPet(currentUser.id, pet), {
+      addPet: async (pet) => {
+        await insertPet(currentUser.id, pet)
+        await refresh(sessionUserId)
+        toast({
           title: 'Pet cadastrado com sucesso!',
           description: `${pet.name} já pode ser selecionado nas suas reservas.`,
-        }),
-      updatePet: (id, pet) => run(() => patchPet(id, pet), { title: 'Perfil atualizado!' }),
+        })
+      },
+      updatePet: async (id, pet) => {
+        await patchPet(id, pet)
+        await refresh(sessionUserId)
+        toast({ title: 'Perfil atualizado!' })
+      },
       deletePet: (id) => run(() => removePet(id), { title: 'Pet removido' }),
       createBooking: async (bookingData) => {
         const id = await insertBooking(bookingData)
@@ -225,6 +232,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       refresh,
       searchFilters,
       sessionUserId,
+      toast,
       users,
     ],
   )
