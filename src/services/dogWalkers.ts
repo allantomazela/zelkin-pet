@@ -19,6 +19,8 @@ export interface DogWalkerListingRow {
   available_weekends: boolean
   offers_pickup: boolean
   listing_status: 'active' | 'paused'
+  rating?: number | string | null
+  reviews_count?: number | null
 }
 
 export interface WalkerRegistrationInput {
@@ -59,6 +61,8 @@ export function mapDogWalkerListing(row: DogWalkerListingRow): DogWalkerListing 
     availableWeekends: row.available_weekends,
     offersPickup: row.offers_pickup,
     listingStatus: row.listing_status,
+    rating: row.rating == null ? 0 : Number(row.rating),
+    reviewsCount: row.reviews_count ?? 0,
   }
 }
 

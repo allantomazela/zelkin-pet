@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { formatBrazilPhone } from '@/lib/brazilPhone'
 import { describeWalkerAvailability, getDogWalkerPhoneHref, getDogWalkerWhatsAppHref } from '@/lib/dogWalker'
+import { WalkerRatingBadge } from '@/components/dogWalker/WalkerRatingBadge'
 import type { DogWalkerListing } from '@/types'
 
 interface DogWalkerCardProps {
@@ -20,6 +21,7 @@ export function DogWalkerCard({ walker }: DogWalkerCardProps) {
         <div>
           <h2 className="text-lg font-bold text-[#35124A]">{walker.displayName}</h2>
           <p className="text-sm text-[#66547A]">Dog walker verificado</p>
+          <WalkerRatingBadge walker={walker} />
         </div>
         <Footprints className="h-5 w-5 shrink-0 text-[#FF6F59]" />
       </div>

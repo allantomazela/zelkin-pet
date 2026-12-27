@@ -267,4 +267,6 @@ export interface DogWalkerListing {
   availableWeekends: boolean
   offersPickup: boolean
   listingStatus: 'active' | 'paused'
+  rating: number
+  reviewsCount: number
 }

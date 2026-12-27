@@ -6,6 +6,7 @@ import {
   WALKER_PRESENCE_REFRESH_MS,
   type GeoPoint,
 } from '@/lib/dogWalkerPresence'
+import { sortWalkersForSearch } from '@/lib/dogWalkerReputation'
 import { listPublicDogWalkers } from '@/services/dogWalkers'
 import {
   listAvailableWalkerPresence,
@@ -90,26 +91,18 @@ export function useNearbyDogWalkers() {
 
   const nearbyWalkers = useMemo(() => {
     const presenceById = new Map(presence.map((item) => [item.userId, item]))
-    return walkers
-      .map((walker) => {
-        const live = presenceById.get(walker.userId)
-        const point = live ? { latitude: live.latitude, longitude: live.longitude } : null
-        return {
-          ...walker,
-          isLive: Boolean(live),
-          latitude: live?.latitude,
-          longitude: live?.longitude,
-          distanceKm: tutorLocation && point ? distanceKm(tutorLocation, point) : undefined,
-        }
-      })
-      .sort((left, right) => {
-        if (left.distanceKm == null && right.distanceKm == null) {
-          return left.displayName.localeCompare(right.displayName, 'pt-BR')
-        }
-        if (left.distanceKm == null) return 1
-        if (right.distanceKm == null) return -1
-        return left.distanceKm - right.distanceKm
-      })
+    const mapped = walkers.map((walker) => {
+      const live = presenceById.get(walker.userId)
+      const point = live ? { latitude: live.latitude, longitude: live.longitude } : null
+      return {
+        ...walker,
+        isLive: Boolean(live),
+        latitude: live?.latitude,
+        longitude: live?.longitude,
+        distanceKm: tutorLocation && point ? distanceKm(tutorLocation, point) : undefined,
+      }
+    })
+    return sortWalkersForSearch(mapped)
   }, [presence, tutorLocation, walkers])
 
   return {

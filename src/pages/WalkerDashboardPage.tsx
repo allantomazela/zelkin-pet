@@ -5,6 +5,7 @@ import { PageMeta } from '@/components/seo/PageMeta'
 import { useData } from '@/context/DataContext'
 import { useToast } from '@/hooks/use-toast'
 import { describeWalkerAvailability } from '@/lib/dogWalker'
+import { WalkerRatingBadge } from '@/components/dogWalker/WalkerRatingBadge'
 import { canOperateAsWalker } from '@/lib/registrationAccess'
 import { WalkerAvailabilityPanel } from '@/components/dogWalker/WalkerAvailabilityPanel'
 import { WalkerIncomingRequests } from '@/components/dogWalker/WalkerIncomingRequests'
@@ -91,6 +92,7 @@ export default function WalkerDashboardPage() {
       {listing ? (
         <div className="space-y-3 rounded-3xl border border-[#E3D6EC] bg-white p-6">
           <p className="font-semibold text-[#35124A]">{listing.displayName}</p>
+          <WalkerRatingBadge walker={listing} />
           <p className="text-sm text-[#66547A]">
             {listing.city}/{listing.state} · {describeWalkerAvailability(listing.availableWeekdays, listing.availableWeekends)}
           </p>

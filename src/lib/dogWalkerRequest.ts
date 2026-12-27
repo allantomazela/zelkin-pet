@@ -1,6 +1,7 @@
 export const WALK_REQUEST_TIMEOUT_SECONDS = 45
 export const WALK_REQUEST_SYNC_MS = 5 * 1000
 export const WALK_COMPLETED_VISIBLE_MS = 2 * 60 * 60 * 1000
+export const WALK_EXPIRED_VISIBLE_MS = 30 * 60 * 1000
 
 export type DogWalkRequestStatus =
   | 'pending'

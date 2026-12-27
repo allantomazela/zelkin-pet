@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Footprints } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { formatDistanceKm } from '@/lib/dogWalkerPresence'
+import { WalkerRatingBadge } from '@/components/dogWalker/WalkerRatingBadge'
 import type { NearbyDogWalker } from '@/hooks/useNearbyDogWalkers'
 
 interface WalkerMapSelectionCardProps {
@@ -21,6 +22,7 @@ export function WalkerMapSelectionCard({ walker }: WalkerMapSelectionCardProps) 
             {walker.isLive ? 'Disponível agora' : 'Fora do mapa'}
             {walker.distanceKm != null ? ` · ${formatDistanceKm(walker.distanceKm)}` : ''}
           </p>
+          <WalkerRatingBadge walker={walker} />
         </div>
       </div>
       <p className="mb-4 text-sm text-[#66547A]">

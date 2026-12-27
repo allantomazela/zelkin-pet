@@ -10,21 +10,27 @@ import {
   getDogWalkerPhoneHref,
   getDogWalkerWhatsAppHref,
 } from '@/lib/dogWalker'
+import { WalkerReviewsList } from '@/components/dogWalker/WalkerReviewsList'
 import { findDogWalkerById } from '@/services/dogWalkers'
+import { listWalkerReviews, type DogWalkerReview } from '@/services/dogWalkerReviews'
 import type { DogWalkerListing } from '@/types'
 
 export default function DogWalkerDetailsPage() {
   const { id } = useParams<{ id: string }>()
   const [item, setItem] = useState<DogWalkerListing | null>(null)
+  const [reviews, setReviews] = useState<DogWalkerReview[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
   useEffect(() => {
     if (!id) return
     let cancelled = false
-    findDogWalkerById(id)
-      .then((row) => {
-        if (!cancelled) setItem(row)
+    Promise.all([findDogWalkerById(id), listWalkerReviews(id)])
+      .then(([row, reviewRows]) => {
+        if (!cancelled) {
+          setItem(row)
+          setReviews(reviewRows)
+        }
       })
       .catch((loadError: unknown) => {
         if (!cancelled) {
@@ -105,6 +111,7 @@ export default function DogWalkerDetailsPage() {
           ) : null}
         </div>
       </div>
+      <WalkerReviewsList walker={item} reviews={reviews} />
     </div>
   )
 }

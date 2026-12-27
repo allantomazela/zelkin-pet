@@ -5,9 +5,11 @@ import { Button } from '@/components/ui/button'
 import { PageMeta } from '@/components/seo/PageMeta'
 import { DogWalkerCard } from '@/components/dogWalker/DogWalkerCard'
 import { DogWalkerNearbyMap } from '@/components/dogWalker/DogWalkerNearbyMap'
+import { DogWalkerTrendStrip } from '@/components/dogWalker/DogWalkerTrendStrip'
 import { WalkRequestPanel } from '@/components/dogWalker/WalkRequestPanel'
 import { WalkerMapSelectionCard } from '@/components/dogWalker/WalkerMapSelectionCard'
 import { PAGE_META } from '@/lib/pageMeta'
+import { pickTrendingWalkers } from '@/lib/dogWalkerReputation'
 import { formatDistanceKm } from '@/lib/dogWalkerPresence'
 import { useNearbyDogWalkers } from '@/hooks/useNearbyDogWalkers'
 
@@ -52,6 +54,16 @@ export default function DogWalkersPage() {
   )
 
   const selectedWalker = filtered.find((item) => item.userId === selectedId) ?? null
+  const trendingWalkers = useMemo(() => pickTrendingWalkers(filtered), [filtered])
+  const liveNearbyCount = useMemo(
+    () =>
+      filtered.filter((item) => {
+        if (!item.isLive) return false
+        if (tutorLocation && item.distanceKm != null) return item.distanceKm <= radiusKm
+        return true
+      }).length,
+    [filtered, radiusKm, tutorLocation],
+  )
 
   const handleSelect = useCallback((userId: string) => {
     setSelectedId(userId)
@@ -106,6 +118,7 @@ export default function DogWalkersPage() {
       </div>
 
       {locationError ? <p className="mb-4 text-sm font-semibold text-[#B3261E]">{locationError}</p> : null}
+      <DogWalkerTrendStrip walkers={trendingWalkers} onSelect={handleSelect} />
       <div className="mb-6 grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.8fr)]">
         <div>
           <DogWalkerNearbyMap
@@ -118,12 +131,16 @@ export default function DogWalkersPage() {
             {locating
               ? 'Localizando sua posição no mapa...'
               : markers.length === 0
-                ? 'Nenhum dog walker disponível no mapa agora. Os perfis publicados continuam na lista.'
+                ? 'Não há dog walker disponível na sua região ou localidade agora. Os perfis publicados continuam na lista.'
                 : `${markers.length} ${markers.length === 1 ? 'dog walker disponível' : 'dog walkers disponíveis'} no mapa.`}
           </p>
         </div>
         <div className="space-y-4">
-          <WalkRequestPanel tutorLocation={tutorLocation} selectedWalker={selectedWalker} />
+          <WalkRequestPanel
+            tutorLocation={tutorLocation}
+            selectedWalker={selectedWalker}
+            liveNearbyCount={liveNearbyCount}
+          />
           {selectedWalker ? (
             <WalkerMapSelectionCard walker={selectedWalker} />
           ) : (
