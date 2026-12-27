@@ -1,7 +1,6 @@
 export const WALK_REQUEST_TIMEOUT_SECONDS = 45
 export const WALK_REQUEST_SYNC_MS = 5 * 1000
 export const WALK_COMPLETED_VISIBLE_MS = 2 * 60 * 60 * 1000
-export const WALK_EXPIRED_VISIBLE_MS = 30 * 60 * 1000
 
 export type DogWalkRequestStatus =
   | 'pending'
@@ -57,4 +56,10 @@ export function describeWalkRequestStatus(status: DogWalkRequestStatus) {
 
 export function remainingOfferSeconds(expiresAt: string, now = Date.now()) {
   return Math.max(0, Math.ceil((new Date(expiresAt).getTime() - now) / 1000))
+}
+
+export function remainingSearchSeconds(createdAt: string, expiresAt: string, now = Date.now()) {
+  const searchDeadline = new Date(createdAt).getTime() + WALK_REQUEST_TIMEOUT_SECONDS * 1000
+  const offerDeadline = new Date(expiresAt).getTime()
+  return Math.max(0, Math.ceil((Math.min(searchDeadline, offerDeadline) - now) / 1000))
 }

@@ -3,7 +3,6 @@ import {
   LIVE_WALK_STATUSES,
   OPEN_WALK_STATUSES,
   WALK_COMPLETED_VISIBLE_MS,
-  WALK_EXPIRED_VISIBLE_MS,
   WALK_CONTACT_STATUSES,
   type DogWalkRequestStatus,
 } from '@/lib/dogWalkerRequest'
@@ -113,6 +112,16 @@ export async function advanceDogWalkRequest(requestId: string, status: DogWalkRe
   if (error) throw new Error(error.message)
 }
 
+export async function loadDogWalkRequest(requestId: string) {
+  const { data, error } = await requireSupabase()
+    .from('dog_walker_requests')
+    .select(REQUEST_SELECT)
+    .eq('id', requestId)
+    .maybeSingle()
+  if (error) throw new Error(error.message)
+  return data ? mapRequest(data as DogWalkRequestRow) : null
+}
+
 export async function loadOpenTutorWalkRequest(tutorId: string) {
   const { data, error } = await requireSupabase()
     .from('dog_walker_requests')
@@ -145,24 +154,7 @@ export async function loadTutorWalkSession(tutorId: string) {
     if (ageMs <= WALK_COMPLETED_VISIBLE_MS) return completed
   }
 
-  return loadRecentUnavailableWalk(tutorId)
-}
-
-async function loadRecentUnavailableWalk(tutorId: string) {
-  const { data, error } = await requireSupabase()
-    .from('dog_walker_requests')
-    .select(REQUEST_SELECT)
-    .eq('tutor_id', tutorId)
-    .in('status', ['expired', 'declined'])
-    .order('updated_at', { ascending: false })
-    .limit(1)
-    .maybeSingle()
-  if (error) throw new Error(error.message)
-  if (!data) return null
-
-  const expired = mapRequest(data as DogWalkRequestRow)
-  const expiredAgeMs = Date.now() - new Date(expired.updatedAt).getTime()
-  return expiredAgeMs <= WALK_EXPIRED_VISIBLE_MS ? expired : null
+  return null
 }
 
 export async function listPendingWalkerRequests(walkerId: string) {

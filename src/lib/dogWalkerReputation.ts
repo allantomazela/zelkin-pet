@@ -2,7 +2,6 @@ import type { NearbyDogWalker } from '@/hooks/useNearbyDogWalkers'
 import type { DogWalkerListing } from '@/types'
 
 export const WALKER_TREND_LIMIT = 5
-export const WALK_EXPIRED_VISIBLE_MS = 30 * 60 * 1000
 
 export function hasWalkerReputation(walker: Pick<DogWalkerListing, 'reviewsCount'>) {
   return walker.reviewsCount > 0

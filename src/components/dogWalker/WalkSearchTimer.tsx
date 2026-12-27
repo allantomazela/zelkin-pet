@@ -21,13 +21,13 @@ export function WalkSearchTimer({
       </p>
       <div className="rounded-2xl bg-[#FAF5FC] px-4 py-3 text-center">
         <p className="text-[11px] font-semibold uppercase tracking-wider text-[#66547A]">
-          Tempo para o parceiro aceitar
+          Tempo restante da busca
         </p>
         <p className="mt-1 text-3xl font-extrabold tabular-nums text-[#35124A]">
           {formatOfferClock(secondsLeft)}
         </p>
         <p className="mt-1 text-xs text-[#66547A]">
-          Busca em andamento há {formatOfferClock(elapsedSeconds)}
+          Busca em andamento há {formatOfferClock(elapsedSeconds)}. Se ninguém aceitar, o pedido volta ao início.
         </p>
       </div>
     </div>

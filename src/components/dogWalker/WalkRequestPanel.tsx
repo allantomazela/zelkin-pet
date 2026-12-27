@@ -1,22 +1,20 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { WalkReviewForm } from '@/components/dogWalker/WalkReviewForm'
 import { WalkSearchTimer } from '@/components/dogWalker/WalkSearchTimer'
 import { WalkTrackingPanel } from '@/components/dogWalker/WalkTrackingPanel'
-import { WalkUnavailableNotice } from '@/components/dogWalker/WalkUnavailableNotice'
 import { useData } from '@/context/DataContext'
 import { useToast } from '@/hooks/use-toast'
+import { useTutorWalkSession } from '@/hooks/useTutorWalkSession'
 import { needsTutorRegistration } from '@/lib/registrationAccess'
-import { isLiveWalkStatus, remainingOfferSeconds, WALK_REQUEST_SYNC_MS } from '@/lib/dogWalkerRequest'
+import { isLiveWalkStatus } from '@/lib/dogWalkerRequest'
 import type { GeoPoint } from '@/lib/dogWalkerPresence'
 import {
   cancelDogWalkRequest,
+  loadDogWalkRequest,
   loadTutorWalkSession,
   requestDogWalk,
-  subscribeDogWalkRequests,
-  syncDogWalkRequest,
-  type DogWalkRequest,
 } from '@/services/dogWalkerRequests'
 import { findReviewForWalkRequest, submitDogWalkerReview } from '@/services/dogWalkerReviews'
 import type { NearbyDogWalker } from '@/hooks/useNearbyDogWalkers'
@@ -40,63 +38,25 @@ export function WalkRequestPanel({
     [currentUser.id, pets],
   )
   const [petId, setPetId] = useState('')
-  const [request, setRequest] = useState<DogWalkRequest | null>(null)
-  const [dismissedId, setDismissedId] = useState('')
   const [busy, setBusy] = useState(false)
-  const [secondsLeft, setSecondsLeft] = useState(0)
-  const [elapsedSeconds, setElapsedSeconds] = useState(0)
   const [reviewed, setReviewed] = useState(false)
+
+  const handleSearchEnded = useCallback(() => {
+    toast({
+      title: 'Não encontramos dog walker disponível',
+      description: 'A busca terminou sem parceiro nesta região. Você já pode pedir de novo.',
+    })
+  }, [toast])
+
+  const { request, setRequest, dismissRequest, secondsLeft, elapsedSeconds } = useTutorWalkSession({
+    tutorId: currentUser.id,
+    enabled: isAuthenticated,
+    onSearchEnded: handleSearchEnded,
+  })
 
   useEffect(() => {
     if (!petId && dogs[0]) setPetId(dogs[0].id)
   }, [dogs, petId])
-
-  useEffect(() => {
-    if (!isAuthenticated) return
-    let cancelled = false
-
-    const reload = async () => {
-      const open = await loadTutorWalkSession(currentUser.id)
-      if (open?.status === 'pending') await syncDogWalkRequest(open.id)
-      const next = await loadTutorWalkSession(currentUser.id)
-      if (cancelled) return
-      if (next && next.id === dismissedId && next.status !== 'pending') {
-        setRequest(null)
-        return
-      }
-      setRequest(next)
-    }
-
-    void reload().catch(() => undefined)
-    const unsubscribe = subscribeDogWalkRequests(`tutor-walk-${currentUser.id}`, () => {
-      void reload().catch(() => undefined)
-    })
-    const timer = window.setInterval(() => {
-      void reload().catch(() => undefined)
-    }, WALK_REQUEST_SYNC_MS)
-
-    return () => {
-      cancelled = true
-      unsubscribe()
-      window.clearInterval(timer)
-    }
-  }, [currentUser.id, dismissedId, isAuthenticated])
-
-  useEffect(() => {
-    if (!request || request.status !== 'pending') return
-    const tick = () => {
-      setSecondsLeft(remainingOfferSeconds(request.expiresAt))
-      setElapsedSeconds(Math.max(0, Math.floor((Date.now() - new Date(request.createdAt).getTime()) / 1000)))
-    }
-    tick()
-    const timer = window.setInterval(tick, 1000)
-    return () => window.clearInterval(timer)
-  }, [request])
-
-  useEffect(() => {
-    if (!request || request.status !== 'pending' || secondsLeft > 0) return
-    void syncDogWalkRequest(request.id).catch(() => undefined)
-  }, [request, secondsLeft])
 
   useEffect(() => {
     if (!request || request.status !== 'completed') {
@@ -142,9 +102,14 @@ export function WalkRequestPanel({
 
     setBusy(true)
     try {
-      await requestDogWalk(petId, tutorLocation.latitude, tutorLocation.longitude, walkerId)
-      setDismissedId('')
-      setRequest(await loadTutorWalkSession(currentUser.id))
+      const requestId = await requestDogWalk(petId, tutorLocation.latitude, tutorLocation.longitude, walkerId)
+      const created = await loadDogWalkRequest(requestId)
+      if (!created || created.status !== 'pending') {
+        setRequest(await loadTutorWalkSession(currentUser.id))
+        handleSearchEnded()
+        return
+      }
+      setRequest(created)
       toast({ title: 'Pedido enviado', description: 'Estamos buscando um dog walker na sua região.' })
     } catch (error) {
       toast({
@@ -201,10 +166,7 @@ export function WalkRequestPanel({
           tutorLocation={tutorLocation}
           busy={busy}
           onCancel={() => void cancelRequest()}
-          onDismiss={() => {
-            setDismissedId(request.id)
-            setRequest(null)
-          }}
+          onDismiss={dismissRequest}
         />
         {request.status === 'completed' && !reviewed ? (
           <WalkReviewForm
@@ -235,17 +197,6 @@ export function WalkRequestPanel({
           Cancelar pedido
         </Button>
       </div>
-    )
-  }
-
-  if (request && (request.status === 'expired' || request.status === 'declined')) {
-    return (
-      <WalkUnavailableNotice
-        onRetry={() => {
-          setDismissedId(request.id)
-          setRequest(null)
-        }}
-      />
     )
   }
 
@@ -285,8 +236,7 @@ export function WalkRequestPanel({
         </p>
       ) : (
         <p className="text-xs text-[#66547A]">
-          Buscamos um parceiro próximo. Entre os que estão na mesma faixa de distância, vale a melhor
-          reputação.
+          Buscamos um parceiro próximo por até 45 segundos. Se ninguém aceitar, o pedido volta ao início.
         </p>
       )}
       <div className="flex flex-wrap gap-2">
