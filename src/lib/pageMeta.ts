@@ -42,10 +42,46 @@ export const PAGE_META = {
     title: 'Meu perfil — Zelkin Pet',
     description: 'Atualize foto, dados públicos e os requisitos de cadastro da sua conta Zelkin Pet.',
   },
+  pets: {
+    title: 'Meus pets — Zelkin Pet',
+    description: 'Cadastre a ficha, a idade e a carteirinha de vacinação dos seus pets.',
+  },
+  newPet: {
+    title: 'Cadastrar pet — Zelkin Pet',
+    description: 'Preencha idade, saúde, carteirinha e declaração de responsabilidade do pet.',
+  },
+  editPet: {
+    title: 'Editar pet — Zelkin Pet',
+    description: 'Atualize a ficha, a carteirinha e a declaração de responsabilidade do pet.',
+  },
+  petDetails: {
+    title: 'Ficha do pet — Zelkin Pet',
+    description: 'Veja idade, saúde, carteirinha de vacinação e cuidados do pet.',
+  },
   becomeHost: {
     title: 'Seja um anfitrião — Zelkin Pet',
     description:
       'Anuncie grátis hospedagem ou daycare no Zelkin Pet. A plataforma só retém 12% quando a reserva é paga.',
+  },
+  becomeVeterinarian: {
+    title: 'Seja um veterinário — Zelkin Pet',
+    description:
+      'Cadastre-se grátis como veterinário no Zelkin Pet para ser acionado quando um pet precisar de atendimento.',
+  },
+  veterinarians: {
+    title: 'Veterinários parceiros — Zelkin Pet',
+    description:
+      'Encontre veterinários verificados perto de você no Zelkin Pet e acione o profissional quando necessário.',
+  },
+  becomeDogWalker: {
+    title: 'Seja um dog walker — Zelkin Pet',
+    description:
+      'Com cadastro aprovado no Zelkin Pet, ofereça passeios para cães e apareça no diretório de dog walkers.',
+  },
+  dogWalkers: {
+    title: 'Dog walkers parceiros — Zelkin Pet',
+    description:
+      'Veja dog walkers disponíveis, a reputação dos destaques, peça o passeio e acompanhe até a conclusão.',
   },
   listingFallback: {
     title: 'Anúncio — Zelkin Pet',

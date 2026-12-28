@@ -1,6 +1,8 @@
 export type UserRole = 'tutor' | 'host' | 'admin'
 export type RegistrationStatus = 'incomplete' | 'pending_review' | 'approved' | 'rejected'
 export type HostRegistrationStatus = RegistrationStatus | 'not_started'
+export type VetRegistrationStatus = HostRegistrationStatus
+export type WalkerRegistrationStatus = HostRegistrationStatus
 
 export interface User {
   id: string
@@ -16,6 +18,8 @@ export interface User {
   isAdmin?: boolean
   tutorRegistrationStatus?: RegistrationStatus
   hostRegistrationStatus?: HostRegistrationStatus
+  vetRegistrationStatus?: VetRegistrationStatus
+  walkerRegistrationStatus?: WalkerRegistrationStatus
   rating?: number
   reviewsCount?: number
   joinedDate: string
@@ -34,6 +38,15 @@ export type PetSpecies =
 export type PetSize = 'Pequeno' | 'Médio' | 'Grande'
 export type EnergyLevel = 'Baixo' | 'Médio' | 'Alto'
 
+export interface PetVaccination {
+  id: string
+  vaccineName: string
+  appliedOn: string
+  nextDueOn?: string
+  batchCode: string
+  veterinarianName: string
+}
+
 export interface Pet {
   id: string
   ownerId: string
@@ -42,10 +55,17 @@ export interface Pet {
   breed: string
   size: PetSize
   age: string
+  birthDate?: string
+  weightKg?: number
+  color?: string
+  microchip?: string
   gender: 'Macho' | 'Fêmea'
   isNeutered: boolean
   isVaccinated: boolean
   vaccineCardUrl?: string
+  vaccinations: PetVaccination[]
+  healthDeclaredAt?: string
+  healthDeclarationVersion?: string
   vetClinic: string
   behaviorTags: string[] // ex: "Amigável com cães", "Bom com gatos", "Adora crianças"
   energyLevel: EnergyLevel
@@ -210,4 +230,43 @@ export interface DoubleBlindReview {
   }
   isRevealed: boolean // Revealed when both submit OR timer simulated
   revealedAt?: string
+}
+
+export interface VeterinarianListing {
+  userId: string
+  displayName: string
+  clinicName: string
+  crmvNumber: string
+  crmvState: string
+  phone: string
+  whatsapp: string
+  city: string
+  state: string
+  neighborhood: string
+  bio: string
+  acceptedSpecies: PetSpecies[]
+  offersEmergency: boolean
+  offers24h: boolean
+  homeVisits: boolean
+  listingStatus: 'active' | 'paused'
+}
+
+export interface DogWalkerListing {
+  userId: string
+  displayName: string
+  phone: string
+  whatsapp: string
+  city: string
+  state: string
+  neighborhood: string
+  bio: string
+  acceptedSizes: PetSize[]
+  maxDogs: number
+  durationMinutes: number
+  availableWeekdays: boolean
+  availableWeekends: boolean
+  offersPickup: boolean
+  listingStatus: 'active' | 'paused'
+  rating: number
+  reviewsCount: number
 }

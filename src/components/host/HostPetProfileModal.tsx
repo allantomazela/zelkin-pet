@@ -1,4 +1,5 @@
 import { Dog } from 'lucide-react'
+import { PetVaccineCardPanel } from '@/components/pets/PetVaccineCardPanel'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -8,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { formatPetAge } from '@/lib/petAge'
 import type { Pet } from '@/types'
 
 interface HostPetProfileModalProps {
@@ -19,33 +21,34 @@ interface HostPetProfileModalProps {
 export function HostPetProfileModal({ pet, open, onOpenChange }: HostPetProfileModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-xl rounded-3xl p-6 bg-white">
+      <DialogContent className="max-h-[90vh] max-w-xl overflow-y-auto rounded-3xl bg-white p-6">
         <DialogHeader>
-          <DialogTitle className="text-xl font-extrabold text-gray-900 flex items-center gap-2">
-            <Dog className="w-5 h-5 text-[#FF6F59]" />
-            Ficha Médica & Comportamental do Pet
+          <DialogTitle className="flex items-center gap-2 text-xl font-extrabold text-gray-900">
+            <Dog className="h-5 w-5 text-[#FF6F59]" />
+            Ficha médica e comportamental do pet
           </DialogTitle>
           <DialogDescription className="text-xs text-gray-500">
-            Analise cuidadosamente antes de aceitar a hospedagem.
+            Analise idade, saúde e carteirinha antes de aceitar a hospedagem.
           </DialogDescription>
         </DialogHeader>
 
-        {pet && (
+        {pet ? (
           <div className="space-y-4 pt-2">
-            <div className="flex items-center gap-4 bg-[#FAF5FC] p-4 rounded-2xl border border-gray-100">
+            <div className="flex items-center gap-4 rounded-2xl border border-gray-100 bg-[#FAF5FC] p-4">
               <img
                 src={pet.photo}
                 alt={pet.name}
-                className="w-16 h-16 rounded-2xl object-cover ring-2 ring-[#FF6F59]"
+                className="h-16 w-16 rounded-2xl object-cover ring-2 ring-[#FF6F59]"
               />
               <div>
-                <h3 className="font-extrabold text-lg text-gray-900">{pet.name}</h3>
+                <h3 className="text-lg font-extrabold text-gray-900">{pet.name}</h3>
                 <p className="text-xs text-gray-500">
-                  {pet.breed} • {pet.age} • Porte {pet.size}
+                  {pet.breed} • {formatPetAge(pet.birthDate, pet.age)} • Porte {pet.size}
+                  {pet.weightKg ? ` • ${pet.weightKg} kg` : ''}
                 </p>
-                <div className="flex gap-2 mt-1">
-                  <Badge className="bg-[#EBDDFA] text-[#35124A] text-[10px]">
-                    {pet.isNeutered ? 'Castrado' : 'Não Castrado'}
+                <div className="mt-1 flex flex-wrap gap-2">
+                  <Badge className="bg-[#EBDDFA] text-[10px] text-[#35124A]">
+                    {pet.isNeutered ? 'Castrado' : 'Não castrado'}
                   </Badge>
                   <Badge
                     className={`text-[10px] ${
@@ -58,50 +61,59 @@ export function HostPetProfileModal({ pet, open, onOpenChange }: HostPetProfileM
               </div>
             </div>
 
-            <div className="p-4 bg-white rounded-2xl border border-gray-100 space-y-2 text-xs">
-              <p className="font-bold text-gray-900 uppercase tracking-wider text-[11px]">
-                Informações Clínicas
+            <div className="space-y-2 rounded-2xl border border-gray-100 bg-white p-4 text-xs">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-gray-900">
+                Informações clínicas
               </p>
               <p>
-                <strong>Clínica Habitual:</strong> {pet.vetClinic}
+                <strong>Clínica habitual:</strong> {pet.vetClinic}
               </p>
-              <p>
-                <strong>Documento:</strong> {pet.vaccineCardUrl || 'carteira.pdf'}
-              </p>
-              {pet.specialNeeds && (
-                <p className="text-amber-800 bg-amber-50 p-2 rounded-xl border border-amber-200">
-                  <strong>Cuidados/Medicação:</strong> {pet.specialNeeds}
+              {pet.color?.trim() ? (
+                <p>
+                  <strong>Cor:</strong> {pet.color}
                 </p>
-              )}
+              ) : null}
+              {pet.microchip?.trim() ? (
+                <p>
+                  <strong>Microchip:</strong> {pet.microchip}
+                </p>
+              ) : null}
+              {pet.specialNeeds ? (
+                <p className="rounded-xl border border-amber-200 bg-amber-50 p-2 text-amber-800">
+                  <strong>Cuidados/medicação:</strong> {pet.specialNeeds}
+                </p>
+              ) : null}
             </div>
 
-            <div className="p-4 bg-white rounded-2xl border border-gray-100 space-y-2 text-xs">
-              <p className="font-bold text-gray-900 uppercase tracking-wider text-[11px]">
-                Comportamento & Energia
+            <PetVaccineCardPanel pet={pet} />
+
+            <div className="space-y-2 rounded-2xl border border-gray-100 bg-white p-4 text-xs">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-gray-900">
+                Comportamento e energia
               </p>
               <p>
-                <strong>Nível de Energia:</strong> {pet.energyLevel}
+                <strong>Nível de energia:</strong> {pet.energyLevel}
               </p>
-              <div className="flex flex-wrap gap-1 mt-1">
+              <div className="mt-1 flex flex-wrap gap-1">
                 {pet.behaviorTags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[11px] bg-[#EBDDFA] text-[#35124A] px-2.5 py-0.5 rounded-md font-semibold"
+                    className="rounded-md bg-[#EBDDFA] px-2.5 py-0.5 text-[11px] font-semibold text-[#35124A]"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
-              {pet.fearsAndTriggers && (
-                <p className="text-gray-500 pt-1">
+              {pet.fearsAndTriggers ? (
+                <p className="pt-1 text-gray-500">
                   <strong>Gatilhos:</strong> {pet.fearsAndTriggers}
                 </p>
-              )}
+              ) : null}
             </div>
 
-            <div className="p-4 bg-white rounded-2xl border border-gray-100 space-y-1 text-xs">
-              <p className="font-bold text-gray-900 uppercase tracking-wider text-[11px]">
-                Contato de Emergência
+            <div className="space-y-1 rounded-2xl border border-gray-100 bg-white p-4 text-xs">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-gray-900">
+                Contato de emergência
               </p>
               <p>
                 {pet.emergencyContact.name} ({pet.emergencyContact.relationship}) —{' '}
@@ -109,16 +121,16 @@ export function HostPetProfileModal({ pet, open, onOpenChange }: HostPetProfileM
               </p>
             </div>
 
-            <div className="pt-2 flex justify-end">
+            <div className="flex justify-end pt-2">
               <Button
                 onClick={() => onOpenChange(false)}
-                className="bg-[#FF6F59] text-[#35124A] font-bold rounded-xl text-xs"
+                className="rounded-xl bg-[#FF6F59] text-xs font-bold text-[#35124A]"
               >
-                Fechar Ficha
+                Fechar ficha
               </Button>
             </div>
           </div>
-        )}
+        ) : null}
       </DialogContent>
     </Dialog>
   )

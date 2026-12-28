@@ -24,9 +24,20 @@ export interface ProfileRow {
   is_super_host: boolean
   tutor_registration_status?: User['tutorRegistrationStatus']
   host_registration_status?: User['hostRegistrationStatus']
+  vet_registration_status?: User['vetRegistrationStatus']
+  walker_registration_status?: User['walkerRegistrationStatus']
   rating: number | null
   reviews_count: number
   created_at: string
+}
+
+export interface PetVaccinationRow {
+  id: string
+  vaccine_name: string
+  applied_on: string
+  next_due_on: string | null
+  batch_code: string
+  veterinarian_name: string
 }
 
 export interface PetRow {
@@ -37,10 +48,17 @@ export interface PetRow {
   breed: string
   size: Pet['size']
   age: string
+  birth_date?: string | null
+  weight_kg?: number | string | null
+  color?: string | null
+  microchip?: string | null
   gender: Pet['gender']
   is_neutered: boolean
   is_vaccinated: boolean
   vaccine_card_url: string | null
+  health_declared_at?: string | null
+  health_declaration_version?: string | null
+  pet_vaccinations?: PetVaccinationRow[] | null
   vet_clinic: string
   behavior_tags: string[]
   energy_level: Pet['energyLevel']
@@ -132,6 +150,8 @@ export function mapProfile(row: ProfileRow): User {
     isAdmin: row.is_admin,
     tutorRegistrationStatus: row.tutor_registration_status ?? 'incomplete',
     hostRegistrationStatus: row.host_registration_status ?? 'not_started',
+    vetRegistrationStatus: row.vet_registration_status ?? 'not_started',
+    walkerRegistrationStatus: row.walker_registration_status ?? 'not_started',
     rating: row.rating ?? undefined,
     reviewsCount: row.reviews_count,
     joinedDate: new Date(row.created_at).toLocaleDateString('pt-BR', {
@@ -150,10 +170,24 @@ export function mapPet(row: PetRow): Pet {
     breed: row.breed,
     size: row.size,
     age: row.age,
+    birthDate: row.birth_date ?? undefined,
+    weightKg: row.weight_kg == null ? undefined : Number(row.weight_kg),
+    color: row.color ?? '',
+    microchip: row.microchip ?? '',
     gender: row.gender,
     isNeutered: row.is_neutered,
     isVaccinated: row.is_vaccinated,
     vaccineCardUrl: row.vaccine_card_url ?? undefined,
+    vaccinations: (row.pet_vaccinations ?? []).map((item) => ({
+      id: item.id,
+      vaccineName: item.vaccine_name,
+      appliedOn: item.applied_on,
+      nextDueOn: item.next_due_on ?? undefined,
+      batchCode: item.batch_code,
+      veterinarianName: item.veterinarian_name,
+    })),
+    healthDeclaredAt: row.health_declared_at ?? undefined,
+    healthDeclarationVersion: row.health_declaration_version ?? undefined,
     vetClinic: row.vet_clinic,
     behaviorTags: row.behavior_tags ?? [],
     energyLevel: row.energy_level,

@@ -1,40 +1,50 @@
 import type { ChangeEvent } from 'react'
 import { AlertCircle, FileCheck, ShieldCheck, UploadCloud } from 'lucide-react'
-import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { PetVaccinationFields } from '@/components/pets/PetVaccinationFields'
+import type { PetVaccinationDraft } from '@/lib/petVaccines'
 
 interface NewPetHealthStepProps {
   vetClinic: string
-  hasV8: boolean
-  hasRabies: boolean
+  vaccinations: PetVaccinationDraft[]
+  vaccinePresets: string[]
   uploadedDocName: string
   uploadError: string
-  clinicError?: string
+  errors: Record<string, string>
   onVetClinicChange: (value: string) => void
-  onHasV8Change: (value: boolean) => void
-  onHasRabiesChange: (value: boolean) => void
+  onVaccinationsChange: (value: PetVaccinationDraft[]) => void
+  onAddVaccination: (vaccineName?: string) => void
   onFileUpload: (event: ChangeEvent<HTMLInputElement>) => void
 }
 
 export function NewPetHealthStep(props: NewPetHealthStepProps) {
   return (
     <div className="space-y-6">
-      <div className="bg-[#EBDDFA] p-4 rounded-2xl border border-[#E3D6EC] flex items-start gap-3">
-        <ShieldCheck className="w-5 h-5 text-[#35124A] flex-shrink-0 mt-0.5" />
-        <p className="text-xs text-[#35124A] leading-relaxed">
-          Para segurança de todos os hóspedes, os anfitriões exigem comprovação de vacinas em dia.
+      <div className="flex items-start gap-3 rounded-2xl border border-[#E3D6EC] bg-[#EBDDFA] p-4">
+        <ShieldCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#35124A]" />
+        <p className="text-xs leading-relaxed text-[#35124A]">
+          Preencha a carteirinha virtual, envie a foto da carteirinha física, ou faça as duas coisas.
+          Esses dados ficam visíveis para o anfitrião quando houver reserva.
         </p>
       </div>
 
-      <div className="border-2 border-dashed border-gray-200 hover:border-[#FF6F59] rounded-3xl p-6 text-center transition-colors">
-        <UploadCloud className="w-10 h-10 text-gray-400 mx-auto mb-2" />
-        <h4 className="text-sm font-bold text-gray-800">Carteira de Vacinação do Pet</h4>
-        <p className="text-xs text-gray-500 max-w-sm mx-auto mt-1 mb-4">
-          Envie foto nítida ou PDF da caderneta contendo os carimbos das vacinas (Máx 5MB).
+      <PetVaccinationFields
+        vaccinations={props.vaccinations}
+        presets={props.vaccinePresets}
+        errors={props.errors}
+        onChange={props.onVaccinationsChange}
+        onAdd={props.onAddVaccination}
+      />
+
+      <div className="rounded-3xl border-2 border-dashed border-gray-200 p-6 text-center transition-colors hover:border-[#FF6F59]">
+        <UploadCloud className="mx-auto mb-2 h-10 w-10 text-gray-400" />
+        <h4 className="text-sm font-bold text-gray-800">Foto ou PDF da carteirinha física</h4>
+        <p className="mx-auto mt-1 mb-4 max-w-sm text-xs text-gray-500">
+          Envie uma imagem nítida ou PDF com os carimbos. Máximo 5MB.
         </p>
-        <label className="inline-flex items-center gap-2 bg-[#EBDDFA] text-[#35124A] hover:bg-[#EBDDFA] font-bold text-xs px-4 py-2.5 rounded-xl cursor-pointer transition-colors">
-          <span>Selecionar Arquivo</span>
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#EBDDFA] px-4 py-2.5 text-xs font-bold text-[#35124A]">
+          <span>Selecionar arquivo</span>
           <input
             type="file"
             accept=".pdf,.jpg,.jpeg,.png"
@@ -42,72 +52,33 @@ export function NewPetHealthStep(props: NewPetHealthStepProps) {
             className="hidden"
           />
         </label>
-        {props.uploadedDocName && (
-          <div className="mt-4 inline-flex items-center gap-2 bg-gray-50 border border-gray-200 text-gray-700 px-3 py-1.5 rounded-xl text-xs font-semibold">
-            <FileCheck className="w-4 h-4 text-[#FF6F59]" />
+        {props.uploadedDocName ? (
+          <div className="mt-4 inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-semibold text-gray-700">
+            <FileCheck className="h-4 w-4 text-[#FF6F59]" />
             <span>{props.uploadedDocName}</span>
           </div>
-        )}
-        {props.uploadError && (
-          <p className="text-xs text-red-600 mt-2 flex items-center justify-center gap-1">
-            <AlertCircle className="w-3.5 h-3.5" />
+        ) : null}
+        {props.uploadError ? (
+          <p className="mt-2 flex items-center justify-center gap-1 text-xs text-red-600">
+            <AlertCircle className="h-3.5 w-3.5" />
             {props.uploadError}
           </p>
-        )}
-      </div>
-
-      <div className="space-y-3 bg-gray-50 p-4 rounded-2xl border border-gray-100">
-        <p className="text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
-          Vacinas Administradas no Último Ano:
-        </p>
-        <VaccineCheck
-          id="vac-v8"
-          label="Vacinas obrigatórias da espécie (em dia)"
-          checked={props.hasV8}
-          onChange={props.onHasV8Change}
-        />
-        <VaccineCheck
-          id="vac-rabies"
-          label="Proteção contra raiva, quando a espécie exigir"
-          checked={props.hasRabies}
-          onChange={props.onHasRabiesChange}
-        />
+        ) : null}
       </div>
 
       <div>
-        <Label htmlFor="vet-clinic" className="text-xs font-bold text-gray-700 block mb-1">
-          Clínica Veterinária Habitual *
+        <Label htmlFor="vet-clinic" className="mb-1 block text-xs font-bold text-gray-700">
+          Clínica veterinária habitual *
         </Label>
         <Input
           id="vet-clinic"
           placeholder="Nome do hospital ou clínica que costuma atender seu pet"
           value={props.vetClinic}
           onChange={(event) => props.onVetClinicChange(event.target.value)}
-          className={`rounded-xl ${props.clinicError ? 'border-red-500 ring-1 ring-red-500' : 'border-gray-200'}`}
+          className={`rounded-xl ${props.errors.vetClinic ? 'border-red-500 ring-1 ring-red-500' : 'border-gray-200'}`}
         />
-        {props.clinicError && <p className="text-xs text-red-600 mt-1">{props.clinicError}</p>}
+        {props.errors.vetClinic ? <p className="mt-1 text-xs text-red-600">{props.errors.vetClinic}</p> : null}
       </div>
-    </div>
-  )
-}
-
-function VaccineCheck({
-  id,
-  label,
-  checked,
-  onChange,
-}: {
-  id: string
-  label: string
-  checked: boolean
-  onChange: (value: boolean) => void
-}) {
-  return (
-    <div className="flex items-center space-x-2">
-      <Checkbox id={id} checked={checked} onCheckedChange={(value) => onChange(!!value)} />
-      <label htmlFor={id} className="text-xs font-medium text-gray-700 cursor-pointer">
-        {label}
-      </label>
     </div>
   )
 }

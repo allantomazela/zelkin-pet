@@ -17,7 +17,7 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex lg:hidden">
+    <div className="fixed inset-0 z-50 flex xl:hidden">
       <div className="fixed inset-0 bg-black/40 backdrop-blur-sm transition-opacity" onClick={onClose} />
 
       <div className="relative z-10 flex h-full w-[min(20rem,86vw)] flex-col bg-white pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] shadow-2xl animate-in slide-in-from-left duration-300">
@@ -84,7 +84,19 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
             )
           })}
 
-          <div className="pt-4 border-t border-gray-100 mt-4">
+          <div className="pt-4 border-t border-gray-100 mt-4 space-y-2">
+            <Link
+              to="/seja-veterinario"
+              className="block px-4 py-3 rounded-2xl text-base font-semibold text-[#35124A] bg-[#FFF4F1]"
+            >
+              Cadastro gratuito de veterinário
+            </Link>
+            <Link
+              to="/seja-dog-walker"
+              className="block px-4 py-3 rounded-2xl text-base font-semibold text-[#35124A] bg-[#FFF4F1]"
+            >
+              Cadastro de dog walker
+            </Link>
             <Link
               to={canOperateAsHost(currentUser) ? '/host' : isAuthenticated ? '/seja-anfitriao' : '/login'}
               className="block px-4 py-3 rounded-2xl text-base font-semibold text-[#35124A] bg-[#EBDDFA]"

@@ -66,6 +66,26 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link to="/veterinarios" className="hover:text-[#FF6F59] transition-colors">
+                  Veterinários parceiros
+                </Link>
+              </li>
+              <li>
+                <Link to="/seja-veterinario" className="hover:text-[#FF6F59] transition-colors">
+                  Cadastro gratuito de veterinário
+                </Link>
+              </li>
+              <li>
+                <Link to="/dog-walkers" className="hover:text-[#FF6F59] transition-colors">
+                  Dog walkers parceiros
+                </Link>
+              </li>
+              <li>
+                <Link to="/seja-dog-walker" className="hover:text-[#FF6F59] transition-colors">
+                  Cadastro de dog walker
+                </Link>
+              </li>
+              <li>
                 <Link to="/#como-funciona" className="hover:text-[#FF6F59] transition-colors">
                   Como funciona
                 </Link>

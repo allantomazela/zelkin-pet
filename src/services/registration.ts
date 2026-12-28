@@ -114,7 +114,7 @@ export async function saveHostRegistration(userId: string, input: HostRegistrati
 
 export async function saveProfileDocument(
   userId: string,
-  kind: 'id_front' | 'selfie' | 'proof_of_address',
+  kind: 'id_front' | 'selfie' | 'proof_of_address' | 'crmv_card',
   storagePath: string,
 ) {
   const { error } = await requireSupabase().from('profile_documents').upsert(

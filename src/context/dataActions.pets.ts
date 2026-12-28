@@ -14,6 +14,7 @@ export function createPetActions(
         ...petData,
         id: `pet-${Date.now()}`,
         ownerId: currentUser.id,
+        vaccinations: petData.vaccinations ?? [],
         rating: 5.0,
         reviewsCount: 0,
       }

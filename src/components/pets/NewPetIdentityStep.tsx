@@ -1,6 +1,7 @@
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { PET_SPECIES_OPTIONS } from '@/lib/petSpecies'
+import { todayIsoDate } from '@/lib/petAge'
 import type { PetSize, PetSpecies } from '@/types'
 
 interface NewPetIdentityStepProps {
@@ -8,7 +9,11 @@ interface NewPetIdentityStepProps {
   name: string
   breed: string
   size: PetSize
-  age: string
+  birthDate: string
+  ageLabel: string
+  weightKg: string
+  color: string
+  microchip: string
   gender: 'Macho' | 'Fêmea'
   isNeutered: boolean
   photoName: string
@@ -17,7 +22,10 @@ interface NewPetIdentityStepProps {
   onNameChange: (value: string) => void
   onBreedChange: (value: string) => void
   onSizeChange: (value: PetSize) => void
-  onAgeChange: (value: string) => void
+  onBirthDateChange: (value: string) => void
+  onWeightKgChange: (value: string) => void
+  onColorChange: (value: string) => void
+  onMicrochipChange: (value: string) => void
   onGenderChange: (value: 'Macho' | 'Fêmea') => void
   onNeuteredChange: (value: boolean) => void
   onPhotoFileChange: (file: File | null) => void
@@ -72,12 +80,42 @@ export function NewPetIdentityStep(props: NewPetIdentityStepProps) {
           onChange={props.onBreedChange}
         />
         <Field
-          id="pet-age"
-          label="Idade *"
-          placeholder="Ex: 3 anos e meio"
-          value={props.age}
-          error={props.errors.age}
-          onChange={props.onAgeChange}
+          id="pet-birth-date"
+          label="Data de nascimento *"
+          type="date"
+          max={todayIsoDate()}
+          placeholder=""
+          value={props.birthDate}
+          error={props.errors.birthDate}
+          onChange={props.onBirthDateChange}
+        />
+      </div>
+      {props.birthDate ? (
+        <p className="text-xs font-semibold text-[#35124A]">Idade calculada: {props.ageLabel}</p>
+      ) : null}
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <Field
+          id="pet-weight"
+          label="Peso (kg)"
+          placeholder="Ex: 12,5"
+          value={props.weightKg}
+          error={props.errors.weightKg}
+          onChange={props.onWeightKgChange}
+        />
+        <Field
+          id="pet-color"
+          label="Cor"
+          placeholder="Ex: caramelo"
+          value={props.color}
+          onChange={props.onColorChange}
+        />
+        <Field
+          id="pet-microchip"
+          label="Microchip"
+          placeholder="Opcional"
+          value={props.microchip}
+          onChange={props.onMicrochipChange}
         />
       </div>
 
@@ -154,6 +192,8 @@ function Field({
   placeholder,
   value,
   error,
+  type = 'text',
+  max,
   onChange,
 }: {
   id: string
@@ -161,6 +201,8 @@ function Field({
   placeholder: string
   value: string
   error?: string
+  type?: string
+  max?: string
   onChange: (value: string) => void
 }) {
   return (
@@ -170,6 +212,8 @@ function Field({
       </Label>
       <Input
         id={id}
+        type={type}
+        max={max}
         placeholder={placeholder}
         value={value}
         onChange={(event) => onChange(event.target.value)}

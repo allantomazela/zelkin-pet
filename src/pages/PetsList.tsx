@@ -1,6 +1,4 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
-import { useData } from '@/context/DataContext'
 import {
   Plus,
   ShieldCheck,
@@ -9,140 +7,142 @@ import {
   Eye,
   PawPrint,
   Trash2,
+  Pencil,
 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { getPetSpeciesLabel } from '@/lib/petSpecies'
+import { PageMeta } from '@/components/seo/PageMeta'
 import { PetSpeciesIcon } from '@/components/pets/PetSpeciesIcon'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { useData } from '@/context/DataContext'
+import { formatPetAge } from '@/lib/petAge'
+import { PAGE_META } from '@/lib/pageMeta'
+import { getPetSpeciesLabel } from '@/lib/petSpecies'
 
 export default function PetsList() {
   const { pets, currentUser, deletePet } = useData()
-
-  // Tutor's pets
-  const myPets = pets.filter((p) => p.ownerId === currentUser.id)
+  const myPets = pets.filter((pet) => pet.ownerId === currentUser.id)
 
   return (
-    <div className="max-w-[1200px] mx-auto px-4 py-10">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+    <div className="mx-auto max-w-[1200px] px-4 py-10">
+      <PageMeta title={PAGE_META.pets.title} description={PAGE_META.pets.description} />
+      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#35124A] bg-[#EBDDFA] px-2.5 py-0.5 rounded-full">
-              Perfil Obrigatório para Reservas
+          <div className="mb-1 flex items-center gap-2">
+            <span className="rounded-full bg-[#EBDDFA] px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-[#35124A]">
+              Perfil obrigatório para reservas
             </span>
           </div>
-          <h1 className="text-3xl font-extrabold text-[#35124A] tracking-tight">Meus Pets</h1>
-          <p className="text-sm text-gray-500 mt-1">
-            Gerencie os dados médicos, comportamentais e carteira de vacinas dos seus bichinhos.
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#35124A]">Meus Pets</h1>
+          <p className="mt-1 text-sm text-gray-500">
+            Cadastre idade, ficha médica e a carteirinha de vacinação de cada pet.
           </p>
         </div>
 
         <Link to="/pets/novo" className="w-full sm:w-auto">
-          <Button className="w-full bg-[#FF6F59] hover:bg-[#F75A42] text-[#35124A] font-bold rounded-2xl px-5 py-6 shadow-md shadow-[#FF6F59]/20 btn-hover-effect flex items-center justify-center gap-2 sm:w-auto">
-            <Plus className="w-5 h-5" />
+          <Button className="btn-hover-effect flex w-full items-center justify-center gap-2 rounded-2xl bg-[#FF6F59] px-5 py-6 font-bold text-[#35124A] shadow-md shadow-[#FF6F59]/20 hover:bg-[#F75A42] sm:w-auto">
+            <Plus className="h-5 w-5" />
             Cadastrar Novo Pet
           </Button>
         </Link>
       </div>
 
-      {/* Info Banner */}
-      <div className="bg-[#EBDDFA] border border-[#E3D6EC] rounded-2xl p-4 mb-8 flex items-start gap-3">
-        <ShieldCheck className="w-5 h-5 text-[#35124A] flex-shrink-0 mt-0.5" />
-        <div className="text-xs sm:text-sm text-[#35124A]">
-          <strong>Dica Zelkin Pet:</strong> Pets com vacinas em dia e comprovação sanitária têm acesso à{' '}
-          <strong>Reserva Instantânea</strong>, além de maior taxa de aprovação imediata pelos
-          anfitriões.
+      <div className="mb-8 flex items-start gap-3 rounded-2xl border border-[#E3D6EC] bg-[#EBDDFA] p-4">
+        <ShieldCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#35124A]" />
+        <div className="text-xs text-[#35124A] sm:text-sm">
+          <strong>Dica Zelkin Pet:</strong> preencha a carteirinha virtual ou envie a foto da
+          carteirinha física. O tutor se responsabiliza pelos dados informados.
         </div>
       </div>
 
-      {/* Pets Grid */}
       {myPets.length === 0 ? (
-        <div className="bg-white rounded-3xl p-12 text-center border border-gray-100 card-shadow max-w-md mx-auto">
-          <div className="w-16 h-16 rounded-full bg-[#EBDDFA] text-[#35124A] flex items-center justify-center mx-auto mb-4">
-            <PawPrint className="w-8 h-8" />
+        <div className="card-shadow mx-auto max-w-md rounded-3xl border border-gray-100 bg-white p-12 text-center">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#EBDDFA] text-[#35124A]">
+            <PawPrint className="h-8 w-8" />
           </div>
-          <h3 className="text-lg font-bold text-gray-900 mb-1">
-            Você ainda não tem pets cadastrados
-          </h3>
-          <p className="text-xs text-gray-500 mb-6">
-            Cadastre seu pet, seja cão, gato, ave, réptil ou outro animal, para reservar hospedagens com segurança.
+          <h3 className="mb-1 text-lg font-bold text-gray-900">Você ainda não tem pets cadastrados</h3>
+          <p className="mb-6 text-xs text-gray-500">
+            Cadastre seu pet, seja cão, gato, ave, réptil ou outro animal, para reservar hospedagens
+            com segurança.
           </p>
           <Link to="/pets/novo">
-            <Button className="bg-[#FF6F59] hover:bg-[#F75A42] text-[#35124A] font-bold rounded-xl">
+            <Button className="rounded-xl bg-[#FF6F59] font-bold text-[#35124A] hover:bg-[#F75A42]">
               Cadastrar Agora
             </Button>
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {myPets.map((pet) => (
             <div
               key={pet.id}
-              className="bg-white rounded-2xl border border-gray-100 overflow-hidden card-shadow card-hover-effect flex flex-col justify-between"
+              className="card-shadow card-hover-effect flex flex-col justify-between overflow-hidden rounded-2xl border border-gray-100 bg-white"
             >
               <div>
-                {/* Photo & Badges */}
-                <div className="relative aspect-[16/10] bg-gray-100 overflow-hidden">
-                  <img src={pet.photo} alt={pet.name} className="w-full h-full object-cover" />
-                  <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                <div className="relative aspect-[16/10] overflow-hidden bg-gray-100">
+                  <img src={pet.photo} alt={pet.name} className="h-full w-full object-cover" />
+                  <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
                     {pet.isVaccinated ? (
-                      <Badge className="bg-[#EBDDFA] text-[#35124A] border border-[#E3D6EC] font-bold text-xs flex items-center gap-1 shadow-sm">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#35124A]" />
+                      <Badge className="flex items-center gap-1 border border-[#E3D6EC] bg-[#EBDDFA] text-xs font-bold text-[#35124A] shadow-sm">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#35124A]" />
                         Vacinas em Dia
                       </Badge>
                     ) : (
-                      <Badge className="bg-[#FEE2E2] text-[#DC2626] border border-[#FECACA] font-bold text-xs flex items-center gap-1 shadow-sm">
-                        <AlertCircle className="w-3.5 h-3.5 text-[#DC2626]" />
+                      <Badge className="flex items-center gap-1 border border-[#FECACA] bg-[#FEE2E2] text-xs font-bold text-[#DC2626] shadow-sm">
+                        <AlertCircle className="h-3.5 w-3.5 text-[#DC2626]" />
                         Vacina Pendente
                       </Badge>
                     )}
-
-                    {pet.isNeutered && (
-                      <Badge className="bg-white/90 text-gray-800 font-bold text-xs shadow-sm">
+                    {pet.isNeutered ? (
+                      <Badge className="bg-white/90 text-xs font-bold text-gray-800 shadow-sm">
                         Castrado
                       </Badge>
-                    )}
+                    ) : null}
                   </div>
-
-                  <div className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-md text-white text-[11px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1">
-                    <PetSpeciesIcon species={pet.species} className="w-3 h-3" />
+                  <div className="absolute bottom-3 right-3 flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
+                    <PetSpeciesIcon species={pet.species} className="h-3 w-3" />
                     {getPetSpeciesLabel(pet.species)} · Porte {pet.size}
                   </div>
                 </div>
 
-                {/* Details */}
                 <div className="p-5">
-                  <div className="flex items-center justify-between mb-1">
+                  <div className="mb-1 flex items-center justify-between">
                     <h3 className="text-xl font-extrabold text-gray-900">{pet.name}</h3>
-                    <span className="text-xs font-semibold text-gray-500">{pet.age}</span>
+                    <span className="text-xs font-semibold text-gray-500">
+                      {formatPetAge(pet.birthDate, pet.age)}
+                    </span>
                   </div>
-
-                  <p className="text-xs text-[#66547A] font-medium mb-3">
-                    {pet.breed} • {pet.gender} • Nível de Energia:{' '}
+                  <p className="mb-3 text-xs font-medium text-[#66547A]">
+                    {pet.breed} • {pet.gender}
+                    {pet.weightKg ? ` • ${pet.weightKg} kg` : ''} • Energia:{' '}
                     <strong>{pet.energyLevel}</strong>
                   </p>
-
-                  <div className="text-xs text-gray-600 space-y-1 mb-4 bg-[#FAF5FC] p-3 rounded-xl border border-gray-100">
+                  <div className="mb-4 space-y-1 rounded-xl border border-gray-100 bg-[#FAF5FC] p-3 text-xs text-gray-600">
                     <p>
-                      <strong>Clínica Vet:</strong> {pet.vetClinic}
+                      <strong>Clínica vet:</strong> {pet.vetClinic}
                     </p>
                     <p>
-                      <strong>Contato de Emergência:</strong> {pet.emergencyContact.name} (
+                      <strong>Carteirinha:</strong>{' '}
+                      {(pet.vaccinations ?? []).length > 0
+                        ? `${pet.vaccinations.length} vacina(s) registrada(s)`
+                        : pet.vaccineCardUrl
+                          ? 'Arquivo enviado'
+                          : 'Ainda não preenchida'}
+                    </p>
+                    <p>
+                      <strong>Emergência:</strong> {pet.emergencyContact.name} (
                       {pet.emergencyContact.phone})
                     </p>
-                    {pet.specialNeeds && (
+                    {pet.specialNeeds ? (
                       <p className="text-amber-800">
                         <strong>Cuidados:</strong> {pet.specialNeeds}
                       </p>
-                    )}
+                    ) : null}
                   </div>
-
-                  {/* Behavior Tags */}
                   <div className="flex flex-wrap gap-1">
-                    {pet.behaviorTags.map((tag, i) => (
+                    {pet.behaviorTags.map((tag) => (
                       <span
-                        key={i}
-                        className="text-[11px] font-medium bg-[#EBDDFA] text-[#35124A] px-2 py-0.5 rounded-md"
+                        key={tag}
+                        className="rounded-md bg-[#EBDDFA] px-2 py-0.5 text-[11px] font-medium text-[#35124A]"
                       >
                         {tag}
                       </span>
@@ -151,25 +151,34 @@ export default function PetsList() {
                 </div>
               </div>
 
-              {/* Actions */}
-              <div className="p-5 pt-0 border-t border-gray-100 flex items-center justify-between gap-2 mt-4">
+              <div className="mt-4 flex items-center justify-between gap-2 border-t border-gray-100 p-5 pt-0">
                 <Link to={`/pets/${pet.id}`} className="flex-1">
                   <Button
                     variant="outline"
-                    className="w-full text-xs font-bold rounded-xl border-gray-200 hover:bg-[#EBDDFA] hover:text-[#35124A] flex items-center justify-center gap-1.5"
+                    className="flex w-full items-center justify-center gap-1.5 rounded-xl border-gray-200 text-xs font-bold hover:bg-[#EBDDFA] hover:text-[#35124A]"
                   >
-                    <Eye className="w-3.5 h-3.5" />
-                    Ver Ficha Completa
+                    <Eye className="h-3.5 w-3.5" />
+                    Ver ficha
+                  </Button>
+                </Link>
+                <Link to={`/pets/${pet.id}/editar`}>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`Editar ${pet.name}`}
+                    className="rounded-xl text-gray-400 hover:bg-[#EBDDFA] hover:text-[#35124A]"
+                  >
+                    <Pencil className="h-4 w-4" />
                   </Button>
                 </Link>
                 <Button
                   variant="ghost"
                   size="icon"
                   onClick={() => deletePet(pet.id)}
-                  aria-label="Excluir pet"
-                  className="rounded-xl text-gray-400 hover:text-red-600 hover:bg-red-50"
+                  aria-label={`Excluir ${pet.name}`}
+                  className="rounded-xl text-gray-400 hover:bg-red-50 hover:text-red-600"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="h-4 w-4" />
                 </Button>
               </div>
             </div>

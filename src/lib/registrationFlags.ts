@@ -15,6 +15,16 @@ const FLAG_LABELS: Record<string, string> = {
   declaracao_anfitriao_pendente: 'Confirme a declaração de responsabilidade do anfitrião.',
   pix_incompleto: 'Informe uma chave Pix válida.',
   comprovante_pendente: 'Envie o comprovante de endereço.',
+  crmv_invalido: 'Informe um CRMV válido e a UF do registro.',
+  clinica_incompleta: 'Informe o nome da clínica ou consultório.',
+  whatsapp_invalido: 'Informe um WhatsApp brasileiro válido ou deixe o campo em branco.',
+  especies_pendentes: 'Escolha ao menos um tipo de pet atendido.',
+  bio_incompleta: 'Descreva o atendimento com pelo menos 20 caracteres.',
+  crmv_documento_pendente: 'Envie a foto ou o PDF da carteira do CRMV.',
+  crmv_duplicado: 'Este CRMV já está em outro cadastro.',
+  identidade_nao_validada: 'O cadastro de identidade precisa estar aprovado.',
+  portes_pendentes: 'Escolha ao menos um porte de cão atendido.',
+  disponibilidade_pendente: 'Informe se atende em dias úteis, fins de semana ou nos dois.',
 }
 
 export function describeRegistrationFlags(flags: string[]) {

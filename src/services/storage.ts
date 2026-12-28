@@ -22,6 +22,14 @@ export async function uploadPrivateDocument(userId: string, file: File) {
   return uploadPrivateFile('vaccine-cards', userId, file)
 }
 
+export async function createVaccineCardSignedUrl(path: string) {
+  const { data, error } = await requireSupabase()
+    .storage.from('vaccine-cards')
+    .createSignedUrl(path, 120)
+  if (error) throw new Error(error.message)
+  return data.signedUrl
+}
+
 export async function uploadKycDocument(userId: string, file: File) {
   return uploadPrivateFile('kyc-documents', userId, file)
 }
