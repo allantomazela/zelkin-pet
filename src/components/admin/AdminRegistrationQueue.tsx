@@ -6,6 +6,7 @@ import { describeRegistrationFlags } from '@/lib/registrationFlags'
 import {
   createKycSignedUrl,
   listPendingRegistrationReviews,
+  listPendingReviewContacts,
   loadOwnDocuments,
   reviewRegistration,
 } from '@/services/registration'
@@ -22,12 +23,16 @@ interface PendingReview {
 export function AdminRegistrationQueue({ users }: { users: User[] }) {
   const { toast } = useToast()
   const [reviews, setReviews] = useState<PendingReview[]>([])
+  const [emails, setEmails] = useState<Record<string, string>>({})
   const [notes, setNotes] = useState<Record<string, string>>({})
   const [busyId, setBusyId] = useState('')
 
   const reload = () =>
-    listPendingRegistrationReviews()
-      .then((rows) => setReviews(rows as PendingReview[]))
+    Promise.all([listPendingRegistrationReviews(), listPendingReviewContacts()])
+      .then(([rows, contacts]) => {
+        setReviews(rows as PendingReview[])
+        setEmails(Object.fromEntries(contacts.map((item) => [item.user_id, item.email])))
+      })
       .catch((error: unknown) => {
         toast({
           title: 'Não foi possível carregar a fila',
@@ -37,8 +42,11 @@ export function AdminRegistrationQueue({ users }: { users: User[] }) {
       })
 
   useEffect(() => {
-    void listPendingRegistrationReviews()
-      .then((rows) => setReviews(rows as PendingReview[]))
+    void Promise.all([listPendingRegistrationReviews(), listPendingReviewContacts()])
+      .then(([rows, contacts]) => {
+        setReviews(rows as PendingReview[])
+        setEmails(Object.fromEntries(contacts.map((item) => [item.user_id, item.email])))
+      })
       .catch((error: unknown) => {
         toast({
           title: 'Não foi possível carregar a fila',
@@ -95,7 +103,7 @@ export function AdminRegistrationQueue({ users }: { users: User[] }) {
               <h3 className="text-lg text-[#35124A]">
                 {user?.name || 'Conta'} · {personaLabel(review.persona)}
               </h3>
-              <p className="text-sm text-[#66547A]">{user?.email}</p>
+              <p className="text-sm text-[#66547A]">{emails[review.user_id]}</p>
             </div>
             <ul className="list-disc space-y-1 pl-5 text-sm text-[#66547A]">
               {describeRegistrationFlags(review.risk_flags).map((flag) => (

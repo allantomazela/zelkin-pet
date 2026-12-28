@@ -93,33 +93,37 @@ export async function loadOwnVeterinarianListing(userId: string) {
   return findVeterinarianById(userId)
 }
 
-export async function saveVetRegistration(userId: string, input: VetRegistrationInput) {
+export function buildVetRegistrationPayload(input: VetRegistrationInput) {
   const now = new Date().toISOString()
+  return {
+    vet_legal_name: input.legalName.trim(),
+    vet_cpf: normalizeDigits(input.cpf) || null,
+    vet_crmv_number: normalizeCrmvNumber(input.crmvNumber),
+    vet_crmv_state: input.crmvState.trim().toUpperCase(),
+    vet_clinic_name: input.clinicName.trim(),
+    vet_phone: normalizeDigits(input.phone),
+    vet_whatsapp: normalizeDigits(input.whatsapp),
+    vet_cep: normalizeDigits(input.cep),
+    vet_street: input.street.trim(),
+    vet_address_number: input.addressNumber.trim(),
+    vet_complement: input.complement.trim(),
+    vet_neighborhood: input.neighborhood.trim(),
+    vet_city: input.city.trim(),
+    vet_state: input.state.trim().toUpperCase(),
+    vet_bio: input.bio.trim(),
+    vet_accepted_species: input.acceptedSpecies,
+    vet_offers_emergency: input.offersEmergency,
+    vet_offers_24h: input.offers24h,
+    vet_home_visits: input.homeVisits,
+    declared_vet_responsibility_at: input.declaredResponsibility ? now : null,
+    accepted_vet_terms_at: input.acceptedTerms ? now : null,
+  }
+}
+
+export async function saveVetRegistration(userId: string, input: VetRegistrationInput) {
   const { data, error } = await requireSupabase()
     .from('profile_private')
-    .update({
-      vet_legal_name: input.legalName.trim(),
-      vet_cpf: normalizeDigits(input.cpf) || null,
-      vet_crmv_number: normalizeCrmvNumber(input.crmvNumber),
-      vet_crmv_state: input.crmvState.trim().toUpperCase(),
-      vet_clinic_name: input.clinicName.trim(),
-      vet_phone: normalizeDigits(input.phone),
-      vet_whatsapp: normalizeDigits(input.whatsapp),
-      vet_cep: normalizeDigits(input.cep),
-      vet_street: input.street.trim(),
-      vet_address_number: input.addressNumber.trim(),
-      vet_complement: input.complement.trim(),
-      vet_neighborhood: input.neighborhood.trim(),
-      vet_city: input.city.trim(),
-      vet_state: input.state.trim().toUpperCase(),
-      vet_bio: input.bio.trim(),
-      vet_accepted_species: input.acceptedSpecies,
-      vet_offers_emergency: input.offersEmergency,
-      vet_offers_24h: input.offers24h,
-      vet_home_visits: input.homeVisits,
-      declared_vet_responsibility_at: input.declaredResponsibility ? now : null,
-      accepted_vet_terms_at: input.acceptedTerms ? now : null,
-    })
+    .update(buildVetRegistrationPayload(input))
     .eq('user_id', userId)
     .select('user_id')
   if (error) throw new Error(error.message)
@@ -136,20 +140,11 @@ export async function submitVetRegistration() {
 
 export async function updateOwnVeterinarianListing(
   userId: string,
-  patch: Partial<Pick<VeterinarianListing, 'phone' | 'whatsapp' | 'bio' | 'offersEmergency' | 'offers24h' | 'homeVisits' | 'listingStatus'>>,
+  patch: Pick<VeterinarianListing, 'listingStatus'>,
 ) {
-  const payload: Record<string, unknown> = {}
-  if (patch.phone !== undefined) payload.phone = normalizeDigits(patch.phone)
-  if (patch.whatsapp !== undefined) payload.whatsapp = normalizeDigits(patch.whatsapp)
-  if (patch.bio !== undefined) payload.bio = patch.bio.trim()
-  if (patch.offersEmergency !== undefined) payload.offers_emergency = patch.offersEmergency
-  if (patch.offers24h !== undefined) payload.offers_24h = patch.offers24h
-  if (patch.homeVisits !== undefined) payload.home_visits = patch.homeVisits
-  if (patch.listingStatus !== undefined) payload.listing_status = patch.listingStatus
-
   const { error } = await requireSupabase()
     .from('veterinarian_listings')
-    .update(payload)
+    .update({ listing_status: patch.listingStatus })
     .eq('user_id', userId)
   if (error) throw new Error(error.message)
 }

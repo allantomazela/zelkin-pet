@@ -34,11 +34,11 @@ export async function loadAppData(userId?: string): Promise<AppDataSnapshot> {
   const client = requireSupabase()
 
   const [profilesRes, listingsRes, blockedRes, busyRes, reviewsRes] = await Promise.all([
-    client.from('profiles').select('*'),
+    client.rpc('list_visible_profiles'),
     client.from('listings').select('*'),
     client.from('listing_blocked_dates').select('listing_id, blocked_date'),
     client.rpc('all_listing_busy_ranges'),
-    client.from('reviews').select('*'),
+    client.rpc('list_visible_reviews'),
   ])
 
   throwIfError(profilesRes.error)

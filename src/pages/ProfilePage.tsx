@@ -5,6 +5,8 @@ import { PageMeta } from '@/components/seo/PageMeta'
 import { ProfileHostSection } from '@/components/profile/ProfileHostSection'
 import { ProfilePublicSection } from '@/components/profile/ProfilePublicSection'
 import { ProfileTutorSection } from '@/components/profile/ProfileTutorSection'
+import { ProfileVetSection } from '@/components/profile/ProfileVetSection'
+import { ProfileWalkerSection } from '@/components/profile/ProfileWalkerSection'
 import { useData } from '@/context/DataContext'
 import { useProfileEditor } from '@/hooks/useProfileEditor'
 import { PAGE_META } from '@/lib/pageMeta'
@@ -131,6 +133,9 @@ export default function ProfilePage() {
       >
         {editor.saving ? 'Salvando...' : 'Salvar perfil'}
       </Button>
+
+      <ProfileVetSection />
+      <ProfileWalkerSection />
     </div>
   )
 }

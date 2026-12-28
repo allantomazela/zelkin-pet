@@ -12,7 +12,9 @@ import { applyCepAddress } from '@/lib/applyCepAddress'
 import { isWalkDuration, normalizeAcceptedSizes } from '@/lib/dogWalker'
 import { canOperateAsWalker, needsTutorRegistration } from '@/lib/registrationAccess'
 import { describeRegistrationFlags } from '@/lib/registrationFlags'
-import { contactErrors, walkerPracticeErrors } from '@/lib/registrationRules'
+import { walkerPracticeErrors } from '@/lib/registrationRules'
+import { professionalContactErrors } from '@/lib/professionalProfileForm'
+import { WhatsAppField } from '@/components/registration/WhatsAppField'
 import { loadOwnPrivateProfile } from '@/services/registration'
 import { saveWalkerRegistration, submitWalkerRegistration } from '@/services/dogWalkers'
 import type { PetSize } from '@/types'
@@ -129,10 +131,7 @@ export default function WalkerOnboardingPage() {
     setSubmitting(true)
     try {
       if (step === 1) {
-        const nextErrors = contactErrors(address)
-        if (whatsapp && contactErrors({ ...address, phone: whatsapp }).phone) {
-          nextErrors.whatsapp = 'Informe um WhatsApp válido ou deixe em branco.'
-        }
+        const nextErrors = professionalContactErrors(address, whatsapp)
         setErrors(nextErrors)
         if (Object.keys(nextErrors).length) return
         await persistWalker()
@@ -235,18 +234,7 @@ export default function WalkerOnboardingPage() {
                 )
               }}
             />
-            <div>
-              <label htmlFor="walkerWhatsapp" className="text-sm font-medium text-[#35124A]">
-                WhatsApp (opcional)
-              </label>
-              <input
-                id="walkerWhatsapp"
-                className="mt-1 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                value={whatsapp}
-                onChange={(event) => setWhatsapp(event.target.value)}
-              />
-              {errors.whatsapp ? <p className="mt-1 text-sm text-[#B3261E]">{errors.whatsapp}</p> : null}
-            </div>
+            <WhatsAppField id="walkerWhatsapp" value={whatsapp} error={errors.whatsapp} onChange={setWhatsapp} />
           </div>
         ) : null}
         {step === 2 ? (

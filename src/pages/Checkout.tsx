@@ -23,10 +23,7 @@ export default function Checkout() {
   const checkIn = searchParams.get('checkIn') || defaultCheckInIso()
   const checkOut = searchParams.get('checkOut') || defaultCheckOutIso()
   const petsCountParam = parseInt(searchParams.get('petsCount') || '1', 10)
-  const nightsParam = parseInt(
-    searchParams.get('nights') || String(nightsBetween(checkIn, checkOut)),
-    10,
-  )
+  const nightsParam = nightsBetween(checkIn, checkOut)
 
   const userPets = pets.filter((pet) => pet.ownerId === currentUser.id)
   const [selectedPetIds, setSelectedPetIds] = useState<string[]>(

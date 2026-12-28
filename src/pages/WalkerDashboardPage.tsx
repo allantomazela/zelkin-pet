@@ -108,6 +108,9 @@ export default function WalkerDashboardPage() {
               {listing.listingStatus === 'active' ? 'Pausar publicação' : 'Publicar novamente'}
             </Button>
             <Button asChild variant="outline">
+              <Link to="/perfil#perfil-dog-walker">Editar dados</Link>
+            </Button>
+            <Button asChild variant="outline">
               <Link to={`/dog-walkers/${listing.userId}`}>Ver perfil público</Link>
             </Button>
           </div>

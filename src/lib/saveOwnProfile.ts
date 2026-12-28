@@ -58,7 +58,16 @@ export async function saveOwnProfile(input: SaveOwnProfileInput): Promise<SaveOw
     avatarUrl,
   })
 
+  // Documentos vão antes dos dados, pois uma alteração sensível pode bloquear o cadastro para análise.
   if (!isTutorProfileLocked(input.user)) {
+    if (input.idFront) {
+      const path = await uploadKycDocument(input.user.id, input.idFront)
+      await saveProfileDocument(input.user.id, 'id_front', path)
+    }
+    if (input.selfie) {
+      const path = await uploadKycDocument(input.user.id, input.selfie)
+      await saveProfileDocument(input.user.id, 'selfie', path)
+    }
     await saveTutorRegistration(input.user.id, {
       legalName: input.legalName,
       cpf: input.cpf,
@@ -76,17 +85,13 @@ export async function saveOwnProfile(input: SaveOwnProfileInput): Promise<SaveOw
       acceptedPrivacy: input.acceptedPrivacy,
       declaredTruth: input.declaredTruth,
     })
-    if (input.idFront) {
-      const path = await uploadKycDocument(input.user.id, input.idFront)
-      await saveProfileDocument(input.user.id, 'id_front', path)
-    }
-    if (input.selfie) {
-      const path = await uploadKycDocument(input.user.id, input.selfie)
-      await saveProfileDocument(input.user.id, 'selfie', path)
-    }
   }
 
   if (canEditHostProfile(input.user) && !isHostProfileLocked(input.user)) {
+    if (input.proof) {
+      const path = await uploadKycDocument(input.user.id, input.proof)
+      await saveProfileDocument(input.user.id, 'proof_of_address', path)
+    }
     await saveHostRegistration(input.user.id, {
       hostPhone: input.hostAddress.phone,
       hostCep: input.hostAddress.cep,
@@ -104,10 +109,6 @@ export async function saveOwnProfile(input: SaveOwnProfileInput): Promise<SaveOw
       pixKey: input.pixKey,
       declaredResponsibility: input.declaredResponsibility,
     })
-    if (input.proof) {
-      const path = await uploadKycDocument(input.user.id, input.proof)
-      await saveProfileDocument(input.user.id, 'proof_of_address', path)
-    }
   }
 
   const tutorResult =

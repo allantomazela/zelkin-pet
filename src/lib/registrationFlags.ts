@@ -21,12 +21,20 @@ const FLAG_LABELS: Record<string, string> = {
   especies_pendentes: 'Escolha ao menos um tipo de pet atendido.',
   bio_incompleta: 'Descreva o atendimento com pelo menos 20 caracteres.',
   crmv_documento_pendente: 'Envie a foto ou o PDF da carteira do CRMV.',
+  identidade_profissional_alterada: 'Os dados profissionais foram alterados e precisam de nova conferência.',
   crmv_duplicado: 'Este CRMV já está em outro cadastro.',
   identidade_nao_validada: 'O cadastro de identidade precisa estar aprovado.',
   portes_pendentes: 'Escolha ao menos um porte de cão atendido.',
+  cadastro_recusado_anteriormente: 'O cadastro foi recusado antes e precisa de nova conferência.',
   disponibilidade_pendente: 'Informe se atende em dias úteis, fins de semana ou nos dois.',
 }
 
 export function describeRegistrationFlags(flags: string[]) {
   return flags.map((flag) => FLAG_LABELS[flag] ?? flag)
+}
+
+export function registrationError(error: { code?: string; message: string; details?: string | null }) {
+  const flags =
+    error.code === 'P0001' && error.details ? describeRegistrationFlags(error.details.split(',')) : []
+  return new Error(flags.length ? flags.join(' ') : error.message)
 }

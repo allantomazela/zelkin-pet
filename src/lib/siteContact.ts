@@ -16,5 +16,8 @@ export function hasSiteContactDetails(): boolean {
 
 export function getWhatsAppHref(phone: string): string {
   const digits = phone.replace(/\D/g, '')
-  return digits ? `https://wa.me/${digits}` : ''
+  if (!digits) return ''
+  // Telefones brasileiros são salvos só com DDD; o WhatsApp exige o código do país.
+  const international = digits.length === 10 || digits.length === 11 ? `55${digits}` : digits
+  return `https://wa.me/${international}`
 }

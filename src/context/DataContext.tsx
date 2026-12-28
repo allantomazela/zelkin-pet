@@ -20,8 +20,7 @@ import {
   setBookingStatus,
   setListingStatus,
   toggleBlockedDate,
-  upsertHostReview,
-  upsertTutorReview,
+  submitBookingReview,
 } from '@/services/remoteMutations'
 import type { DataContextType, SearchFilters } from '@/context/dataContext.types'
 
@@ -47,8 +46,11 @@ export function DataProvider({ children }: { children: ReactNode }) {
     selectedCategory: '',
   })
 
-  const currentUser =
-    users.find((user) => user.id === sessionUserId) ?? sessionFallbackUser ?? GUEST_USER
+  const currentUser = useMemo(() => {
+    const listedUser = users.find((user) => user.id === sessionUserId)
+    if (!listedUser) return sessionFallbackUser ?? GUEST_USER
+    return { ...listedUser, email: sessionFallbackUser?.email || listedUser.email }
+  }, [users, sessionUserId, sessionFallbackUser])
 
   const refresh = useCallback(async (userId?: string | null) => {
     if (!isSupabaseConfigured) return
@@ -204,21 +206,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
         const blocked = listing.calendarBlockedDates.includes(dateStr)
         return run(() => toggleBlockedDate(listingId, dateStr, blocked))
       },
-      submitTutorReview: (bookingId, ratings, comment) => {
-        const booking = bookings.find((item) => item.id === bookingId)
-        const listing = listings.find((item) => item.id === booking?.listingId)
-        if (!booking || !listing) return
-        return run(() => upsertTutorReview(booking, listing.hostId, ratings, comment), {
-          title: 'Avaliação enviada!',
-        })
-      },
-      submitHostReview: (bookingId, ratings, comment) => {
-        const booking = bookings.find((item) => item.id === bookingId)
-        if (!booking) return
-        return run(() => upsertHostReview(booking, currentUser.id, ratings, comment), {
-          title: 'Avaliação enviada!',
-        })
-      },
+      submitTutorReview: (bookingId, ratings, comment) =>
+        run(() => submitBookingReview(bookingId, ratings, comment), { title: 'Avaliação enviada!' }),
+      submitHostReview: (bookingId, ratings, comment) =>
+        run(() => submitBookingReview(bookingId, ratings, comment), { title: 'Avaliação enviada!' }),
     }),
     [
       authReady,

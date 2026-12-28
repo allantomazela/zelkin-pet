@@ -92,30 +92,34 @@ export async function loadOwnDogWalkerListing(userId: string) {
   return findDogWalkerById(userId)
 }
 
-export async function saveWalkerRegistration(userId: string, input: WalkerRegistrationInput) {
+export function buildWalkerRegistrationPayload(input: WalkerRegistrationInput) {
   const now = new Date().toISOString()
+  return {
+    walker_phone: normalizeDigits(input.phone),
+    walker_whatsapp: normalizeDigits(input.whatsapp),
+    walker_cep: normalizeDigits(input.cep),
+    walker_street: input.street.trim(),
+    walker_address_number: input.addressNumber.trim(),
+    walker_complement: input.complement.trim(),
+    walker_neighborhood: input.neighborhood.trim(),
+    walker_city: input.city.trim(),
+    walker_state: input.state.trim().toUpperCase(),
+    walker_bio: input.bio.trim(),
+    walker_accepted_sizes: input.acceptedSizes,
+    walker_max_dogs: input.maxDogs,
+    walker_duration_minutes: input.durationMinutes,
+    walker_weekdays: input.availableWeekdays,
+    walker_weekends: input.availableWeekends,
+    walker_offers_pickup: input.offersPickup,
+    declared_walker_responsibility_at: input.declaredResponsibility ? now : null,
+    accepted_walker_terms_at: input.acceptedTerms ? now : null,
+  }
+}
+
+export async function saveWalkerRegistration(userId: string, input: WalkerRegistrationInput) {
   const { data, error } = await requireSupabase()
     .from('profile_private')
-    .update({
-      walker_phone: normalizeDigits(input.phone),
-      walker_whatsapp: normalizeDigits(input.whatsapp),
-      walker_cep: normalizeDigits(input.cep),
-      walker_street: input.street.trim(),
-      walker_address_number: input.addressNumber.trim(),
-      walker_complement: input.complement.trim(),
-      walker_neighborhood: input.neighborhood.trim(),
-      walker_city: input.city.trim(),
-      walker_state: input.state.trim().toUpperCase(),
-      walker_bio: input.bio.trim(),
-      walker_accepted_sizes: input.acceptedSizes,
-      walker_max_dogs: input.maxDogs,
-      walker_duration_minutes: input.durationMinutes,
-      walker_weekdays: input.availableWeekdays,
-      walker_weekends: input.availableWeekends,
-      walker_offers_pickup: input.offersPickup,
-      declared_walker_responsibility_at: input.declaredResponsibility ? now : null,
-      accepted_walker_terms_at: input.acceptedTerms ? now : null,
-    })
+    .update(buildWalkerRegistrationPayload(input))
     .eq('user_id', userId)
     .select('user_id')
   if (error) throw new Error(error.message)
@@ -132,25 +136,11 @@ export async function submitWalkerRegistration() {
 
 export async function updateOwnDogWalkerListing(
   userId: string,
-  patch: Partial<
-    Pick<
-      DogWalkerListing,
-      'phone' | 'whatsapp' | 'bio' | 'offersPickup' | 'availableWeekdays' | 'availableWeekends' | 'listingStatus'
-    >
-  >,
+  patch: Pick<DogWalkerListing, 'listingStatus'>,
 ) {
-  const payload: Record<string, unknown> = {}
-  if (patch.phone !== undefined) payload.phone = normalizeDigits(patch.phone)
-  if (patch.whatsapp !== undefined) payload.whatsapp = normalizeDigits(patch.whatsapp)
-  if (patch.bio !== undefined) payload.bio = patch.bio.trim()
-  if (patch.offersPickup !== undefined) payload.offers_pickup = patch.offersPickup
-  if (patch.availableWeekdays !== undefined) payload.available_weekdays = patch.availableWeekdays
-  if (patch.availableWeekends !== undefined) payload.available_weekends = patch.availableWeekends
-  if (patch.listingStatus !== undefined) payload.listing_status = patch.listingStatus
-
   const { error } = await requireSupabase()
     .from('dog_walker_listings')
-    .update(payload)
+    .update({ listing_status: patch.listingStatus })
     .eq('user_id', userId)
   if (error) throw new Error(error.message)
 }

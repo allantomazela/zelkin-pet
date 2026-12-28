@@ -14,7 +14,7 @@ import { normalizeAcceptedSpecies } from '@/lib/petSpecies'
 export interface ProfileRow {
   id: string
   full_name: string
-  email: string
+  email?: string
   avatar_url: string
   bio: string
   phone: string
@@ -138,8 +138,8 @@ export interface BookingRow {
 export function mapProfile(row: ProfileRow): User {
   return {
     id: row.id,
-    name: row.full_name || row.email,
-    email: row.email,
+    name: row.full_name || row.email || 'Conta',
+    email: row.email ?? '',
     avatar: row.avatar_url || '/brand/logo/simbolo-colorido.svg',
     role: row.can_host ? 'host' : row.is_admin ? 'admin' : 'tutor',
     bio: row.bio,
@@ -366,10 +366,10 @@ export function mapReview(row: {
     tutorId: row.tutor_id,
     hostId: row.host_id,
     tutorReview:
-      row.tutor_submitted_at && row.tutor_care
+      row.tutor_submitted_at
         ? {
             ratings: {
-              care: row.tutor_care,
+              care: row.tutor_care ?? 0,
               cleanliness: row.tutor_cleanliness ?? 0,
               communication: row.tutor_communication ?? 0,
               safety: row.tutor_safety ?? 0,
@@ -380,10 +380,10 @@ export function mapReview(row: {
           }
         : undefined,
     hostReview:
-      row.host_submitted_at && row.host_pet_behavior
+      row.host_submitted_at
         ? {
             ratings: {
-              petBehavior: row.host_pet_behavior,
+              petBehavior: row.host_pet_behavior ?? 0,
               medicalAccuracy: row.host_medical_accuracy ?? 0,
               punctuality: row.host_punctuality ?? 0,
             },

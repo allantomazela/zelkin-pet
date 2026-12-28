@@ -102,37 +102,15 @@ export async function toggleBlockedDate(listingId: string, dateStr: string, bloc
 }
 
 export async function insertBooking(booking: Omit<Booking, 'id' | 'createdAt'>): Promise<string> {
-  const client = requireSupabase()
-  const { data, error } = await client
-    .from('bookings')
-    .insert({
-      listing_id: booking.listingId,
-      tutor_id: booking.tutorId,
-      check_in: booking.checkIn,
-      check_out: booking.checkOut,
-      nights: booking.nights,
-      pets_count: booking.petsCount,
-      price_per_night: booking.pricePerNight,
-      base_total: booking.baseTotal,
-      pet_extra_fee: booking.petExtraFee,
-      cleaning_fee: booking.cleaningFee,
-      service_fee: booking.serviceFee,
-      security_deposit: booking.securityDeposit,
-      total_amount: booking.totalAmount,
-      status: booking.status,
-      cancellation_policy: booking.cancellationPolicy,
-      health_instructions: booking.healthInstructions ?? null,
-    })
-    .select('id')
-    .single()
+  const { data, error } = await requireSupabase().rpc('create_booking', {
+    p_listing_id: booking.listingId,
+    p_check_in: booking.checkIn,
+    p_check_out: booking.checkOut,
+    p_pet_ids: booking.petIds?.length ? booking.petIds : [booking.petId],
+    p_health_instructions: booking.healthInstructions ?? null,
+  })
   if (error || !data) throw new Error(error?.message ?? 'Não foi possível criar a reserva.')
-
-  const petIds = booking.petIds?.length ? booking.petIds : [booking.petId]
-  const { error: petsError } = await client
-    .from('booking_pets')
-    .insert(petIds.map((petId) => ({ booking_id: data.id, pet_id: petId })))
-  if (petsError) throw new Error(petsError.message)
-  return data.id as string
+  return data as string
 }
 
 export async function setBookingStatus(
@@ -216,53 +194,15 @@ export async function completeStayCheckOut(bookingId: string, notes?: string) {
   if (error) throw new Error(error.message)
 }
 
-export async function upsertTutorReview(
-  booking: Booking,
-  hostId: string,
-  ratings: ReviewRatingTutorToHost,
+export async function submitBookingReview(
+  bookingId: string,
+  ratings: ReviewRatingTutorToHost | ReviewRatingHostToTutor,
   comment: string,
 ) {
-  const average = (ratings.care + ratings.cleanliness + ratings.communication + ratings.safety) / 4
-  const { error } = await requireSupabase().from('reviews').upsert(
-    {
-      booking_id: booking.id,
-      listing_id: booking.listingId,
-      tutor_id: booking.tutorId,
-      host_id: hostId,
-      tutor_care: ratings.care,
-      tutor_cleanliness: ratings.cleanliness,
-      tutor_communication: ratings.communication,
-      tutor_safety: ratings.safety,
-      tutor_average: Number(average.toFixed(1)),
-      tutor_comment: comment,
-      tutor_submitted_at: new Date().toISOString(),
-    },
-    { onConflict: 'booking_id' },
-  )
-  if (error) throw new Error(error.message)
-}
-
-export async function upsertHostReview(
-  booking: Booking,
-  hostId: string,
-  ratings: ReviewRatingHostToTutor,
-  comment: string,
-) {
-  const average = (ratings.petBehavior + ratings.medicalAccuracy + ratings.punctuality) / 3
-  const { error } = await requireSupabase().from('reviews').upsert(
-    {
-      booking_id: booking.id,
-      listing_id: booking.listingId,
-      tutor_id: booking.tutorId,
-      host_id: hostId,
-      host_pet_behavior: ratings.petBehavior,
-      host_medical_accuracy: ratings.medicalAccuracy,
-      host_punctuality: ratings.punctuality,
-      host_average: Number(average.toFixed(1)),
-      host_comment: comment,
-      host_submitted_at: new Date().toISOString(),
-    },
-    { onConflict: 'booking_id' },
-  )
+  const { error } = await requireSupabase().rpc('submit_booking_review', {
+    p_booking_id: bookingId,
+    p_ratings: ratings,
+    p_comment: comment,
+  })
   if (error) throw new Error(error.message)
 }

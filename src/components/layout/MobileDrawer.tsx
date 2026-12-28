@@ -2,7 +2,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { X } from 'lucide-react'
 import { BrandLogo } from '@/components/brand/BrandLogo'
 import { useData } from '@/context/DataContext'
-import { canOperateAsHost } from '@/lib/registrationAccess'
+import { profilePersonaLabel } from '@/lib/profileLocks'
+import { canOperateAsHost, canOperateAsVet, canOperateAsWalker } from '@/lib/registrationAccess'
 import { getPublicNavLinks, isNavActive } from '@/components/layout/navLinks'
 
 interface MobileDrawerProps {
@@ -47,7 +48,7 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
             <div className="flex flex-col min-w-0">
               <span className="font-bold text-sm text-gray-900 truncate">{currentUser.name}</span>
               <span className="text-xs text-gray-500">
-                {canOperateAsHost(currentUser) ? 'Anfitrião Pet' : 'Tutor / Hóspede'}
+                {profilePersonaLabel(currentUser)}
               </span>
               <span className="text-xs font-semibold text-[#5E2B7E]">Meu perfil</span>
             </div>
@@ -86,16 +87,16 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
 
           <div className="pt-4 border-t border-gray-100 mt-4 space-y-2">
             <Link
-              to="/seja-veterinario"
+              to={canOperateAsVet(currentUser) ? '/veterinario' : '/seja-veterinario'}
               className="block px-4 py-3 rounded-2xl text-base font-semibold text-[#35124A] bg-[#FFF4F1]"
             >
-              Cadastro gratuito de veterinário
+              {canOperateAsVet(currentUser) ? 'Área do veterinário' : 'Cadastro gratuito de veterinário'}
             </Link>
             <Link
-              to="/seja-dog-walker"
+              to={canOperateAsWalker(currentUser) ? '/dog-walker' : '/seja-dog-walker'}
               className="block px-4 py-3 rounded-2xl text-base font-semibold text-[#35124A] bg-[#FFF4F1]"
             >
-              Cadastro de dog walker
+              {canOperateAsWalker(currentUser) ? 'Área do dog walker' : 'Cadastro de dog walker'}
             </Link>
             <Link
               to={canOperateAsHost(currentUser) ? '/host' : isAuthenticated ? '/seja-anfitriao' : '/login'}

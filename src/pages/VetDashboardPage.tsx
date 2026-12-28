@@ -88,6 +88,9 @@ export default function VetDashboardPage() {
               {listing.listingStatus === 'active' ? 'Pausar publicação' : 'Publicar novamente'}
             </Button>
             <Button asChild variant="outline">
+              <Link to="/perfil#perfil-veterinario">Editar dados</Link>
+            </Button>
+            <Button asChild variant="outline">
               <Link to={`/veterinarios/${listing.userId}`}>Ver perfil público</Link>
             </Button>
           </div>

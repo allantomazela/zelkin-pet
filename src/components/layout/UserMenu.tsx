@@ -10,6 +10,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { useData } from '@/context/DataContext'
+import { profilePersonaLabel } from '@/lib/profileLocks'
 import { canOperateAsHost, canOperateAsVet, canOperateAsWalker } from '@/lib/registrationAccess'
 
 export function UserMenu() {
@@ -39,7 +40,7 @@ export function UserMenu() {
             {currentUser.name.split(' ')[0]}
           </span>
           <span className="mt-1 text-xs font-medium leading-none text-[#66547A]">
-            {canOperateAsHost(currentUser) ? 'Anfitrião' : 'Tutor'}
+            {profilePersonaLabel(currentUser)}
           </span>
         </div>
         <Link
@@ -69,7 +70,7 @@ export function UserMenu() {
           <p className="text-xs text-gray-500 truncate">{currentUser.email}</p>
           <div className="mt-2 flex items-center gap-1.5">
             <Badge className="bg-[#EBDDFA] text-[#35124A] hover:bg-[#EBDDFA] text-[10px]">
-              {canOperateAsHost(currentUser) ? 'Anfitrião' : 'Tutor'}
+              {profilePersonaLabel(currentUser)}
             </Badge>
           </div>
         </DropdownMenuLabel>

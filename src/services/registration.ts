@@ -1,5 +1,6 @@
 import { requireSupabase } from '@/lib/requireSupabase'
 import { normalizeDigits } from '@/lib/cpf'
+import { registrationError } from '@/lib/registrationFlags'
 
 export interface TutorRegistrationInput {
   legalName: string
@@ -81,7 +82,7 @@ export async function saveTutorRegistration(userId: string, input: TutorRegistra
     accepted_privacy_at: input.acceptedPrivacy ? now : null,
     declared_truth_at: input.declaredTruth ? now : null,
   })
-  if (error) throw new Error(error.message)
+  if (error) throw registrationError(error)
 }
 
 export async function saveHostRegistration(userId: string, input: HostRegistrationInput) {
@@ -106,7 +107,7 @@ export async function saveHostRegistration(userId: string, input: HostRegistrati
     })
     .eq('user_id', userId)
     .select('user_id')
-  if (error) throw new Error(error.message)
+  if (error) throw registrationError(error)
   if (!data?.length) {
     throw new Error('Conclua o cadastro de tutor antes de se tornar anfitrião.')
   }
@@ -136,6 +137,12 @@ export async function submitHostRegistration() {
   return data as RegistrationSubmitResult
 }
 
+export async function listPendingReviewContacts() {
+  const { data, error } = await requireSupabase().rpc('list_pending_review_contacts')
+  if (error) throw new Error(error.message)
+  return (data ?? []) as Array<{ user_id: string; email: string }>
+}
+
 export async function listPendingRegistrationReviews() {
   const { data, error } = await requireSupabase()
     .from('registration_reviews')
@@ -152,7 +159,7 @@ export async function reviewRegistration(reviewId: string, approve: boolean, not
     p_approve: approve,
     p_notes: notes,
   })
-  if (error) throw new Error(error.message)
+  if (error) throw registrationError(error)
 }
 
 export async function createKycSignedUrl(path: string) {
